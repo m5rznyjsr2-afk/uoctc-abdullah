@@ -1,0 +1,285 @@
+/* Kafaat FeaturedProducts, compiled from 04-components/home-blocks.scss */
+.s-block--featured-products .s-products-list-wrapper { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem; }
+.s-block--featured-products .tabs{
+  margin-bottom: 1.5rem;
+  display: flex;
+  height: 76px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+@media (min-width: 1024px){
+  .s-block--featured-products .tabs{
+    margin-bottom: 3rem;
+  }
+}
+.s-block--featured-products .tabs {
+  /* break out of the centered `.container` to span the whole viewport
+     (`.app-inner` clips the ~scrollbar overhang from `100vw`) */
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
+.s-block--featured-products .tab-trigger{
+  display: inline-flex;
+  height: 2.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: transparent;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  --tw-text-opacity: 1;
+  color: rgb(55 65 81 / var(--tw-text-opacity, 1));
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.s-block--featured-products .tab-trigger .s-button-text{
+  line-height: 1.6;
+}
+.s-block--featured-products .tab-trigger:hover, .s-block--featured-products .tab-trigger.is-active{
+  background-color: var(--color-primary);
+  color: var(--color-primary-reverse);
+  opacity: 1;
+}
+.s-block--featured-products {
+  /* Tabs only: five in a row on desktop, three on tablets. */
+}
+@media (min-width: 768px){
+  .s-block--featured-products .s-products-list-wrapper.s-products-list-vertical-cards{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px){
+  .s-block--featured-products .s-products-list-wrapper.s-products-list-vertical-cards{
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+.s-block--featured-products {
+  /* Special offer: the title at the start and compact tabs at the end of one
+     row, instead of the full-width strip. */
+}
+.s-block--featured-products .featured-products__header{
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+@media (min-width: 1024px){
+  .s-block--featured-products .featured-products__header{
+    margin-bottom: 2rem;
+  }
+}
+.s-block--featured-products .featured-products__header .s-block__title {
+  margin: 0;
+}
+.s-block--featured-products .tabs.tabs--inline{
+  margin: 0px;
+  height: auto;
+  width: auto;
+  justify-content: flex-end;
+  padding-left: 0px;
+  padding-right: 0px;
+  background-color: transparent;
+}
+.s-block--featured-products .tabs.tabs--inline .tab-trigger{
+  height: 2.25rem;
+  border-width: 1px;
+  --tw-border-opacity: 1;
+  border-color: rgb(229 231 235 / var(--tw-border-opacity, 1));
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.s-block--featured-products .tabs.tabs--inline .tab-trigger:hover,
+.s-block--featured-products .tabs.tabs--inline .tab-trigger.is-active{
+  border-color: var(--color-primary);
+}
+.s-block--featured-products {
+  /* Special offer: the highlighted product takes half the row and its four
+     products sit beside it in a 2×2 grid. */
+}
+.s-block--featured-products .featured-products__layout.has-special {
+  /* The offer product is the same for every tab, so it keeps its own size
+     instead of stretching to each tab's grid (which jumped on tab change). */
+  align-items: start;
+}
+.s-block--featured-products .featured-products__layout.has-special .s-products-list-wrapper.s-products-list-vertical-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (min-width: 1024px){
+  .s-block--featured-products .featured-products__layout.has-special .s-products-list-wrapper.s-products-list-vertical-cards{
+    gap: 1.5rem;
+  }
+  .s-block--featured-products .featured-products__layout.has-special .s-product-card-special .s-product-card-image {
+    min-height: 0;
+    aspect-ratio: 4/5;
+    flex: 0 0 auto;
+  }
+}
+.s-block--featured-products {
+  /* Featured product + products: the sections side by side, each with its
+     featured product beside three list cards. */
+}
+.s-block--featured-products .featured-products__column .s-block__title{
+  margin-bottom: 1rem;
+}
+.s-block--featured-products .featured-products__column-body {
+  align-items: stretch;
+}
+.s-block--featured-products .featured-products__column-body .s-products-list-wrapper.s-products-list-horizontal-cards {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.s-block--featured-products .featured-products__column-body .s-products-list-wrapper {
+  margin-bottom: 0;
+}
+.s-block--featured-products {
+  /* The list cards share half a column with the featured product: a small
+     image so the name and price keep most of the width. */
+}
+.s-block--featured-products .featured-products__column-body .s-product-card-horizontal .s-product-card-image{
+  width: 6rem;
+  align-self: center;
+}
+@media (min-width: 640px){
+  .s-block--featured-products .featured-products__column-body .s-product-card-horizontal .s-product-card-image{
+    width: 7rem;
+  }
+}
+.s-block--featured-products .featured-products__column-body .s-product-card-horizontal .s-product-card-image {
+  height: auto;
+  aspect-ratio: 1/1;
+}
+.s-block--featured-products .featured-products__column-body .s-product-card-horizontal .s-product-card-content{
+  min-width: 0px;
+  flex: 1 1 0%;
+}
+.s-block--featured-products {
+  /* No featured product picked: one list, its first card featured on one
+     side and the other three stacked on the other. */
+}
+.s-block--featured-products .featured-products__column-body .s-products-list-wrapper.featured-products__column-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .s-block--featured-products .featured-products__column-body .s-products-list-wrapper.featured-products__column-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* descendants: ProductCard wraps each card in a display:contents div */
+  }
+  .s-block--featured-products .featured-products__column-body .s-products-list-wrapper.featured-products__column-grid .s-product-card-special {
+    grid-column: 1;
+    grid-row: 1/span 3;
+  }
+  .s-block--featured-products .featured-products__column-body .s-products-list-wrapper.featured-products__column-grid .s-product-card-horizontal {
+    grid-column: 2;
+  }
+}
+.s-block--featured-products {
+  /* Desktop: side-by-side columns end level. Each column fills the row's
+     height down to its list, whose three cards share that height equally. */
+}
+@media (min-width: 1024px) {
+  .s-block--featured-products .featured-products__column {
+    display: flex;
+    flex-direction: column;
+  }
+  .s-block--featured-products .featured-products__column-body {
+    flex: 1 1 auto;
+    /* SallaProductsList's root around each list */
+  }
+  .s-block--featured-products .featured-products__column-body > .s-products-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .s-block--featured-products .featured-products__column-body .s-products-list-wrapper.s-products-list-horizontal-cards {
+    flex: 1 1 auto;
+    grid-template-rows: repeat(3, 1fr);
+  }
+  .s-block--featured-products .featured-products__column-body .s-product-card-horizontal {
+    height: 100%;
+  }
+}
+.s-block--featured-products .featured-products__special {
+  /* SallaProductsList's root and grid around the fetched card */
+}
+.s-block--featured-products .featured-products__special > *,
+.s-block--featured-products .featured-products__special .featured-products__special-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.s-block--featured-products .featured-products__special .featured-products__special-list > div {
+  display: contents;
+}
+.s-block--featured-products {
+  /* The engine lays the special card out as a row (square image beside its
+     content), which overflowed the column. Stack it: the image fills the
+     height left over by the content, so the card matches the grid beside it. */
+}
+.s-block--featured-products .s-product-card-special {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background-color: rgb(var(--theme-surface));
+}
+.s-block--featured-products .s-product-card-special .s-product-card-image {
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  /* stacked above the grid on small screens: a square image */
+  aspect-ratio: 1/1;
+}
+@media (min-width: 1024px) {
+  .s-block--featured-products .s-product-card-special .s-product-card-image {
+    min-height: 16rem;
+    aspect-ratio: auto;
+  }
+}
+.s-block--featured-products .s-product-card-special .s-product-card-image {
+  /* the engine Image's own wrapper carries an inline 1:1 aspect-ratio */
+}
+.s-block--featured-products .s-product-card-special .s-product-card-image > a,
+.s-block--featured-products .s-product-card-special .s-product-card-image > a > div:has(> img),
+.s-block--featured-products .s-product-card-special .s-product-card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto !important;
+}
+.s-block--featured-products .s-product-card-special .s-product-card-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.s-block--featured-products .s-product-card-special .s-product-card-content {
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  padding: 1rem 1.25rem 1.25rem;
+}
+.s-block--featured-products .s-product-card-special .s-product-card-content-title{
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}

@@ -1,0 +1,16 @@
+{# A saved empty value removes the button; only an unsaved setting uses the source URL. #}
+{% set video_settings = theme.settings.toArray() %}
+{% set video_url = video_settings.certifications_videos_url is defined ? video_settings.certifications_videos_url : 'https://www.tiktok.com/@close3a' %}
+{% if video_url is iterable %}
+  {% set video_url = video_url[language.code]|default(video_url.ar|default(video_url|first)) %}
+{% endif %}
+{% set video_url = video_url|default('')|trim %}
+<div class="video-block">
+  <div>
+    <h3>{{ trans('uoctc.certifications.videos.title') }}</h3>
+    <p>{{ trans('uoctc.certifications.videos.text') }}</p>
+  </div>
+  {% if video_url|lower starts with 'https://' or video_url|lower starts with 'http://' %}
+    <a class="btn light" href="{{ video_url|e }}" target="_blank" rel="noopener">{{ trans('uoctc.certifications.videos.watch') }}<span aria-hidden="true">↗</span></a>
+  {% endif %}
+</div>

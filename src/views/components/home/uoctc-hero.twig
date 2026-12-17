@@ -1,0 +1,46 @@
+{% import 'components.kafaat.home-fields' as field %}
+{% set lang = language.code %}
+{% set two = component.scenes|default('two') != 'one' and component.scenes[0].value|default('') != 'one' %}
+{% set strong = component.shade|default('') == 'strong' or component.shade[0].value|default('') == 'strong' %}
+<section class="s-block s-block--uoctc-hero"{% if not is_default|default(false) %} component-id="{{ componentId }}" data-kafaat-placed{% endif %}>
+  <div class="uo">
+    <div class="pagebody" data-site-page="home">
+      <section class="hero-track{{ two ? '' : ' uo-hero-one' }}">
+        <div class="hero{{ strong ? ' uo-shade-strong' : '' }}" style="--p:0">
+          <div class="hero-img first" data-photo="{{ component.scene1_image.url|default(component.scene1_image|default('')) }}"></div>
+          {% if two %}<div class="hero-img second" data-photo="{{ component.scene2_image.url|default(component.scene2_image|default('')) }}"></div>{% endif %}
+          <div class="wrap hero-inner">
+            {% for i in (two ? [0,1] : [0]) %}
+              {% set base = 'scene' ~ (i+1) ~ '_' %}
+              {% set key = 'uoctc.home.hero.scenes.' ~ i ~ '.' %}
+              {% set first = field.text(component, base ~ 'title1', lang)|trim %}
+              {% set last = field.text(component, base ~ 'title2', lang)|trim %}
+              {% if not first and not last %}
+                {% set first = trans(key ~ 'title.0') %}
+                {% set last = trans(key ~ 'title.1') %}
+              {% endif %}
+              <div class="hero-copy uo-scene-in" data-scene="{{ trans(key ~ 'num') }}"{% if i %} hidden{% endif %}>
+                <div class="goldline"></div>
+                <h1>{{ first }}{% if first and last %}<br>{% endif %}{{ last }}</h1>
+                <p>{{ field.text(component, base ~ 'text', lang)|trim ?: trans(key ~ 'text') }}</p>
+                <div class="hero-actions">
+                  <a class="btn gold" href="{{ field.link(component[base ~ 'link']|default(''), component[base ~ 'link__type']|default(''), '#needs') }}">
+                    {{ field.text(component, base ~ 'button', lang)|trim ?: trans(key ~ 'cta') }}
+                    <span aria-hidden="true">{{ lang == 'en' ? '→' : '←' }}</span>
+                  </a>
+                </div>
+              </div>
+            {% endfor %}
+            <div class="hero-bottom">
+              <a href="#needs" class="scrollhint"><span aria-hidden="true">↓</span> {{ field.text(component, 'scroll_text', lang)|trim ?: trans('uoctc.home.hero.scroll') }}</a>
+              {% if two %}
+                <div class="progress"><b></b></div>
+                <span class="scene-num" dir="ltr">{{ trans('uoctc.home.hero.scenes.0.num') }}</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>

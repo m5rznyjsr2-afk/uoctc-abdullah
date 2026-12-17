@@ -1,0 +1,89 @@
+<div class="uo">
+  <div class="pagebody" data-site-page="professional">
+    <section class="pagehero" data-page="professional">
+      <div class="career-art" aria-hidden="true">
+        <div class="career-screen">
+          <div class="screen-bar"><i></i><i></i><i></i></div>
+          <div class="profile-head">
+            <div class="avatar-mark">
+              <svg viewBox="0 0 48 48">
+                <circle cx="24" cy="15" r="8" />
+                <path d="M8 42v-5a16 16 0 0 1 32 0v5" />
+              </svg>
+            </div>
+            <div>
+              <b>Professional profile</b>
+              <span class="line wide"></span>
+              <span class="line short"></span>
+            </div>
+          </div>
+          <div class="profile-details">
+            <b>Experience</b>
+            <span class="line wide"></span>
+            <span class="line medium"></span>
+            <b>Skills</b>
+            <div class="skill-bars"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="career-cv">
+          <div class="cv-title">CV <span>ATS</span></div>
+          <div class="cv-rule"></div>
+          <b>PROFESSIONAL SUMMARY</b>
+          <span class="line wide"></span>
+          <span class="line medium"></span>
+          <b>EXPERIENCE</b>
+          <span class="line wide"></span>
+          <span class="line short"></span>
+          <b>SKILLS</b>
+          <span class="line medium"></span>
+          <span class="line wide"></span>
+        </div>
+        <div class="career-orbit"></div>
+      </div>
+      <div class="wrap">
+        <div class="crumb">
+          <a{% if kafaat.home %} href="{{ kafaat.home|e }}"{% endif %}>{{ trans('uoctc.crumb.home') }}</a> / {{ trans('uoctc.professional.title') }}
+        </div>
+        <div class="goldline"></div>
+        <h1>{{ trans('uoctc.professional.title') }}</h1>
+        <p class="lead">{{ trans('uoctc.professional.lead') }}</p>
+      </div>
+    </section>
+
+    <section class="section service-section" aria-label="{{ trans('uoctc.professional.listTitle') }}">
+      <div class="wrap reveal">
+        <p class="catalog-empty" aria-busy="true" aria-live="polite">{{ trans('uoctc.professional.loading') }}</p>
+        <template data-service-card>
+          <article class="service-entry">
+            <a class="service-trigger">
+              <span data-symbol="cv" class="service-symbol cv-symbol">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <rect x="10" y="4" width="28" height="40" rx="3" />
+                  <path d="M16 14h16M16 21h16M16 28h10M16 35h14" />
+                </svg>
+                <span dir="ltr">CV <small>ATS</small></span>
+              </span>
+              <span data-symbol="profile" class="service-symbol profile-symbol">
+                <img class="service-wordmark" src="{{ 'images/uoctc/wordmark-linkedin.svg'|asset }}" alt="LinkedIn" width="84" height="21" />
+              </span>
+              <span data-symbol="consultation" class="service-symbol">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M6 9h36v25H26l-9 8v-8H6zM14 18h20M14 25h13" />
+                </svg>
+              </span>
+              <span data-symbol="default" class="service-symbol">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <rect x="6" y="14" width="36" height="26" rx="3" />
+                  <path d="M18 14v-4h12v4M6 25h36" />
+                </svg>
+              </span>
+              <h3 class="service-card-heading"></h3>
+              <span class="service-card-summary"></span>
+              <span class="service-more">{{ trans('uoctc.professional.details') }}<span aria-hidden="true">{{ language.code == 'en' ? '→' : '←' }}</span></span>
+            </a>
+          </article>
+        </template>
+      </div>
+    </section>
+  </div>
+</div>

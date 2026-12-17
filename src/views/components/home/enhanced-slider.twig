@@ -1,0 +1,48 @@
+{# The full-width or boxed slider. Salla hydrates the server-rendered
+   slides, including the first image, directly. #}
+{% set slides = component.slider_banner|default(component.slides)|default([]) %}
+{% set multiple = slides|length > 1 %}
+{% set fixed = {offers_link: 'offers', brands_link: 'brands', blog_link: 'blog'} %}
+{% if slides|length %}
+<section component-id="{{ componentId }}" data-testid="store-home-slider" class="s-block s-block--hero-slider s-block--full-bg s-block--enhanced-slider{{ component.in_container ? ' s-block--enhanced-slider-boxed' : '' }}">
+  <div class="enhanced-slider">
+    <salla-slider id="main-slider-{{ position }}" type="fullwidth" static-when-single
+      {% if component.in_container %}class="in-container container"{% endif %}
+      auto-play="{{ multiple and (component.auto_play is not defined or component.auto_play) ? 'true' : 'false' }}"
+      show-controls="{{ multiple ? 'true' : 'false' }}" pagination="{{ multiple ? 'true' : 'false' }}"
+      slider-config='{"lazy":false,"watchOverflow":true}'>
+      <div slot="items">
+        {% for slide in slides %}
+          {% set title = slide.title is iterable ? slide.title[language.code]|default(slide.title|first) : slide.title %}
+          {% set description = slide.subtitle|default(slide.description) %}
+          {% set description = description is iterable ? description[language.code]|default(description|first) : description %}
+          {% set button = slide.btnname is iterable ? slide.btnname[language.code]|default(slide.btnname|first) : slide.btnname %}
+          {% set destination = slide.url.url|default(slide.url)|default('') %}
+          {% if destination is iterable %}{% set destination = '' %}{% endif %}
+          {% if not destination and fixed[slide.url__type] is defined %}{% set destination = link(fixed[slide.url__type]) %}{% endif %}
+          {% set destination = destination|default(slide.link)|trim %}
+          {% if not ((destination starts with '/' and not (destination starts with '//')) or destination starts with 'https://' or destination starts with 'http://' or destination starts with '#') or '\\' in destination %}{% set destination = '' %}{% endif %}
+          <div class="swiper-slide w-full bg-dark relative">
+            <div class="{{ slide.without_overlay ? '' : 'overlay-bg' }} bg-cover bg-center absolute inset-0"{% if slide.video %} data-slide-video="{{ slide.video|e('html_attr') }}"{% endif %}>
+              {% if slide.image %}
+                <img src="{{ slide.image }}" alt="" loading="{{ loop.first ? 'eager' : 'lazy' }}" decoding="async"
+                     {% if position == 0 and loop.first %}fetchpriority="high"{% endif %}
+                     class="absolute inset-0 w-full h-full object-cover object-center">
+              {% endif %}
+            </div>
+            <div class="flex-center container py-16 sm:py-0 home-slider__content relative h-full">
+              <div class="w-4/6 text-center md:w-7/12 lg:w-5/12 text-white">
+                {% if title %}<h2 data-swiper-parallax="-500" class="lg:text-title-size font-bold leading-tight mb-4 last:mb-0">{{ title }}</h2>{% endif %}
+                {% if description %}<p data-swiper-parallax="-300" class="line-clamp-2 description">{{ description }}</p>{% endif %}
+                {% if button|trim and (slide.show_button is not defined or slide.show_button) %}
+                  <a{% if destination %} href="{{ destination }}"{% endif %} data-swiper-parallax="-100" class="home-slider__cta">{{ button }}</a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </salla-slider>
+  </div>
+</section>
+{% endif %}

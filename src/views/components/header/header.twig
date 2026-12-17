@@ -1,0 +1,94 @@
+{# Kafaat's UoHeader. Only mapped pages receive a destination. #}
+{% set english = language.code == 'en' %}
+{% set page_links = kafaat_view ? theme.settings.get('kafaat_page_' ~ kafaat_view) : null %}
+{% set alternate = english ? 'ar' : 'en' %}
+{% set alternate_url = page_links is iterable ? page_links[alternate]|default('') : '' %}
+{% set learn = trans('uoctc.header.learn') %}
+{% set learn_short = trans('uoctc.header.learn_short') %}
+{% set languages = [
+    {code: 'ar', name: 'العربية', label: 'عربي'},
+    {code: 'en', name: 'English', label: 'EN'}
+] %}
+<div class="uo">
+  <header class="header" data-testid="store-header"{% if alternate_url %} data-alternate="{{ alternate_url|e('html_attr') }}"{% endif %}>
+    {% hook 'header:start' %}
+    <div class="wrap headrow">
+      <a class="brand" data-testid="store-header-logo" href="{{ kafaat.home }}" aria-label="{{ trans('uoctc.header.home') }}">
+        {% if english %}
+          <img alt="{{ trans('uoctc.brand.name') }}" class="original-brand uo-brand-en" src="{{ 'images/uoctc/header-logo-en.webp'|asset }}" width="1200" height="400">
+          <span class="uo-brand-short" translate="no">UOCTC</span>
+        {% else %}
+          <img alt="{{ trans('uoctc.brand.name') }}" class="original-brand" src="{{ 'images/uoctc/header-logo-ar.webp'|asset }}" width="1310" height="190">
+        {% endif %}
+      </a>
+      <div class="tools">
+        <button type="button" aria-label="{{ trans('uoctc.header.search') }}" class="iconbtn desktop-search" aria-controls="searchDialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        </button>
+        <div class="uo-salla uo-header-actions">
+          <salla-user-menu class="header-action" data-testid="store-header-user-menu" avatar-only show-header relative-dropdown show-trigger></salla-user-menu>
+          <salla-cart-summary class="header-action" data-testid="store-header-cart">
+            <svg viewBox="0 0 24 24" slot="icon" aria-hidden="true" class="uo-bag-icon">
+              <path d="M5.5 8.5h13l-1 11.5H6.5Z"></path>
+              <path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"></path>
+            </svg>
+          </salla-cart-summary>
+        </div>
+        <a class="learn"{% if kafaat.learning %} href="{{ kafaat.learning }}"{% endif %}>
+          {% if learn == learn_short %}
+            {{ learn }}
+          {% else %}
+            <span class="uo-learn-long">{{ learn }}</span><span class="uo-learn-short">{{ learn_short }}</span>
+          {% endif %}
+        </a>
+        {% if store.settings.is_multilingual %}
+          <div class="uo-lang uo-lang-top" role="group" aria-label="{{ trans('uoctc.lang.label') }}" hidden>
+            {% for lang in languages %}
+              {% if lang.code == language.code %}
+                <span class="uo-lang-option is-current" lang="{{ lang.code }}" title="{{ lang.name }}" aria-current="true">{{ lang.label }}</span>
+              {% else %}
+                <a class="uo-lang-option" lang="{{ lang.code }}" hreflang="{{ lang.code }}"><span title="{{ lang.name }}">{{ lang.label }}</span></a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+        <button type="button" aria-expanded="false" aria-controls="nav" aria-label="{{ trans('uoctc.header.menu') }}" class="iconbtn mobile-toggle" data-testid="store-header-mobile-toggle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+        </button>
+      </div>
+    </div>
+    <nav aria-label="{{ trans('uoctc.header.nav') }}" class="nav" id="nav">
+      <div class="wrap" id="navlinks">
+        <button type="button" class="uo-nav-search" aria-controls="searchDialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <span>{{ trans('uoctc.search.prompt') }}</span>
+        </button>
+        {% if store.settings.is_multilingual %}
+          <div class="uo-lang uo-lang-menu" role="group" aria-label="{{ trans('uoctc.lang.label') }}" hidden>
+            {% for lang in languages %}
+              {% if lang.code == language.code %}
+                <span class="uo-lang-option is-current" lang="{{ lang.code }}" title="{{ lang.name }}" aria-current="true">{{ lang.name }}</span>
+              {% else %}
+                <a class="uo-lang-option" lang="{{ lang.code }}" hreflang="{{ lang.code }}">{{ lang.name }}</a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+        {% for section in ['about', 'training', 'certifications', 'professional', 'business', 'resources'] %}
+          <a{% if kafaat[section] %} href="{{ kafaat[section] }}"{% endif %}{% if kafaat_view == section %} class="active" aria-current="page"{% endif %}>{{ trans('uoctc.nav.' ~ section) }}</a>
+        {% endfor %}
+      </div>
+    </nav>
+    <dialog id="searchDialog" aria-label="{{ trans('uoctc.search.title') }}">
+      <div class="dialoghead">
+        <h3>{{ trans('uoctc.search.title') }}</h3>
+        <button type="button" aria-label="{{ trans('uoctc.search.close') }}" id="closeSearch">×</button>
+      </div>
+      <form role="search" method="get" action="{{ link('search') }}">
+        <input id="searchInput" name="q" type="search" placeholder="{{ trans('uoctc.search.prompt') }}" aria-label="{{ trans('uoctc.search.prompt') }}">
+      </form>
+      <div class="search-results" id="searchResults" aria-live="polite"></div>
+    </dialog>
+    {% hook 'header:end' %}
+  </header>
+</div>

@@ -1,0 +1,36 @@
+{% import 'components.kafaat.home-fields' as field %}
+{% set title = field.text(component,'title',language.code)|trim %}
+{% set logos = [] %}
+{% for logo in component.logos|default([]) %}
+  {% set image = logo.image|default(logo['logos.image']|default('')) %}
+  {% set name = logo.name|default(logo['logos.name']|default('')) %}
+  {% set name = name is iterable ? name[language.code]|default(name.ar|default('')) : name %}
+  {% set url = logo.url|default(logo['logos.url']|default(''))|trim %}
+  {% if image and name %}
+    {% set logos = logos|merge([{image:image.url|default(image), name:name, url:url}]) %}
+  {% endif %}
+{% endfor %}
+{% if logos %}
+  <section component-id="{{ componentId }}" class="s-block s-block--uoctc-partners">
+    <div class="uo">
+      <section class="partner-strip">
+        <div class="wrap">
+          <h2>{{ title and not (language.code == 'en' and title == 'الشركاء والاعتمادات') ? title : trans('uoctc.partners.title') }}</h2>
+          <div class="partner-viewport">
+            <div class="partner-track">
+              <div class="uo-partner-set">
+                {% for logo in logos %}
+                  {% set linked = logo.url starts with 'https://' or logo.url starts with 'http://' %}
+                  {% if linked %}<a href="{{ logo.url }}" target="_blank" rel="noopener">{% else %}<span>{% endif %}
+                  <img src="{{ logo.image }}" alt="{{ logo.name }}" width="140" height="65" loading="lazy">
+                  {% if linked %}</a>{% else %}</span>{% endif %}
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn light">{{ trans('uoctc.partners.pause') }}</button>
+        </div>
+      </section>
+    </div>
+  </section>
+{% endif %}

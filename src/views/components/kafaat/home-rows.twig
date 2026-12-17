@@ -1,0 +1,49 @@
+{% import 'components.kafaat.home-fields' as field %}
+{% set lang = language.code %}
+{% set needs = variant == 'needs' %}
+{% set prefix = 'uoctc.home.page.' ~ variant %}
+{% set links = needs ? ['training','certifications','professional','business'] : ['resources','resources'] %}
+{% set rows = [] %}
+{% for row in component.rows|default([]) %}
+  {% if row.__hidden|default('0') not in ['1','true'] %}{% set rows = rows|merge([row]) %}{% endif %}
+{% endfor %}
+{% if not rows %}{% set rows = needs ? [{},{},{},{}] : [{},{}] %}{% endif %}
+{% set plain = component.background|default('') == 'plain' or component.background[0].value|default('') == 'plain' %}
+{% set lead = field.text(component, 'lead', lang)|trim ?: (needs ? '' : trans(prefix ~ 'Lead')) %}
+<section class="s-block s-block--uoctc-{{ variant }}"{% if not is_default|default(false) %} component-id="{{ componentId }}" data-kafaat-placed{% endif %}>
+  <div class="uo">
+    <div class="pagebody" data-site-page="home">
+      <section class="section {{ needs ? 'needs-scene subsection' : 'paper home-knowledge' }}{{ plain ? ' uo-plain' : '' }}"
+               {% if needs %}id="needs"{% endif %} {% if not plain %}data-photo="{{ component.image.url|default(component.image|default('')) }}"{% endif %}>
+        <div class="wrap reveal">
+          <div class="split">
+            <div>
+              <div class="kicker">{{ field.text(component, 'kicker', lang)|trim ?: trans(prefix ~ 'Kicker') }}</div>
+              <h2>{{ field.text(component, 'title', lang)|trim ?: trans(prefix ~ 'Title') }}</h2>
+              {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+            </div>
+            <div class="links">
+              {% for i, row in rows %}
+                {% set own = field.text(row, 'title', lang)|trim %}
+                {% if own or links[i] is defined %}
+                  {% set label = own ?: trans(prefix ~ '.' ~ i ~ '.title') %}
+                  {% set detail = field.text(row, 'text', lang)|trim ?: (own ? '' : trans(prefix ~ '.' ~ i ~ '.text')) %}
+                  {% set url = field.link(row.link|default(row['rows.link']|default('')), row.link__type|default(row['rows.link__type']|default('')), '')|trim %}
+                  {% if not url and not own %}
+                    {% set setting = theme.settings.get('kafaat_page_' ~ links[i], '') %}
+                    {% set url = field.link((setting is iterable ? setting[lang]|default('') : setting), '', '')|trim %}
+                    {% if not url %}{% set url = link('/') ~ '#/' ~ links[i] %}{% endif %}
+                    {% if url and not needs %}{% set url = url ~ (i == 0 ? '#guide' : '#support') %}{% endif %}
+                  {% endif %}
+                  {% if url %}<a class="linkrow" href="{{ url }}">{% else %}<div class="linkrow">{% endif %}
+                    <div><h3>{{ label }}</h3>{% if detail %}<p>{{ detail }}</p>{% endif %}</div>
+                  {% if url %}<span class="arrow" aria-hidden="true">{{ lang == 'en' ? '→' : '←' }}</span></a>{% else %}</div>{% endif %}
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+{# Mirror blockData.ts. An untranslated field falls back to the original locale. #}
+{% macro text(data, field, lang) -%}
+    {% set val = data[field]|default(data['rows.' ~ field]|default('')) -%}
+    {% set own = data[lang][field]|default('') -%}
+    {% set other = data[lang == 'ar' ? 'en' : 'ar'][field]|default('') -%}
+    {% if val is iterable -%}
+        {{ val[lang]|default('')|trim }}
+    {%- else -%}
+        {{ (not val or val == other ? own : val)|trim }}
+    {%- endif %}
+{%- endmacro %}
+
+{% macro link(value, kind, fallback) -%}
+    {% set url = (value is iterable ? value.url|default('') : value)|trim -%}
+    {% if not url and kind in ['offers_link','brands_link','blog_link'] -%}
+        {% set url = link(kind|split('_')|first) -%}
+    {% endif -%}
+    {% if ('\\' not in url) and ((url starts with '/' and not (url starts with '//')) or url starts with 'https://' or url starts with 'http://') -%}
+        {{ url }}
+    {%- else -%}
+        {{ fallback }}
+    {%- endif %}
+{%- endmacro %}

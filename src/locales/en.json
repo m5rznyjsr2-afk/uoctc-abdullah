@@ -1,0 +1,1340 @@
+{
+  "blocks": {
+    "header": {
+      "cart": "Cart",
+      "main_menu": "Menu",
+      "search": "Search",
+      "color_scheme": "Switch between light and dark mode",
+      "wishlist": "Wishlist",
+      "close": "Close",
+      "back": "Back",
+      "browse_all": "Browse all",
+      "login_to_your_account": "Log in to your store account",
+      "login": "Login",
+      "logout": "Logout",
+      "change_language": "Change language",
+      "change_currency": "Change currency",
+      "branches": "Branch"
+    },
+    "appBanner": {
+      "download_now": "download now"
+    },
+    "product_options": {
+      "title": "Product options",
+      "required": "Required",
+      "added": "Added",
+      "more": "Show all options"
+    },
+    "cart": {
+      "products": "Products",
+      "item_total": "Total"
+    },
+    "home": {
+      "featured_products_tab": "Products",
+      "testimonials": "Customer reviews",
+      "reviews_prev": "Previous",
+      "reviews_next": "Next",
+      "slider_page": "Slide",
+      "count_of": "of",
+      "discover_now": "Discover now",
+      "blog": "Blog"
+    },
+    "footer": {
+      "important_links": "Important links",
+      "telegram": "Telegram",
+      "email": "Email",
+      "mobile": "Mobile",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "sbc_trusted_by": "Trusted by",
+      "sbc_platform": "Business Platform",
+      "newsletter": "Newsletter",
+      "newsletter_placeholder": "Email address",
+      "newsletter_subscribe": "Subscribe now",
+      "newsletter_success": "Subscribed successfully",
+      "newsletter_error": "Something went wrong, please try again"
+    },
+    "product": {
+      "in_stock": "In stock"
+    },
+    "catalog": {
+      "hide_filters": "Hide filters",
+      "show_filters": "Show filters",
+      "view": "View",
+      "view_grid": "Grid view",
+      "view_list": "List view"
+    },
+    "order_options": {
+      "title": "Order options",
+      "subtitle": "Choose from the available options.",
+      "continue": "Continue",
+      "total": "Total",
+      "required_message": "Please fill in the required fields"
+    }
+  },
+  "pages": {
+    "cart": {
+      "cart_options": "Cart Options",
+      "remove_item_title": "Remove item from cart?",
+      "remove_item_body": "Save it to your wishlist instead of deleting it, and come back to it whenever you like.",
+      "move_to_wishlist": "Move to wishlist instead of removing",
+      "remove_item": "Remove from cart",
+      "move_to_wishlist_failed": "Could not move to wishlist",
+      "moved_to_wishlist": "Moved to wishlist",
+      "total": "Total",
+      "empty": "Your cart is empty",
+      "continue_shopping": "Continue Shopping",
+      "added_to_cart": "Added to Cart",
+      "view_cart": "View Cart",
+      "apply_coupon_btn": "Apply",
+      "note_label": "Order note (optional)",
+      "note_hint": "The store sees this note with this item in the order.",
+      "note_saving": "Saving the note…",
+      "note_saved": "Note saved.",
+      "note_error": "The note could not be saved.",
+      "note_needs_options": "The note is saved once this item's options are complete.",
+      "note_retry": "Try again"
+    },
+    "products": {
+      "barcode": "Barcode",
+      "add_to_cart": "Add to Cart",
+      "out_of_stock": "Out of Stock",
+      "not_found": "Page not found",
+      "play_video": "Play video"
+    },
+    "order": {
+      "can_edit_or_delete_your_review_within": "You can edit or delete your review within",
+      "edit_period_ended": "The period to edit the review has ended",
+      "delete_period_ended": "The period to delete the review has ended",
+      "days_since_added": "days since it was added",
+      "option_name": "Option name",
+      "option_content": "Content"
+    },
+    "thank_you": {
+      "view_invoice": "View invoice",
+      "contact_us": "Got a question? We are happy to hear from you",
+      "cashback": "Cashback",
+      "loyalty_points": "Loyalty points",
+      "gifts_title": "Gifts you cannot miss 🎉",
+      "order_received": "Thank you for shopping with us. We are working on your order.",
+      "hero_title": "Thank you for shopping with us! 😊",
+      "description": "Your order has been received and will be reviewed and confirmed shortly.",
+      "view_order_details": "View Order Details",
+      "order_id_label": "Order ID",
+      "email_sent_to": "Email sent to",
+      "resend_invoice": "Resend invoice email",
+      "send": "Send",
+      "support": "Support",
+      "invoice_sent_success": "Invoice sent successfully"
+    },
+    "wishlist": {
+      "share": "Share",
+      "share_all": "Share the list",
+      "share_specific": "Share specific items",
+      "share_list_title": "Share wishlist",
+      "select_all": "Select all"
+    }
+  },
+  "common": {
+    "bank_offer_sub_title_multiple": "Pay for your purchases via one of the following bank cards and get the specified discount",
+    "bank_offer_sub_title_single": "Pay for your purchases via :bank_name bank card and get discount",
+    "actions": {
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "titles": {
+      "home": "Home",
+      "categories": "Categories",
+      "account": "Account",
+      "my_account": "My Account",
+      "more": "More",
+      "profile": "Profile"
+    },
+    "elements": {
+      "try_again": "Try again"
+    }
+  },
+  "uoctc": {
+    "brand": {
+      "name": "Union of Competencies Training Center",
+      "logo": "Union of Competencies Training Center logo"
+    },
+    "lang": {
+      "label": "Site language"
+    },
+    "header": {
+      "home": "Home page",
+      "search": "Search",
+      "menu": "Menu",
+      "nav": "Main navigation",
+      "learn": "Learning Platform →",
+      "learn_short": "E-Learning →"
+    },
+    "search": {
+      "prompt": "Search for a page, specialty or service",
+      "title": "Search the site",
+      "close": "Close",
+      "empty": "No matching results.",
+      "store": "Search programs and services for “{q}” →",
+      "specialty": "Choose your specialty",
+      "career": "Career path explorer",
+      "hrdf": "HRDF support guide",
+      "issuers": "Meet the awarding bodies",
+      "cv": "CV writing"
+    },
+    "crumb": {
+      "home": "Home"
+    },
+    "footer": {
+      "home": "Home",
+      "related": "Related links",
+      "logoOf": "{{name}} logo",
+      "contact": "Contact us",
+      "whatsapp": "WhatsApp ↗",
+      "telegram": "Telegram ↗",
+      "learn": "Learning Platform ↗",
+      "address": "Imam Abdullah bin Saud Road, Al Shuhada District, Riyadh",
+      "cr": "Commercial Registration:",
+      "freelance": "Freelance Document:",
+      "vat": "VAT number:",
+      "pay": "Payment methods",
+      "mada": "mada",
+      "cards": "Credit cards",
+      "tabby": "Tabby",
+      "tamara": "Tamara",
+      "rights": "All rights reserved",
+      "top": "Back to home ↑"
+    },
+    "partners": {
+      "title": "Partners & Accreditations",
+      "play": "Play animation",
+      "pause": "Pause animation"
+    },
+    "learning": {
+      "title": "Learning Platform",
+      "lead": "An e-learning experience that fits your time and your career.",
+      "kicker": "E-learning",
+      "heading": "Learn flexibly and keep building your skills",
+      "text": "Reach your active online programs through your Learning Platform account. Each program's activities and content depend on its nature and how it is delivered.",
+      "enter": "Go to the Learning Platform",
+      "art": "Illustration of the learning experience",
+      "content": "Learning content",
+      "row": "Lesson · Activities · Assessment"
+    },
+    "catalog": {
+      "field": "Field",
+      "chooseField": "All fields",
+      "specialty": "Specialty",
+      "allSpecialties": "All specialties",
+      "language": "Language",
+      "allLanguages": "All languages",
+      "type": "Program type",
+      "allPrograms": "All programs",
+      "reset": "Reset filters",
+      "fieldPrograms": "Programs in {{field}}",
+      "otherPrograms": "Other programs in {{field}}",
+      "more": "Show more",
+      "loading": "Loading programs…",
+      "failed": "Programs couldn't be loaded right now. Refresh the page in a moment.",
+      "unavailable": "No training programs are available right now.",
+      "details": "Program details",
+      "none": "No programs match your choices.",
+      "languageTags": {
+        "0": "Arabic",
+        "1": "English"
+      },
+      "typeTags": {
+        "0": "Training & development",
+        "1": "Certification preparation program"
+      }
+    },
+    "certifications": {
+      "videos": {
+        "title": "Video content",
+        "text": "Short videos on specialties, professional certifications and career development.",
+        "watch": "Watch the videos"
+      },
+      "page": {
+        "title": "Professional Certifications",
+        "lead": "Explore professional certifications across specialties and choose the path that fits your goals.",
+        "issuers": "Awarding bodies across many professional fields",
+        "explore": "Explore certifications",
+        "valueTitle": "Professional certifications in the job market",
+        "valueText": "Specialized professional certifications give holders a way to demonstrate their competence in specific fields, and help them focus their development on the skills the job market needs. The scope and requirements of each certification vary by awarding body.",
+        "chooseTitle": "Choose based on your career goal",
+        "chooseText": "Review the certification's scope and requirements, and your own experience, before choosing a preparation program.",
+        "careerExplorer": "Career path explorer",
+        "supportTitle": "Support for professional certifications",
+        "supportText": "The Human Resources Development Fund (HRDF) supports national talent in obtaining selected professional certifications, under the program conditions and the approved reimbursement cap for each certification.",
+        "coveredTitle": "See which certifications are covered",
+        "coveredText": "Conditions, procedures and approved amounts, from the official source.",
+        "hrdfGuide": "HRDF support guide"
+      },
+      "explorer": {
+        "search": "Search",
+        "searchPlaceholder": "Certification name or acronym",
+        "field": "Field",
+        "allFields": "All fields",
+        "issuer": "Awarding body",
+        "allIssuers": "All awarding bodies",
+        "results": "Search results",
+        "listTitle": "Professional certifications and qualifications",
+        "reset": "Reset filters",
+        "details": "Program details",
+        "loading": "Loading programs…",
+        "failed": "Programs couldn't be loaded right now. Refresh the page in a moment.",
+        "unavailable": "No professional certifications are available right now.",
+        "empty": "No results match these choices.",
+        "more": "Show more",
+        "byBoth": "Browse by field or awarding body.",
+        "byField": "Browse by field.",
+        "byIssuer": "Browse by awarding body.",
+        "soldOut": "Sold out"
+      }
+    },
+    "professional": {
+      "title": "Career Services",
+      "lead": "We help you strengthen your professional presence and get ready for job opportunities.",
+      "details": "Service details",
+      "listTitle": "Available services",
+      "loading": "Loading services…",
+      "failed": "Services couldn't be loaded right now. Refresh the page in a moment.",
+      "none": "No services are available right now."
+    },
+    "resources": {
+      "guide": {
+        "search": "Search by awarding body or field",
+        "placeholder": "For example: PMI, project management or quality",
+        "hide": "Hide summary",
+        "show": "Show summary",
+        "official": "Official website",
+        "empty": "No matching results. Try the name of an awarding body or a field."
+      },
+      "page": {
+        "title": "Knowledge & Resources",
+        "lead": "Professional awareness and knowledge",
+        "hrdfLogo": "Human Resources Development Fund (HRDF) logo",
+        "hrdfName": "Human Resources Development Fund ↗",
+        "supportTitle": "Professional certification support guide",
+        "supportText": "The Fund reimburses training and exam costs for the certifications approved under its program, subject to its conditions and reimbursement caps.",
+        "step1": "Before you register",
+        "step1Text": "Check that the certification is listed, the date it was approved and the reimbursement cap set for it.",
+        "step1Link": "List of supported certifications ↗",
+        "step2": "After you earn the certification",
+        "step2Text": "According to HRDF, attach a copy of your valid certificate and the authorization letter described in the application form.",
+        "step2Quote": "“Invoices attached to the certificate are in the name of the beneficiary who obtained the certificate when submitting the compensation request.”",
+        "step2Link": "Attachment requirements on the HRDF website",
+        "step3": "Claiming reimbursement",
+        "step3Text": "Go to the Direct Support service and apply within six months of the certificate's issue date. The Fund reviews the documents and calculates the reimbursement according to the conditions and the cap for each certification.",
+        "step3Cta": "Apply for reimbursement ↗",
+        "rulesToggle": "Show eligibility rules",
+        "rulesNote": "A summary of HRDF's conditions for supported certifications and licenses.",
+        "rules": {
+          "0": "The beneficiary is a Saudi national, whether employed or a job seeker.",
+          "1": "The certification or license is on the HRDF list and was obtained after it was added to the program.",
+          "2": "It is valid, and no more than six months have passed since its issue date when you claim.",
+          "3": "You declare that your employer did not pay for the certification or license.",
+          "4": "Support covers up to two certifications per person.",
+          "5": "Membership fees are not reimbursed, and their invoices are not attached.",
+          "6": "Exam costs are reimbursed once, if you pass."
+        },
+        "rulesQuote": "“The claim for compensation shall not exceed more than two certificates per person.”",
+        "documentsLabel": "Documents:",
+        "documents": "a copy of the certificate or license no larger than 5 MB, official invoices in the beneficiary's name, and the completed and signed authorization form.",
+        "process": "You apply online, and the application is reviewed against the documents and the reimbursement cap for each certification. Once it is approved, the reimbursement is transferred to the beneficiary's registered IBAN.",
+        "officialText": "Full official text and program rules",
+        "officialDocs": "Documents and how to apply",
+        "reviewed": "This information was last checked against the HRDF website on 10 December 2026.",
+        "guideTitle": "Meet the awarding bodies",
+        "guideLead": "Select an awarding body to see its specialty and examples of its qualifications on this page. Its official link is in the details.",
+        "guideNote": "An informational guide to these bodies. It is not a list of the center's partners or accreditations.",
+        "articlesTitle": "Professional reports and guides",
+        "readSource": "Read the source ↗",
+        "editorial": {
+          "0": {
+            "kicker": "World Economic Forum · Future of Jobs Report 2025",
+            "title": "Skills of the future",
+            "text": "A look at how the skills in demand are changing, from AI and data to leadership and flexibility, to help you set priorities for developing competencies."
+          },
+          "1": {
+            "kicker": "IOSH · Professional development guide",
+            "title": "Continuing professional development in occupational health and safety",
+            "text": "A guide to planning CPD and to recording and reviewing your learning along the practitioner path."
+          },
+          "2": {
+            "kicker": "Institute of Public Administration · Corporate training",
+            "title": "Identifying your teams' needs",
+            "text": "A local reference for exploring corporate training services and how they differ from individual enrollment in programs."
+          },
+          "3": {
+            "kicker": "BSI · Custom training",
+            "title": "Designing training around roles and risk",
+            "text": "A reference on how training is designed around employees' roles, the work environment and the level of risk."
+          }
+        }
+      }
+    },
+    "training": {
+      "title": "Training & Development",
+      "lead": "Training programs across many fields and specialties, to develop your skills and professional competencies.",
+      "programs": "Training programs",
+      "ways": "Ways to find programs",
+      "careerTab": "Search by career path",
+      "specialtyTab": "Search by specialty",
+      "steps": {
+        "0": "Step 1 of 3 — Career stage",
+        "1": "Step 2 of 3 — Field and specialty",
+        "2": "Step 3 of 3 — Career goal"
+      },
+      "stage": "Career stage",
+      "qualification": "Qualification",
+      "field": "Field",
+      "specialty": "Specialty",
+      "experience": "Experience",
+      "chooseField": "Choose a field",
+      "chooseSpecialty": "Choose a specialty",
+      "optional": "Optional",
+      "fieldFirst": "Choose a field first",
+      "back": "Back",
+      "next": "Next",
+      "recommend": "Show recommendations",
+      "needGoal": "Choose a career goal",
+      "needGoalNote": "Choose at least one goal.",
+      "showResult": "Show the result"
+    },
+    "about": {
+      "title": "About Us",
+      "logoAlt": "Union of Competencies Training Center — Elevating Skills to Global Standards",
+      "tvtcAlt": "TVTC logo",
+      "supervision": "Under the supervision of TVTC",
+      "narrative": "We provide training and development programs, professional certifications, career services for individuals and business solutions for organizations, across many fields and specialties. Our training system is built on international standards and on cooperation with awarding bodies and international training institutions, to develop competencies and raise professional and organizational performance.",
+      "location": "Our location ↗",
+      "address": "Imam Abdullah bin Saud Road, Al Shuhada District, Riyadh",
+      "toVision": "Vision and mission ↓",
+      "toValues": "Core values ↓",
+      "vision": "Our vision",
+      "visionText": "To be a leading reference in training and professional development, through knowledge, innovation and building competencies.",
+      "mission": "Our mission",
+      "missionText": "To build professional competencies that keep pace with rapid change, through knowledge, training, innovation and opportunities for continuous development.",
+      "values": "Our core values",
+      "valueList": {
+        "0": {
+          "0": "Knowledge",
+          "1": "The foundation of competence"
+        },
+        "1": {
+          "0": "Innovation",
+          "1": "A learning experience that keeps evolving"
+        },
+        "2": {
+          "0": "Integrity",
+          "1": "Credibility and transparency"
+        },
+        "3": {
+          "0": "Excellence",
+          "1": "Quality in our services and outcomes"
+        },
+        "4": {
+          "0": "Empowerment",
+          "1": "Opportunities to develop and grow"
+        },
+        "5": {
+          "0": "Impact",
+          "1": "Lasting value and results"
+        }
+      }
+    },
+    "business": {
+      "title": "Business Solutions",
+      "lead": "Building competencies in line with your organization's goals.",
+      "expertiseTitle": "Training expertise",
+      "expertiseText": "We work with a select group of experts, academics and qualified trainers, accredited by professional certification bodies and by supervisory and regulatory authorities, across many sectors and fields, so that together we strengthen the Union of Competencies.",
+      "fieldsTitle": "Training fields",
+      "fields": {
+        "0": "Occupational health and safety",
+        "1": "Electrical safety",
+        "2": "Fire prevention, firefighting and first aid",
+        "3": "Quality and process improvement",
+        "4": "Management and leadership",
+        "5": "Human resources",
+        "6": "Technology and cybersecurity",
+        "7": "Artificial intelligence"
+      },
+      "strips": {
+        "partners": "Training partners",
+        "accreditations": "Training accreditations",
+        "clients": "Training clients"
+      },
+      "solutionsTitle": "Training solutions",
+      "solutions": {
+        "0": {
+          "title": "Custom e-learning platform",
+          "text": "An AI-powered digital learning environment designed for your organization and stocked with our training programs, with a dashboard to follow employee training and keep program completion records, helping you meet the training compliance requirements of the relevant authorities."
+        },
+        "1": {
+          "title": "Lessons-learned training",
+          "text": "We turn administrative, technical or financial problems at work into training packages and scenarios built on lessons learned from real work situations, helping employees handle similar situations and avoid repeating mistakes.",
+          "approach": {
+            "label": "Our approach:",
+            "text": "We document the problem, analyze the cause, draw out the lesson, build the scenario and test it in practice."
+          }
+        },
+        "2": {
+          "title": "Readiness assessment",
+          "text": "We compare employees' skills with the requirements of their jobs to identify performance gaps and set training priorities. Your organization receives a readiness matrix showing the skills in place, what needs development, and where training should start."
+        }
+      },
+      "ctaText": "To request a quote or get in touch, click below.",
+      "ctaButton": "Request a quote",
+      "mailSubject": "Request a quote",
+      "phoneLabel": "Call the center's mobile: {{phone}}"
+    },
+    "home": {
+      "hero": {
+        "scenes": {
+          "0": {
+            "title": {
+              "0": "Knowledge builds",
+              "1": "competence"
+            },
+            "text": "Training and professional development for individuals and organizations.",
+            "cta": "Explore development opportunities",
+            "num": "01 / 02"
+          },
+          "1": {
+            "title": {
+              "0": "Opportunities to learn.",
+              "1": "Room to grow."
+            },
+            "text": "Discover the options that match your specialty and career goals.",
+            "cta": "Find what suits you",
+            "num": "02 / 02"
+          }
+        },
+        "scroll": "Scroll to discover more"
+      },
+      "page": {
+        "needs": {
+          "0": {
+            "title": "Develop my skills",
+            "text": "Training programs, fields and specialties."
+          },
+          "1": {
+            "title": "Earn a professional certification",
+            "text": "Understand certifications, their requirements and how to prepare."
+          },
+          "2": {
+            "title": "Advance my career",
+            "text": "Career services that help you present your experience and skills."
+          },
+          "3": {
+            "title": "Develop employee capabilities",
+            "text": "Training and development for teams."
+          }
+        },
+        "knowledge": {
+          "0": {
+            "title": "Meet the awarding bodies",
+            "text": "Learn about professional bodies and their areas of expertise."
+          },
+          "1": {
+            "title": "HRDF support guide",
+            "text": "The conditions and steps for getting support."
+          }
+        },
+        "needsKicker": "Start from what you need",
+        "needsTitle": "How can we help you?",
+        "knowledgeKicker": "Knowledge & Resources",
+        "knowledgeTitle": "Make informed career decisions",
+        "knowledgeLead": "Career guides, professional certifications, and opportunities for support and professional development."
+      }
+    },
+    "network": {
+      "result": {
+        "kinds": {
+          "skill": "Skill",
+          "step": "Practical step",
+          "course": "Course",
+          "certificate": "Certificate"
+        },
+        "need": {
+          "required": "Required",
+          "optional": "Optional"
+        },
+        "timing": {
+          "now": "Useful now",
+          "later": "An option for later",
+          "check": "Check the requirement"
+        },
+        "eligibility": "Eligibility",
+        "path": "Suggested path",
+        "next": "Where to start",
+        "fieldSection": "Across {{field}}",
+        "addonSection": "Also fits your choices",
+        "program": "One of our programs",
+        "details": "Program details",
+        "storePrograms": "Our programs in {{name}}",
+        "fieldName": "{{field}}",
+        "browse": "Browse {{name}} programs",
+        "loading": "Preparing your recommendation…",
+        "failed": "We couldn't show the recommendation right now. Please try again shortly.",
+        "sources": "Sources",
+        "quote": {
+          "one": "Quoted text",
+          "many": "Quoted passages",
+          "otherLanguage": "{{quote}} (in Arabic)"
+        },
+        "accessed": "Accessed {{dates}}",
+        "listSeparator": ", ",
+        "unsourced": "No evidence — hidden from visitors",
+        "cite": "[{{numbers}}]"
+      },
+      "overview": {
+        "coverage": "Coverage of the choices",
+        "coverageNote": {
+          "hidden": "For each finder: the fields with general advice, and the specialties with advice of their own that answers every visitor who picks them. Visitors don't see what has no advice, because «hide_uncovered» in «{{settings}}» is «نعم».",
+          "shown": "For each finder: the fields with general advice, and the specialties with advice of their own that answers every visitor who picks them. «hide_uncovered» in «{{settings}}» is «لا», so visitors see what has no advice and get the field’s general advice."
+        },
+        "engines": {
+          "career": "Search by career path",
+          "specialty": "Search by specialty"
+        },
+        "fieldsCovered": "Fields with general advice: {{n}} of {{total}}",
+        "specialtiesCovered": "Specialties with advice of their own: {{n}} of {{total}}",
+        "fieldColumns": {
+          "0": "Field",
+          "1": "Field advice",
+          "2": "Specialties with advice",
+          "3": "Specialties without"
+        },
+        "none": "None",
+        "count": "{{n}} of {{total}}",
+        "onlyIn": "in “{{engine}}” only",
+        "untimed": "Certificates and courses that don't tell the visitor whether they help now or later: {{n}}",
+        "untimedNote": {
+          "plain": "A result says “Useful now” or “An option for later” when the certificate has «سنوات الخبرة المطلوبة» with «أدلة شرط التقدم» in «{{certificates}}», or when the point's own row has «التوقيت».",
+          "linked": "A result says “Useful now” or “An option for later” when the certificate has «سنوات الخبرة المطلوبة» with «أدلة شرط التقدم» in «{{certificates}}», or when the point's own row has «التوقيت», a column its tab can be given."
+        },
+        "untimedColumns": {
+          "0": "Certificate or course",
+          "1": "In recommendations",
+          "2": "Missing"
+        },
+        "missing": {
+          "years": "«سنوات الخبرة المطلوبة»",
+          "evidence": "«أدلة شرط التقدم»",
+          "both": "«سنوات الخبرة المطلوبة» and «أدلة شرط التقدم»",
+          "timing": "«التوقيت» on the point: it names no certificate of «{{certificates}}»"
+        },
+        "where": {
+          "tab": "«{{tab}}»",
+          "row": "«{{tab}}», row {{row}}"
+        },
+        "eligibilityShown": "visitors still read its eligibility",
+        "effects": "What each option changes",
+        "effectsNote": "For each stage, qualification, experience and goal option: what it adds to a result or changes in it. An option that changes nothing shows in red.",
+        "lists": {
+          "stage": "Stage",
+          "qualification": "Qualification",
+          "experience": "Experience",
+          "goal": "Goal"
+        },
+        "effectColumns": {
+          "0": "Option",
+          "1": "What changes in the result"
+        },
+        "effect": {
+          "recommendations": "Main recommendations written for it, which take the place of the specialty's own when their other conditions match: {{list}}",
+          "addons": "“Also fits your choices” sections: {{list}}",
+          "points": "Points shown only to those who pick it: {{n}}",
+          "certificates": "Certificates that set years of experience for this qualification, so a result can say “Useful now” or “An option for later”: {{n}}",
+          "closes": "Certificates that don't accept this qualification, so they don't show: {{n}}",
+          "promotes": "Brings to the top: {{kinds}}",
+          "years": "Years of experience counted for timing: {{range}}",
+          "noExperience": "Experience isn't asked and counts as none",
+          "beforeGraduation": "Before graduation: no certificate is left out for the qualification, and any that asks for one shows as an option for later",
+          "inert": "Changes nothing in the result"
+        },
+        "range": {
+          "open": "{{min}}+",
+          "span": "{{min}}–{{max}}"
+        },
+        "kinds": {
+          "skill": "Skill",
+          "step": "Practical step",
+          "course": "Course",
+          "certificate": "Certificate"
+        },
+        "then": ", then ",
+        "examples": "Examples where the advice changes",
+        "examplesNote": "Visitors who pick the same specialty and differ in stage, qualification, experience or goal. Each result is what a visitor sees now (published, with evidence); a tinted cell differs from the first column.",
+        "aspect": "In the result",
+        "rows": {
+          "main": "Recommendation",
+          "order": "Order of its points",
+          "field": "Across the field",
+          "addons": "Also fits your choices",
+          "certificates": "Certificates and courses",
+          "closed": "Not shown for their qualification"
+        },
+        "levels": {
+          "field": "The field's general advice",
+          "general": "The general advice",
+          "none": "No recommendation"
+        },
+        "need": {
+          "required": "Required",
+          "optional": "Optional"
+        },
+        "timing": {
+          "now": "Useful now",
+          "later": "An option for later",
+          "check": "Check the requirement"
+        },
+        "untimedMark": "no timing",
+        "fromSection": {
+          "field": "from the field section",
+          "addon": "from an added section"
+        },
+        "specialtyOnly": "The specialty only",
+        "tryIt": "Try it in the simulator",
+        "arrow": " → ",
+        "listSeparator": ", ",
+        "itemSeparator": "; "
+      },
+      "preview": {
+        "title": "Career guidance network preview",
+        "lead": "Preview recommendations here before you publish them, and check the notes on the data. Drafts and anything without evidence show on this page only; it is not linked from the site menus and search engines do not list it.",
+        "source": "Data source",
+        "sheet": "Google file",
+        "read": "Last read",
+        "refresh": "Refresh data",
+        "refreshing": "Refreshing…",
+        "loading": "Reading the file…",
+        "unreachable": "The network file couldn't be read. Check that it is shared as “Anyone with the link: Viewer”, then press “Refresh data”.",
+        "counts": "Recommendations: {{published}} published, {{drafts}} draft, {{stopped}} stopped — points: {{points}} — evidence: {{evidence}}",
+        "consultation": "The consultation button opens: {{name}}",
+        "problems": "Notes on the data",
+        "noProblems": "No notes.",
+        "levels": {
+          "error": "Error",
+          "warning": "Warning"
+        },
+        "row": "Row {{n}}",
+        "simulator": "Try a result",
+        "simulatorNote": "Choose as a visitor would; the result shows in Arabic and English.",
+        "engines": {
+          "career": "Search by career path",
+          "specialty": "Search by specialty"
+        },
+        "dimensions": {
+          "field": "Field",
+          "specialty": "Specialty",
+          "stage": "Stage",
+          "qualification": "Qualification",
+          "experience": "Experience",
+          "goal": "Goal"
+        },
+        "drafts": "Show drafts and anything without evidence",
+        "chooseField": "Choose a field",
+        "anySpecialty": "No specialty",
+        "noExperience": "Experience is not asked at this stage",
+        "arabic": "بالعربي",
+        "english": "English",
+        "why": "Why this result?",
+        "shown": "Recommendation shown",
+        "levelNames": {
+          "exact": "Direct match",
+          "field": "The field's general advice: the specialty has none",
+          "general": "The general advice: neither the specialty nor the field has one",
+          "none": "No recommendation fits"
+        },
+        "score": "Weight",
+        "matched": "Conditions matched",
+        "noneMatched": "No conditions",
+        "candidates": "Main recommendations for these choices",
+        "candidateColumns": {
+          "0": "Number",
+          "1": "Status",
+          "2": "Fits",
+          "3": "Weight",
+          "4": "Reason"
+        },
+        "otherCandidates": "{{n}} other main recommendations, written for other fields and specialties than the visitor's choice, are not listed here.",
+        "addonCandidates": "Added sections for these choices",
+        "beyondMax": "Fits, but a result shows at most {{max}} added sections («max_addons»)",
+        "yes": "Yes",
+        "no": "No",
+        "blocked": {
+          "draft": "A draft visitors do not see",
+          "stopped": "Stopped",
+          "engine": "Not for this finder",
+          "unstated": "Needs “{{dimension}}”, which the visitor did not give",
+          "mismatch": "“{{dimension}}” does not match the visitor's choice",
+          "unsourced": "Its reason has no evidence, so visitors don't see it"
+        },
+        "all": "All recommendations",
+        "filter": "Search by number, field, specialty or title",
+        "filtered": "{{n}} of {{total}}",
+        "columns": {
+          "0": "Number",
+          "1": "Status",
+          "2": "Finder",
+          "3": "Conditions",
+          "4": "Points",
+          "5": "Products",
+          "6": "Evidence"
+        },
+        "evidenceMissing": "{{cited}} — {{missing}} missing",
+        "statuses": {
+          "draft": "Draft",
+          "published": "Published",
+          "stopped": "Stopped"
+        },
+        "engineNames": {
+          "career": "Career path",
+          "specialty": "Specialty",
+          "both": "Both"
+        },
+        "any": "Any choice",
+        "preview": "Preview",
+        "listSeparator": ", "
+      }
+    },
+    "nav": {
+      "about": "About Us",
+      "training": "Training & Development",
+      "certifications": "Professional Certifications",
+      "professional": "Career Services",
+      "business": "Business Solutions",
+      "resources": "Knowledge & Resources"
+    },
+    "issuers": {
+      "pmi": {
+        "name": "Project Management Institute",
+        "field": "Project, program and portfolio management",
+        "notes": {
+          "0": "A professional body that develops project management standards and awards certifications for different career stages.",
+          "1": "Examples include the PMP for project managers and the CAPM for foundational knowledge of the field."
+        }
+      },
+      "nebosh": {
+        "name": "National Examination Board in Occupational Safety and Health",
+        "field": "Occupational health, safety and the environment",
+        "notes": {
+          "0": "An awarding body for qualifications in occupational health and safety, risk management and the environment.",
+          "1": "Its qualifications include general certificates in occupational health and safety and advanced diplomas."
+        }
+      },
+      "iosh": {
+        "name": "Institution of Occupational Safety and Health",
+        "field": "Occupational safety and health, and professional development",
+        "notes": {
+          "0": "A professional body for occupational safety and health that offers qualifications and development paths for practitioners.",
+          "1": "The IOSH directory separates regulated qualifications, training courses and membership grades."
+        }
+      },
+      "isc2": {
+        "name": "ISC2",
+        "field": "Cybersecurity",
+        "notes": {
+          "0": "A professional body that awards cybersecurity certifications across different levels of experience.",
+          "1": "Examples include the CC for those entering the field and the CISSP for experienced practitioners."
+        }
+      },
+      "isaca": {
+        "name": "ISACA",
+        "field": "IT governance, audit, security and risk",
+        "notes": {
+          "0": "A professional body focused on IT governance, systems audit, risk management and information security.",
+          "1": "Examples include the CISA for information systems audit and the CISM for information security management."
+        }
+      },
+      "asq": {
+        "name": "American Society for Quality",
+        "field": "Quality, process improvement and organizational excellence",
+        "notes": {
+          "0": "A professional society dedicated to quality, auditing and process improvement.",
+          "1": "Its certifications include paths such as quality engineering and quality auditing."
+        }
+      },
+      "shrm": {
+        "name": "Society for Human Resource Management",
+        "field": "Human resources",
+        "notes": {
+          "0": "A professional society focused on the practice and management of human resources.",
+          "1": "It offers the SHRM-CP for professional roles and the SHRM-SCP for strategic roles."
+        }
+      },
+      "cipd": {
+        "name": "Chartered Institute of Personnel and Development",
+        "field": "Human resources, learning and development",
+        "notes": {
+          "0": "A professional body for human resources, learning and development.",
+          "1": "Its qualifications cover foundation, intermediate and advanced levels, depending on the path."
+        }
+      },
+      "cfa_institute": {
+        "name": "CFA Institute",
+        "field": "Finance and investment",
+        "notes": {
+          "0": "A professional organization for investment analysis, asset management and professional ethics.",
+          "1": "The CFA Program is a multi-level path in investment; review its professional requirements as well as the exams."
+        }
+      },
+      "peoplecert": {
+        "name": "PeopleCert",
+        "field": "Project management and IT service management",
+        "notes": {
+          "0": "An organization that runs exams and professional certifications in project management and IT service management.",
+          "1": "The paths it examines include PRINCE2 and ITIL."
+        }
+      },
+      "the_iia": {
+        "name": "The Institute of Internal Auditors",
+        "field": "Internal audit, risk and governance",
+        "notes": {
+          "0": "A professional body for internal audit, governance and risk.",
+          "1": "Examples include the Certified Internal Auditor (CIA) certification."
+        }
+      },
+      "pecb": {
+        "name": "PECB",
+        "field": "Management systems, audit and risk",
+        "notes": {
+          "0": "An organization that awards professional certifications in management systems, auditing and risk.",
+          "1": "It offers paths such as Lead Auditor and Lead Implementer for a number of ISO standards."
+        }
+      },
+      "cmi": {
+        "name": "Chartered Management Institute",
+        "field": "Management and leadership",
+        "notes": {
+          "0": "A professional institute specializing in management, leadership and manager development.",
+          "1": "It offers qualifications at several levels; the right level depends on experience and responsibility."
+        }
+      },
+      "icma": {
+        "name": "International City/County Management Association",
+        "field": "Public administration and local government",
+        "notes": {
+          "0": "A professional association for local government and city and county management.",
+          "1": "It runs a voluntary credentialing program for local government managers, subject to its requirements."
+        }
+      },
+      "ciwem": {
+        "name": "Chartered Institution of Water and Environmental Management",
+        "field": "Environment, sustainability and environmental engineering",
+        "notes": {
+          "0": "A professional institution for water and environmental management and environmental engineering.",
+          "1": "Its paths include professional registrations in the environment, based on the qualifications and experience required."
+        }
+      },
+      "iiba": {
+        "name": "International Institute of Business Analysis",
+        "field": "Business and data analysis",
+        "notes": {
+          "0": "An international institute dedicated to business analysis and the development of its practice.",
+          "1": "Its certifications cover different stages, including the ECBA for foundational knowledge and the CBAP for experienced practitioners."
+        }
+      },
+      "ima": {
+        "name": "Institute of Management Accountants",
+        "field": "Management accounting and finance",
+        "notes": {
+          "0": "A professional association for management accounting and finance within organizations.",
+          "1": "Its best-known certification is the CMA in management accounting."
+        }
+      },
+      "cips": {
+        "name": "Chartered Institute of Procurement & Supply",
+        "field": "Procurement and supply chain",
+        "notes": {
+          "0": "A professional body for procurement and supply management.",
+          "1": "It offers tiered qualifications in procurement and supply chain, from foundation certificates to diplomas."
+        }
+      }
+    },
+    "taxonomy": {
+      "fields": {
+        "0": {
+          "name": "Engineering",
+          "specialties": {
+            "0": "Civil Engineering",
+            "1": "Architectural Engineering",
+            "2": "Mechanical Engineering",
+            "3": "Electrical Engineering",
+            "4": "Industrial Engineering",
+            "5": "Chemical Engineering",
+            "6": "Petroleum Engineering",
+            "7": "Gas Engineering",
+            "8": "Mining Engineering",
+            "9": "Surveying Engineering",
+            "10": "Geomatics Engineering",
+            "11": "Environmental Engineering",
+            "12": "Safety Engineering",
+            "13": "Construction Engineering",
+            "14": "Transportation Engineering",
+            "15": "Water Engineering",
+            "16": "Energy Engineering",
+            "17": "Materials Engineering",
+            "18": "Manufacturing Engineering",
+            "19": "Production Engineering",
+            "20": "Maintenance Engineering",
+            "21": "Facilities Engineering",
+            "22": "Aeronautical Engineering",
+            "23": "Aerospace Engineering",
+            "24": "Nuclear Engineering",
+            "25": "Computer Engineering",
+            "26": "Software Engineering",
+            "27": "Network Engineering",
+            "28": "Telecommunications Engineering",
+            "29": "Electronics Engineering",
+            "30": "Control & Automation Engineering",
+            "31": "Mechatronics Engineering"
+          }
+        },
+        "1": {
+          "name": "Management & Business",
+          "specialties": {
+            "0": "Business Administration",
+            "1": "Public Administration",
+            "2": "Office Management",
+            "3": "Executive Secretarial Work",
+            "4": "Human Resources Management",
+            "5": "Management Information Systems",
+            "6": "Project Management",
+            "7": "Operations Management",
+            "8": "Quality Management",
+            "9": "Risk Management",
+            "10": "Change Management",
+            "11": "Strategic Management",
+            "12": "Executive Management",
+            "13": "Procurement Management",
+            "14": "Contract Management",
+            "15": "Warehouse Management",
+            "16": "Supply Chain Management",
+            "17": "Logistics",
+            "18": "Facilities Management",
+            "19": "Asset Management",
+            "20": "Real Estate Management",
+            "21": "Property Management",
+            "22": "Event Management",
+            "23": "Exhibition Management",
+            "24": "Restaurant Management",
+            "25": "Hotel Management",
+            "26": "Tourism Management",
+            "27": "Educational Administration",
+            "28": "Sports Management",
+            "29": "Entrepreneurship",
+            "30": "E-commerce"
+          }
+        },
+        "2": {
+          "name": "Accounting & Finance",
+          "specialties": {
+            "0": "Accounting",
+            "1": "Finance",
+            "2": "Financing",
+            "3": "Economics",
+            "4": "Banking",
+            "5": "Insurance",
+            "6": "Investment",
+            "7": "Financial Analysis",
+            "8": "Internal Audit",
+            "9": "Auditing",
+            "10": "Zakat & Tax",
+            "11": "Budgeting & Costing",
+            "12": "Financial Control",
+            "13": "Financial Compliance",
+            "14": "Anti-Money Laundering",
+            "15": "Fintech"
+          }
+        },
+        "3": {
+          "name": "Computing & IT",
+          "specialties": {
+            "0": "Computer Science",
+            "1": "Information Technology",
+            "2": "Information Systems",
+            "3": "Software Development",
+            "4": "Web Development",
+            "5": "App Development",
+            "6": "Databases",
+            "7": "Networking",
+            "8": "Technical Support",
+            "9": "Systems Administration",
+            "10": "IT Infrastructure",
+            "11": "Cloud Computing",
+            "12": "Cybersecurity",
+            "13": "Information Security",
+            "14": "Data Science",
+            "15": "Data Analysis",
+            "16": "Artificial Intelligence",
+            "17": "Machine Learning",
+            "18": "Internet of Things",
+            "19": "Digital Transformation",
+            "20": "Business Automation",
+            "21": "User Experience (UX)",
+            "22": "User Interface (UI)",
+            "23": "Human-Computer Interaction",
+            "24": "Geographic Information Systems (GIS)",
+            "25": "IT Project Management"
+          }
+        },
+        "4": {
+          "name": "Law & Regulations",
+          "specialties": {
+            "0": "Law",
+            "1": "Regulations",
+            "2": "Sharia",
+            "3": "Judicial Studies",
+            "4": "Legal Practice",
+            "5": "Contracts",
+            "6": "Claims",
+            "7": "Arbitration",
+            "8": "Compliance",
+            "9": "Governance",
+            "10": "Intellectual Property",
+            "11": "Data Protection",
+            "12": "Labor Regulations",
+            "13": "Commercial Regulations"
+          }
+        },
+        "5": {
+          "name": "Education",
+          "specialties": {
+            "0": "Education",
+            "1": "Kindergarten",
+            "2": "Special Education",
+            "3": "Learning Disabilities",
+            "4": "Student Counseling",
+            "5": "Guidance & Counseling",
+            "6": "Educational Technology",
+            "7": "Curriculum & Teaching Methods",
+            "8": "Educational Leadership",
+            "9": "E-learning",
+            "10": "Measurement & Evaluation",
+            "11": "Arabic Language",
+            "12": "English Language",
+            "13": "Islamic Studies",
+            "14": "Quran & Quranic Sciences",
+            "15": "Mathematics",
+            "16": "Physics",
+            "17": "Chemistry",
+            "18": "Biology",
+            "19": "Science",
+            "20": "Social Studies",
+            "21": "History",
+            "22": "Geography",
+            "23": "Art Education",
+            "24": "Physical Education",
+            "25": "Educational Psychology",
+            "26": "Vocational Training & Education"
+          }
+        },
+        "6": {
+          "name": "Safety & Risk Management",
+          "specialties": {
+            "0": "Occupational Safety & Health",
+            "1": "Industrial Security",
+            "2": "Fire Safety",
+            "3": "Firefighting",
+            "4": "Emergency Management",
+            "5": "Crisis Management",
+            "6": "Business Continuity",
+            "7": "Facility Security",
+            "8": "Incident Investigation",
+            "9": "Risk Assessment",
+            "10": "Permits & Safe Systems of Work"
+          }
+        },
+        "7": {
+          "name": "Operations & Maintenance",
+          "specialties": {
+            "0": "Operations",
+            "1": "Maintenance",
+            "2": "Mechanical Maintenance",
+            "3": "Electrical Maintenance",
+            "4": "Facilities Maintenance",
+            "5": "Equipment Maintenance",
+            "6": "HVAC & Refrigeration",
+            "7": "Electrical Work",
+            "8": "Electronics",
+            "9": "Welding",
+            "10": "Plumbing",
+            "11": "Carpentry",
+            "12": "Painting",
+            "13": "Mechanics",
+            "14": "Equipment Operation",
+            "15": "Technical Inspection",
+            "16": "Quality Control",
+            "17": "Workshop Management",
+            "18": "Fleet Management",
+            "19": "Transport"
+          }
+        },
+        "8": {
+          "name": "Marketing & Media",
+          "specialties": {
+            "0": "Marketing",
+            "1": "Digital Marketing",
+            "2": "Sales",
+            "3": "Customer Service",
+            "4": "Customer Experience",
+            "5": "Public Relations",
+            "6": "Corporate Communication",
+            "7": "Media",
+            "8": "Journalism",
+            "9": "Radio & Television",
+            "10": "Content Creation",
+            "11": "Copywriting",
+            "12": "Social Media Management",
+            "13": "Graphic Design",
+            "14": "Advertising Design",
+            "15": "Photography",
+            "16": "Video Editing",
+            "17": "Media Production",
+            "18": "Branding"
+          }
+        },
+        "9": {
+          "name": "Design & Arts",
+          "specialties": {
+            "0": "Interior Design",
+            "1": "Fashion Design",
+            "2": "Product Design",
+            "3": "Industrial Design",
+            "4": "Visual Arts",
+            "5": "Applied Arts",
+            "6": "Drawing & Painting",
+            "7": "Animation",
+            "8": "Game Design"
+          }
+        },
+        "10": {
+          "name": "Tourism & Hospitality",
+          "specialties": {
+            "0": "Tourism",
+            "1": "Hotel Operations",
+            "2": "Hospitality",
+            "3": "Food & Beverage Management",
+            "4": "Tour Guiding",
+            "5": "Event Planning",
+            "6": "Crowd Management",
+            "7": "Protocol & Etiquette"
+          }
+        },
+        "11": {
+          "name": "Agriculture & Environment",
+          "specialties": {
+            "0": "Agriculture",
+            "1": "Plant Production",
+            "2": "Animal Production",
+            "3": "Plant Protection",
+            "4": "Food Science",
+            "5": "Food Safety",
+            "6": "Environment",
+            "7": "Sustainability",
+            "8": "Waste Management",
+            "9": "Food Security",
+            "10": "Fisheries",
+            "11": "Natural Resources"
+          }
+        },
+        "12": {
+          "name": "Sciences",
+          "specialties": {
+            "0": "Statistics",
+            "1": "Microbiology",
+            "2": "Biochemistry",
+            "3": "Biotechnology",
+            "4": "Environmental Science",
+            "5": "Geology",
+            "6": "Geophysics",
+            "7": "Astronomy",
+            "8": "Marine Science",
+            "9": "Scientific Laboratories",
+            "10": "Materials Science"
+          }
+        },
+        "13": {
+          "name": "Languages & Humanities",
+          "specialties": {
+            "0": "Languages & Translation",
+            "1": "Sociology",
+            "2": "Psychology",
+            "3": "Social Work",
+            "4": "Philosophy",
+            "5": "Islamic Outreach (Da'wah)",
+            "6": "Islamic Culture",
+            "7": "Library & Information Science",
+            "8": "Archaeology",
+            "9": "Nonprofit Sector"
+          }
+        },
+        "14": {
+          "name": "Sales & Service",
+          "specialties": {
+            "0": "Retail",
+            "1": "Cashiering",
+            "2": "Call Centers",
+            "3": "Beneficiary Experience",
+            "4": "Branch Management",
+            "5": "Customer Relations",
+            "6": "Operational Processes",
+            "7": "Administrative Coordination",
+            "8": "Administrative Support",
+            "9": "Reception",
+            "10": "Guest Services"
+          }
+        }
+      }
+    },
+    "finder": {
+      "options": {
+        "stage": {
+          "0": "Student",
+          "1": "Recent graduate",
+          "2": "Job seeker",
+          "3": "Employee",
+          "4": "Manager or leader",
+          "5": "Self-employed"
+        },
+        "qualification": {
+          "0": "High school",
+          "1": "Diploma",
+          "2": "Bachelor's degree",
+          "3": "Postgraduate studies"
+        },
+        "experience": {
+          "0": "No experience",
+          "1": "Less than 3 years",
+          "2": "3 to 5 years",
+          "3": "6 to 10 years",
+          "4": "More than 10 years"
+        },
+        "goal": {
+          "0": "Earn a professional certification",
+          "1": "Develop my professional skills",
+          "2": "Advance my career",
+          "3": "Get ready for the job market",
+          "4": "Develop my leadership skills",
+          "5": "Change my career path",
+          "6": "Explore development opportunities"
+        }
+      }
+    },
+    "card": {
+      "wishlist": "Add to or remove from your wishlist",
+      "discount": "{{percent}}% off",
+      "sale": "Sale",
+      "remained": "{{count}} left",
+      "left": "left",
+      "soldOut": "Sold out",
+      "rating": "Rated {{stars}} out of {{max}}",
+      "before": "Price before discount:",
+      "from": "From"
+    }
+  }
+}

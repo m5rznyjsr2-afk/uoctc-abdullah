@@ -1,0 +1,164 @@
+{% set hrdf = theme.settings.get('resources_hrdf_logo') %}
+{% set hrdf_logo = (hrdf is iterable ? hrdf.url|default('') : hrdf)|default('')|trim %}
+{% set hrdf_url = 'https://www.hrdf.org.sa/' ~ (language.code == 'en' ? 'en/' : '') ~ 'products-and-services/programs/individuals/training/professional-certificates/' %}
+{% set direct_url = hrdf_url ~ 'direct-support' %}
+{# Source order is shared by the backdrop and by the searchable awarding body guide. #}
+{% set issuers = [
+    ['PMI', 'https://www.pmi.org/certifications/'],
+    ['NEBOSH', 'https://www.nebosh.org.uk/qualifications'],
+    ['IOSH', 'https://iosh.com/qualifications-and-courses/qualification-directory'],
+    ['ISC2', 'https://www.isc2.org/certifications'],
+    ['ISACA', 'https://www.isaca.org/credentialing/certifications'],
+    ['ASQ', 'https://www.asq.org/cert'],
+    ['SHRM', 'https://www.shrm.org/credentials/certification'],
+    ['CIPD', 'https://www.cipd.org/en/learning/qualifications'],
+    ['CFA Institute', 'https://www.cfainstitute.org/programs/cfa-program'],
+    ['PeopleCert', 'https://www.peoplecert.org/candidates'],
+    ['The IIA', 'https://www.theiia.org/en/certifications'],
+    ['PECB', 'https://pecb.com/en/skills'],
+    ['CMI', 'https://www.managers.org.uk/education-and-learning/qualifications/'],
+    ['ICMA', 'https://www.icma.org/icma-voluntary-credentialing-program'],
+    ['CIWEM', 'https://www.ciwem.org/membership/cenv'],
+    ['IIBA', 'https://www.iiba.org/about-iiba/iiba-certifications/'],
+    ['IMA', 'https://www.imanet.org/ima-certifications/cma-certification'],
+    ['CIPS', 'https://1prd-dxp.cips.org/supply-chain-qualifications']
+] %}
+{% set articles = [
+    'https://www.weforum.org/publications/the-future-of-jobs-report-2025/3-skills-outlook',
+    'https://iosh.com/cpd',
+    'https://www.ipa.edu.sa/ar/corporate-training',
+    'https://fcms.bsigroup.com/en-US/products-and-services/training-courses-and-qualifications/custom-training/'
+] %}
+
+<div class="uo">
+  <div class="pagebody" data-site-page="resources">
+    <section class="pagehero" data-page="resources">
+      <div class="wrap">
+        <div class="crumb">
+          <a{% if kafaat.home %} href="{{ kafaat.home|e }}"{% endif %}>{{ trans('uoctc.crumb.home') }}</a> / {{ trans('uoctc.resources.page.title') }}
+        </div>
+        <div class="goldline"></div>
+        <h1>{{ trans('uoctc.resources.page.title') }}</h1>
+        <p class="lead">{{ trans('uoctc.resources.page.lead') }}</p>
+      </div>
+    </section>
+
+    <div class="knowledge-landscape">
+      <div class="credential-wall" aria-hidden="true">
+        {% for issuer in issuers %}<span>{{ issuer[0] }}</span>{% endfor %}
+      </div>
+      <section class="section knowledge-panel subsection" id="support">
+        <div class="wrap reveal">
+          <div class="hrdf-feature">
+            <a class="hrdf-wordmark" href="{{ hrdf_url }}" target="_blank" rel="noopener">
+              {% if hrdf_logo %}
+                <img class="support-official-logo" src="{{ hrdf_logo|e }}" alt="{{ trans('uoctc.resources.page.hrdfLogo') }}" width="1000" height="537">
+              {% endif %}
+              <span>{{ trans('uoctc.resources.page.hrdfName') }}</span>
+            </a>
+            <div>
+              <h2>{{ trans('uoctc.resources.page.supportTitle') }}</h2>
+              <p>{{ trans('uoctc.resources.page.supportText') }}</p>
+            </div>
+          </div>
+          <div class="support-steps">
+            <article>
+              <b>01</b>
+              <h3>{{ trans('uoctc.resources.page.step1') }}</h3>
+              <p>{{ trans('uoctc.resources.page.step1Text') }}</p>
+              <a class="textlink" href="{{ hrdf_url }}" target="_blank" rel="noopener">{{ trans('uoctc.resources.page.step1Link') }}</a>
+            </article>
+            <article>
+              <b>02</b>
+              <h3>{{ trans('uoctc.resources.page.step2') }}</h3>
+              <p>{{ trans('uoctc.resources.page.step2Text') }}</p>
+              <blockquote class="hadaf-citation" cite="{{ direct_url }}">{{ trans('uoctc.resources.page.step2Quote') }}</blockquote>
+              <a class="textlink" href="{{ direct_url }}" target="_blank" rel="noopener">{{ trans('uoctc.resources.page.step2Link') }}</a>
+            </article>
+            <article>
+              <b>03</b>
+              <h3>{{ trans('uoctc.resources.page.step3') }}</h3>
+              <p>{{ trans('uoctc.resources.page.step3Text') }}</p>
+              <a class="btn" href="{{ direct_url }}" target="_blank" rel="noopener">{{ trans('uoctc.resources.page.step3Cta') }}</a>
+            </article>
+          </div>
+          <details class="hadaf-eligibility-toggle">
+            <summary>{{ trans('uoctc.resources.page.rulesToggle') }}</summary>
+            <div class="support-rules hadaf-eligibility-content">
+              <p class="note">{{ trans('uoctc.resources.page.rulesNote') }}</p>
+              <ul class="hadaf-rule-list">
+                {% for i in 0..6 %}<li>{{ trans('uoctc.resources.page.rules.' ~ i) }}</li>{% endfor %}
+              </ul>
+              <blockquote class="hadaf-citation" cite="{{ hrdf_url }}">{{ trans('uoctc.resources.page.rulesQuote') }}</blockquote>
+              <p>
+                <strong>{{ trans('uoctc.resources.page.documentsLabel') }}</strong>
+                {{ trans('uoctc.resources.page.documents') }}
+              </p>
+              <p>{{ trans('uoctc.resources.page.process') }}</p>
+              <div class="hadaf-official-links">
+                <a class="textlink" href="{{ hrdf_url }}" target="_blank" rel="noopener">{{ trans('uoctc.resources.page.officialText') }}</a>
+                <a class="textlink" href="{{ direct_url }}" target="_blank" rel="noopener">{{ trans('uoctc.resources.page.officialDocs') }}</a>
+              </div>
+              <p class="note hadaf-reviewed">{{ trans('uoctc.resources.page.reviewed') }}</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section knowledge-panel subsection" id="guide">
+        <div class="wrap reveal">
+          <h2>{{ trans('uoctc.resources.page.guideTitle') }}</h2>
+          <p class="lead">{{ trans('uoctc.resources.page.guideLead') }}</p>
+          <label class="guide-search">
+            {{ trans('uoctc.resources.guide.search') }}
+            <input type="search" placeholder="{{ trans('uoctc.resources.guide.placeholder')|e }}">
+          </label>
+          <div class="issuer-grid" data-show="{{ trans('uoctc.resources.guide.show')|e }}" data-hide="{{ trans('uoctc.resources.guide.hide')|e }}">
+            {% for issuer in issuers %}
+              {% set key = issuer[0]|lower|replace({' ': '_'}) %}
+              {% set prefix = 'uoctc.issuers.' ~ key ~ '.' %}
+              {% set name = trans(prefix ~ 'name') %}
+              <article class="issuer-entry" data-issuer="{{ key }}" data-short="{{ issuer[0] }}">
+                <button type="button" class="issuer-disclosure" aria-controls="issuer-detail-{{ loop.index0 }}" aria-expanded="false">
+                  <span class="issuer-title" role="heading" aria-level="3">{{ name }}{% if issuer[0] not in name %} ({{ issuer[0] }}){% endif %}</span>
+                  <span class="issuer-field">{{ trans(prefix ~ 'field') }}</span>
+                  <span class="issuer-toggle-label">{{ trans('uoctc.resources.guide.show') }}</span>
+                </button>
+                <div class="issuer-expanded" id="issuer-detail-{{ loop.index0 }}" hidden>
+                  <p>{{ trans(prefix ~ 'notes.0') }}</p>
+                  <p>{{ trans(prefix ~ 'notes.1') }}</p>
+                  <a class="textlink" href="{{ issuer[1] }}" target="_blank" rel="noopener">{{ trans('uoctc.resources.guide.official') }}</a>
+                </div>
+              </article>
+            {% endfor %}
+            <p role="status" hidden>{{ trans('uoctc.resources.guide.empty') }}</p>
+          </div>
+          <p class="note">{{ trans('uoctc.resources.page.guideNote') }}</p>
+        </div>
+      </section>
+
+      <section class="section knowledge-panel subsection" id="articles">
+        <div class="wrap reveal">
+          <h2>{{ trans('uoctc.resources.page.articlesTitle') }}</h2>
+          <div class="editorial-grid">
+            {% for url in articles %}
+              {% set prefix = 'uoctc.resources.page.editorial.' ~ loop.index0 ~ '.' %}
+              <article class="editorial-entry">
+                <div class="kicker">{{ trans(prefix ~ 'kicker') }}</div>
+                <h3>{{ trans(prefix ~ 'title') }}</h3>
+                <p>{{ trans(prefix ~ 'text') }}</p>
+                <a class="textlink" href="{{ url }}" target="_blank" rel="noopener">{{ trans('uoctc.resources.page.readSource') }}</a>
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <section class="section knowledge-panel subsection" id="videos">
+        <div class="wrap reveal">
+          {% include 'components.kafaat.video-block' %}
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

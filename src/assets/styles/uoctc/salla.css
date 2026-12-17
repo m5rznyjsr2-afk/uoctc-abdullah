@@ -1,0 +1,902 @@
+/*
+ * Salla's own pages (product, listing and search, cart, blog, not-found, the account pages,
+ * loyalty, the thank-you page) and the built-in home blocks in the look of the centre's
+ * pages, so the whole store reads as one site:
+ * the deep green band of the page heroes behind the breadcrumb trail, green headings under
+ * a short gold line, white boxes with a thin sage border and a gold top line (as the
+ * product card, cards.css), sage-paper bands, Arial, and the 5px corners of `.uo .btn`.
+ *
+ * Only the engine's and the starter's markup is styled here: no hook slot, option, quantity,
+ * coupon, note, quick-buy, sharing, review or account field is moved or hidden. The
+ * centre's own pages, header and footer (`.uo`) are left as they were.
+ *
+ * Contrast: every text is 4.5:1 or more on its background (crumbs #e1ebe5 on the green band
+ * 7.4:1, muted #52645f on the paper 5.8:1, teal links 6.4:1); the gold stars are 3.9:1.
+ */
+:root {
+  --kf-green: #084442;
+  --kf-green-deep: #062e2d;
+  --kf-teal: #0a6563;
+  --kf-gold: #bc9649;
+  --kf-gold-line: #e3c17c;
+  --kf-gold-soft: #e6c78a;
+  --kf-gold-ink: #17332e;
+  --kf-star: #a07c34;
+  --kf-ink: #192725;
+  --kf-muted: #52645f;
+  --kf-line: #dfe7e3;
+  --kf-paper: #f6f7f5;
+
+  /* One corner for Salla's widgets and buttons: the 5px of the centre's buttons. Salla's web
+     components read only this token (global.scss). */
+  --s-radius: 5px;
+
+  /* Sale prices (`text-red-800`) in the centre's green, as on the product card; the old price
+     stays struck through beside it. Sale badges keep their own colours. */
+  --theme-sale: 8 68 66;
+}
+
+/* The centre's pages, header and footer keep the corners their Salla widgets had. */
+.uo {
+  --s-radius: 16px;
+}
+
+.s-button-btn,
+.s-price-range-number-input,
+#coupon-input,
+.sticky-product-bar__btn .s-button-btn,
+.sticky-product-bar__btn .s-button-element {
+  border-radius: var(--s-radius);
+}
+
+/* The quantity stepper (product page and cart) in the same corners. */
+.s-quantity-input .s-quantity-input-container {
+  border-color: var(--kf-line);
+  border-radius: var(--s-radius);
+}
+
+.s-quantity-input .s-quantity-input-button {
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------ the trail band */
+
+/* The page heroes' green behind the breadcrumb trail (breadcrumb.scss draws the band; phones
+   still hide it). Not on the account pages' banner, which is the band itself (below). */
+.breadcrumbs:not(.profile-header .breadcrumbs) {
+  background: linear-gradient(270deg, var(--kf-green-deep), var(--kf-green) 55%, #0b524f);
+  margin-bottom: 1.75rem;
+}
+
+[dir='ltr'] .breadcrumbs:not(.profile-header .breadcrumbs) {
+  background: linear-gradient(90deg, var(--kf-green-deep), var(--kf-green) 55%, #0b524f);
+}
+
+.breadcrumbs:not(.profile-header .breadcrumbs) .s-breadcrumb-item,
+.breadcrumbs:not(.profile-header .breadcrumbs) .s-breadcrumb-item a,
+.breadcrumbs:not(.profile-header .breadcrumbs) .s-breadcrumb-item span {
+  color: #e1ebe5;
+}
+
+.breadcrumbs:not(.profile-header .breadcrumbs) .s-breadcrumb-item a:hover span {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.breadcrumbs:not(.profile-header .breadcrumbs) .s-breadcrumb-item:last-child > span {
+  color: #fff;
+  font-weight: 700;
+}
+
+.breadcrumbs:not(.profile-header .breadcrumbs) .s-breadcrumb-arrow,
+.breadcrumbs:not(.profile-header .breadcrumbs) .s-breadcrumb-arrow svg {
+  color: var(--kf-gold-line);
+  fill: currentColor;
+}
+
+/* ------------------------------------------------------------------ page headings */
+
+/* The pages' own titles: listing, search and offers (`#page-main-title`), the brands, a
+   product, a blog article, the blog's categories, the cart's summary and the reviews. Green;
+   the larger ones under the heroes' gold line.
+
+   No selector here names a Tailwind utility (`font-bold`, `lg:sticky`, …): Tailwind's `@apply`
+   copies every rule whose selector holds the class it applies, so each one would be repeated
+   for every component of the theme that applies it. */
+#page-main-title,
+.product-single [id^='product-'] h1,
+.blog-single .main-content > h1,
+.blog-index nav > h2,
+.brands-index h1,
+.cart div:has(> div > #sub-total) > h2,
+.s-comments-title {
+  color: var(--kf-green);
+  font-weight: 700;
+}
+
+#page-main-title,
+.blog-single .main-content > h1 {
+  font-size: clamp(1.5rem, 1.15rem + 0.9vw, 2rem);
+  line-height: 1.45;
+  margin-bottom: 1.25rem;
+}
+
+#page-main-title::before,
+.blog-single .main-content > h1::before,
+.blog-index nav > h2::before,
+.s-comments-title::before {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-bottom: 12px;
+  background: var(--kf-gold);
+}
+
+/* The listing's loading title (ProductListSkeleton) takes the title's line, so nothing moves
+   when the words arrive. */
+#page-main-title .s-skeleton-pulse {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Phones hide the trail band (breadcrumb.scss): the title keeps a gap under the header. */
+@media (max-width: 767px) {
+  #page-main-title,
+  .s-category-head {
+    margin-top: 1rem;
+  }
+
+  .s-category-head #page-main-title {
+    margin-top: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ listing and search */
+
+.s-catalog-toolbar {
+  border-color: var(--kf-line);
+  border-radius: 8px;
+  background: var(--kf-paper);
+}
+
+.s-catalog-toolbar__filters-toggle,
+.s-catalog-toolbar__filters-trigger,
+.s-catalog-toolbar__views button {
+  border-radius: var(--s-radius);
+  color: var(--kf-ink);
+}
+
+.s-catalog-toolbar__filters-toggle:hover,
+.s-catalog-toolbar__filters-trigger:hover {
+  background: #fff;
+  color: var(--kf-green);
+}
+
+.s-catalog-toolbar__views button[aria-pressed='true'] {
+  background: var(--kf-green);
+  color: #fff;
+}
+
+.s-catalog-toolbar__sort {
+  color: var(--kf-ink);
+}
+
+.s-catalog-toolbar__sort b {
+  color: var(--kf-green);
+}
+
+#filters-menu .s-filters-widget-container,
+#filters-menu-mobile .s-filters-widget-container {
+  border-color: var(--kf-line);
+}
+
+.s-filters-widget-title {
+  color: var(--kf-green);
+  font-weight: 700;
+}
+
+.s-filters-checkbox,
+.s-filters-radio {
+  accent-color: var(--kf-green);
+}
+
+/* Nothing found: the bag in the sage of the borders, the line in the muted text. */
+.no-content-placeholder .icon {
+  color: #b9cdc5;
+}
+
+.no-content-placeholder p {
+  color: var(--kf-muted);
+  font-weight: 700;
+}
+
+/* A category's image and description beside its name (CategoryHeader), when the store gives
+   them: the image square in the cards' corner and border, the words in the muted text. */
+.s-category-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.s-category-head__image {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border: 1px solid var(--kf-line);
+  border-radius: 8px;
+  background: var(--kf-paper);
+}
+
+.s-category-head__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.s-category-head #page-main-title {
+  margin-bottom: 0.5rem;
+}
+
+.s-category-head #page-main-title:last-child {
+  margin-bottom: 0;
+}
+
+.s-category-head__text {
+  max-width: 72ch;
+  color: var(--kf-muted);
+  line-height: 1.8;
+}
+
+.s-category-head__text a {
+  color: var(--kf-teal);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  .s-category-head {
+    gap: 0.875rem;
+  }
+
+  .s-category-head__image {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+/* ------------------------------------------------------------------ product page */
+
+.product-single #btn-show-more {
+  color: var(--kf-teal);
+  font-weight: 700;
+}
+
+/* The product's offers: a paper box with the gold top line, its cards white. */
+.s-offer-wrapper {
+  background: var(--kf-paper);
+  border: 1px solid var(--kf-line);
+  border-top: 2px solid var(--kf-gold);
+  border-radius: 8px;
+}
+
+.s-offer-wrapper .s-slider-block__title h2 {
+  color: var(--kf-green);
+  font-weight: 700;
+}
+
+.s-offer-card {
+  background: #fff;
+  border: 1px solid var(--kf-line);
+  border-radius: 8px;
+}
+
+.s-offer-card-icon {
+  color: var(--kf-green);
+}
+
+.s-offer-card-title {
+  color: var(--kf-ink);
+}
+
+/* The reviews: a paper band under a thin line, as the centre's sections. */
+.product-single .s-block--full-bg:has(salla-comments) {
+  background: var(--kf-paper);
+  border-block-start: 1px solid var(--kf-line);
+}
+
+/* ------------------------------------------------------------------ cart */
+
+/* Free shipping, the gift and the order summary (the box that holds the subtotal): white boxes
+   with the gold top line, in place of the starter's flat gray (cart.scss). */
+.cart #free-shipping,
+.cart #cart-gifting,
+.cart div:has(> div > #sub-total) {
+  border: 1px solid var(--kf-line);
+  border-top: 2px solid var(--kf-gold);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.cart .cart-titles {
+  border-color: var(--kf-line);
+  color: var(--kf-green);
+}
+
+.cart .cart-item {
+  border-color: var(--kf-line);
+}
+
+.cart .cart-options > form {
+  border-color: var(--kf-line);
+  border-radius: 8px;
+}
+
+/* An item's note: the label in green, the field in the boxes' sage line, "saved" in green. */
+.cart-item-note__label,
+.cart-item-note__status[data-state='saved'] {
+  color: var(--kf-green);
+}
+
+.cart-item-note__field {
+  border-color: var(--kf-line);
+  border-radius: var(--s-radius);
+}
+
+.cart-item-note__hint {
+  color: var(--kf-muted);
+}
+
+/* ------------------------------------------------------------------ blog */
+
+.blog-index .post-entry,
+.blog-single .main-content.blog-category {
+  border: 1px solid var(--kf-line);
+  border-radius: 8px;
+}
+
+.blog-index .post-entry {
+  border-top: 2px solid var(--kf-gold);
+}
+
+.blog-index .post-entry:hover {
+  box-shadow: 0 14px 32px rgb(8 68 66 / 0.1);
+}
+
+.blog-index .post-entry__title {
+  color: var(--kf-ink);
+}
+
+.blog-index .post-entry:hover .post-entry__title {
+  color: var(--kf-green);
+}
+
+.blog-index .blog-slider,
+.blog-index .post-entry__image {
+  border-radius: 8px;
+}
+
+.blog-index nav:has(> h2) li a:hover,
+.blog-single .main-content.blog-category a:hover {
+  color: var(--kf-green);
+}
+
+.blog-single .main-content.blog-category article h2,
+.blog-single .main-content.blog-category article h3 {
+  color: var(--kf-green);
+}
+
+/* ------------------------------------------------------------------ not found */
+
+/* The engine's error page (ErrorPage): the code in green under the gold line, the way back
+   as the centre's button. */
+[data-testid='error-code'] {
+  color: var(--kf-green);
+}
+
+[data-testid='error-code']::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin: 16px auto 0;
+  background: var(--kf-gold);
+}
+
+[data-testid='error-code'] ~ h2 {
+  color: var(--kf-ink);
+  font-weight: 700;
+}
+
+[data-testid='error-code'] ~ p {
+  color: var(--kf-muted);
+}
+
+[data-testid='error-code'] ~ a {
+  min-height: 48px;
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ account pages */
+
+/* The engine's CustomerLayout (profile, orders, wallet, wishlist, notifications, loyalty
+   points): the heroes' green band behind the trail, the menu in a white box with the gold top
+   line, the page's title green under the gold line. Every form, list and field stays where it
+   is. The band is the starter's `.profile-header.gradient-bg` (common.scss, user-pages.scss),
+   whose own colour is the store's primary and, below 1024px, none. On phones the trail and so
+   the band are hidden (breadcrumb.scss). The layout's block after the band holds the menu and
+   the page, hence `.profile-header + *`: `.sidebar` and `.main-content` are other pages'
+   classes too. */
+.profile-header.gradient-bg {
+  background-color: var(--kf-green);
+  background-image: linear-gradient(270deg, var(--kf-green-deep), var(--kf-green) 55%, #0b524f);
+}
+
+[dir='ltr'] .profile-header.gradient-bg {
+  background-image: linear-gradient(90deg, var(--kf-green-deep), var(--kf-green) 55%, #0b524f);
+}
+
+.profile-header.gradient-bg .s-breadcrumb-item a,
+.profile-header.gradient-bg .s-breadcrumb-item span {
+  color: #e1ebe5;
+  opacity: 1;
+}
+
+.profile-header.gradient-bg .s-breadcrumb-item a:hover span {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.profile-header.gradient-bg .s-breadcrumb-item:last-child > span {
+  color: #fff;
+  font-weight: 700;
+}
+
+.profile-header.gradient-bg .s-breadcrumb-arrow svg {
+  color: var(--kf-gold-line);
+  fill: currentColor;
+}
+
+/* The menu's box, beside the page from 1024px (below it the menu is in the header's). */
+@media (min-width: 1024px) {
+  .profile-header + * .sidebar {
+    border: 1px solid var(--kf-line);
+    border-top: 2px solid var(--kf-gold);
+    border-radius: 8px;
+    box-shadow: none;
+  }
+}
+
+.profile-header + * .s-user-menu-inline .s-user-menu-dropdown-item-link {
+  color: var(--kf-ink);
+}
+
+.profile-header + * .s-user-menu-inline .s-user-menu-dropdown-item-link:hover {
+  background: var(--kf-paper);
+  color: var(--kf-green);
+}
+
+.profile-header + * .avatar-wrap {
+  background: var(--kf-paper);
+  box-shadow: 0 0 0 1px var(--kf-line);
+}
+
+.profile-header + * .avatar-placeholder .sicon-user {
+  color: var(--kf-green);
+}
+
+.profile-header + * .main-content > h1 {
+  color: var(--kf-green);
+  font-size: 1.375rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.profile-header + * .main-content > h1::before {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-bottom: 10px;
+  background: var(--kf-gold);
+}
+
+/* Phones centre the title (the engine's `text-center`, start-aligned from 640px). */
+@media (max-width: 639px) {
+  .profile-header + * .main-content > h1::before {
+    margin-inline: auto;
+  }
+}
+
+/* The orders' status tabs (user-pages.scss): the chosen one green. */
+.s-orders-filters-item {
+  border-color: var(--kf-line);
+}
+
+.s-orders-filters-item:hover {
+  border-color: var(--kf-green);
+  color: var(--kf-green);
+}
+
+.s-orders-filters-item-active,
+.s-orders-filters-item-active:hover {
+  border-color: var(--kf-green);
+  background-color: var(--kf-green);
+  color: #fff;
+}
+
+/* ------------------------------------------------------------------ loyalty */
+
+/* The loyalty programme (<salla-loyalty-program>) and the points history: the trail on the
+   band of the other pages, the hero on the paper (or under the heroes' green veil when the
+   store gives it a photo), the panels in the centre's green, the exchange box with the gold
+   top line, the history's head on the paper. */
+
+/* loyalty.scss gives this trail white words with a shadow and no bottom padding, for a photo
+   that is not behind it: on the band they read as on the other pages. */
+.loyalty .breadcrumbs:not(.profile-header .breadcrumbs) {
+  padding-block: 1.25rem;
+}
+
+.loyalty .breadcrumbs:not(.profile-header .breadcrumbs) .s-breadcrumb-item a,
+.loyalty .breadcrumbs:not(.profile-header .breadcrumbs) .s-breadcrumb-item span {
+  text-shadow: none;
+}
+
+.s-loyalty-program-hero-background {
+  border-color: var(--kf-line);
+  background-color: var(--kf-paper);
+}
+
+.s-loyalty-program-hero-overlay {
+  background-color: var(--kf-green-deep);
+}
+
+/* The hero's words without a photo (with one they stay white). */
+.s-loyalty-program-hero-gray {
+  color: var(--kf-green);
+}
+
+.s-loyalty-program-title,
+.s-loyalty-program-panel-content h1 {
+  color: var(--kf-green);
+}
+
+.s-loyalty-program-panel-exchange-wrapper {
+  border: 1px solid var(--kf-line);
+  border-top: 2px solid var(--kf-gold);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.s-loyalty-program-panel-widget-icon {
+  background-color: var(--kf-green);
+}
+
+.s-loyalty-points-history-table-head {
+  background: var(--kf-paper);
+  color: var(--kf-green);
+}
+
+.s-loyalty-points-history-table-tbody-tr {
+  border-color: var(--kf-paper);
+}
+
+/* ------------------------------------------------------------------ thank-you page */
+
+/* The order's confirmation (the engine's ThankYouPage, Salla's thank-you components): the
+   tick and the thanks in green, the order's boxes white with the gold top line, the contact
+   icons framed in sage. */
+.s-thank-you-header-success {
+  background-color: var(--kf-green);
+  color: #fff;
+}
+
+.s-thank-you-header-store {
+  border-color: var(--kf-line);
+  color: var(--kf-green);
+}
+
+.s-thank-you-header-title {
+  color: var(--kf-green);
+}
+
+.s-thank-you-header-subtitle,
+.s-thank-you-header-meta,
+.s-contacts-with-introduction .s-contacts-introduction {
+  color: var(--kf-muted);
+}
+
+.s-thank-you-header-divider {
+  border-color: var(--kf-line);
+}
+
+.s-order-items-card,
+.s-order-payment-wrapper,
+.s-next-order-coupon-wrapper {
+  border: 1px solid var(--kf-line);
+  border-top: 2px solid var(--kf-gold);
+  border-radius: 8px;
+}
+
+.s-order-items-title,
+.s-order-shipments-title,
+.s-next-order-coupon-title,
+.s-order-payment-total {
+  color: var(--kf-green);
+}
+
+.s-order-payment-invoice {
+  border-color: var(--kf-line);
+  border-radius: 5px;
+  color: var(--kf-green);
+  font-weight: 700;
+}
+
+.s-order-payment-invoice:hover {
+  background: var(--kf-paper);
+}
+
+.s-next-order-coupon-card,
+.s-order-rewards-card {
+  border: 1px solid var(--kf-line);
+  background: var(--kf-paper);
+}
+
+.s-order-rewards-icon,
+.s-order-rewards-arrow,
+.s-order-rewards-copy b {
+  color: var(--kf-green);
+}
+
+.s-contacts-with-introduction .s-contacts-icon {
+  border-color: var(--kf-line);
+  color: var(--kf-green);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.s-contacts-with-introduction .s-contacts-item:hover .s-contacts-icon {
+  border-color: var(--kf-green);
+  background: var(--kf-green);
+  color: #fff;
+}
+
+/* ------------------------------------------------------------------ home blocks */
+
+/* Every block's title: green under the gold line, its "show all" link in teal. */
+.s-block__title h2,
+h2.s-block__title,
+.s-products-carousel__title,
+.s-testimonials__title,
+.s-blog__title {
+  color: var(--kf-green);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1rem + 0.7vw, 1.75rem);
+  line-height: 1.4;
+}
+
+.s-block__title h2::before,
+h2.s-block__title::before,
+.s-products-carousel__title::before,
+.s-testimonials__title::before,
+.s-blog__title::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin-bottom: 10px;
+  background: var(--kf-gold);
+}
+
+/* A title that is itself `.s-block__title` (featured products) is a flex row there: the gold
+   line goes above the words, not beside them. Beside the special offer's tabs, the row lines
+   up on the words. */
+h2.s-block__title {
+  display: block;
+}
+
+.featured-products__header {
+  align-items: flex-end;
+}
+
+.s-block__title p,
+.s-blog__desc,
+.s-testimonials__desc {
+  color: var(--kf-muted);
+  opacity: 1;
+}
+
+.s-block__display-all {
+  color: var(--kf-teal);
+  opacity: 1;
+}
+
+.s-block__display-all:hover {
+  color: var(--kf-green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Store features: white boxes with the gold top line; the icon in gold on a green square. */
+.s-block--features__item {
+  border: 1px solid var(--kf-line);
+  border-top: 2px solid var(--kf-gold);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.s-block--features__item:hover {
+  box-shadow: 0 14px 32px rgb(8 68 66 / 0.1);
+}
+
+.s-block--features__item .feature-icon {
+  border-radius: 8px;
+  background: var(--kf-green);
+}
+
+.s-block--features__item .feature-icon i {
+  color: var(--kf-gold-line);
+}
+
+.s-block--features__item h2 {
+  color: var(--kf-green);
+  font-size: 1rem;
+}
+
+.s-block--features__item p {
+  color: var(--kf-muted);
+}
+
+/* Featured products: the tab strip in the paper of the centre's sections, square-cornered
+   tabs, the chosen one green. */
+.s-block--featured-products .tabs {
+  background-color: var(--kf-paper);
+  border-block: 1px solid var(--kf-line);
+}
+
+.s-block--featured-products .tab-trigger {
+  border-radius: var(--s-radius);
+  color: var(--kf-ink);
+  font-weight: 700;
+}
+
+.s-block--featured-products .tab-trigger:hover,
+.s-block--featured-products .tab-trigger.is-active {
+  background-color: var(--kf-green);
+  color: #fff;
+}
+
+.s-block--featured-products .tabs.tabs--inline {
+  border-block: 0;
+}
+
+.s-block--featured-products .tabs.tabs--inline .tab-trigger {
+  border-color: var(--kf-line);
+}
+
+.s-block--featured-products .tabs.tabs--inline .tab-trigger:hover,
+.s-block--featured-products .tabs.tabs--inline .tab-trigger.is-active {
+  border-color: var(--kf-green);
+}
+
+/* The rows' arrows: square-cornered, green when they can move. */
+.scroll-carousel__nav button {
+  border-color: var(--kf-line);
+  border-radius: var(--s-radius);
+  color: var(--kf-green);
+}
+
+.scroll-carousel__nav button:hover:not(:disabled) {
+  border-color: var(--kf-green);
+  background-color: var(--kf-green);
+  color: #fff;
+}
+
+.scroll-carousel__count {
+  color: var(--kf-muted);
+}
+
+/* Testimonials, brands and the blog: paper bands between thin lines. */
+.s-block--testimonial,
+.s-block--brands {
+  background-color: var(--kf-paper);
+  border-block: 1px solid var(--kf-line);
+}
+
+.s-blog {
+  background-color: var(--blog-bg, var(--kf-paper));
+  border-block: 1px solid var(--kf-line);
+}
+
+.testimonial-card,
+.s-blog-card {
+  border: 1px solid var(--kf-line);
+  border-top: 2px solid var(--kf-gold);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.testimonial-card__quote {
+  color: var(--kf-gold);
+}
+
+.testimonial-card__stars svg.is-on {
+  color: var(--kf-star);
+}
+
+.testimonial-card__text {
+  color: var(--kf-ink);
+}
+
+.testimonial-card__name {
+  color: var(--kf-green);
+}
+
+.testimonial-card__avatar.is-initial {
+  background: var(--kf-paper);
+  color: var(--kf-green);
+}
+
+.s-blog-card__image {
+  border-radius: 5px;
+}
+
+.s-blog-card__title {
+  color: var(--kf-ink);
+}
+
+.s-blog-card__title a:hover {
+  color: var(--kf-green);
+}
+
+.s-blog-card__meta,
+.s-blog-card__excerpt {
+  color: var(--kf-muted);
+}
+
+.s-block--brands .brand-item {
+  border: 1px solid var(--kf-line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.s-block--brands .brand-item:hover {
+  border-color: var(--kf-gold);
+}
+
+/* Video and banners: the cards' corners. */
+.s-block--youtube .videoWrapper {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.banner--fixed img,
+.banner-entry {
+  border-radius: 8px;
+}
+
+.banner-entry.square-photos .text-with-border {
+  border-color: var(--kf-gold-line);
+  border-radius: 5px;
+}
+
+/* The full-width photo banner: the heroes' green veil, and the gold button of the centre's
+   pages (`.uo .btn.gold`). */
+.s-block--parallax-background .overlay {
+  background-color: var(--kf-green-deep);
+}
+
+.s-block--parallax-background .full-banner-entry a {
+  border-color: var(--kf-gold-soft);
+  border-radius: 5px;
+  background: var(--kf-gold-soft);
+  color: var(--kf-gold-ink);
+}
+
+.s-block--parallax-background .full-banner-entry a:hover {
+  background: #f1d9a9;
+}

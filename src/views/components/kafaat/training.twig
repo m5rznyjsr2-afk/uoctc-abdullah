@@ -1,0 +1,106 @@
+{% set arrow = language.code == 'en' ? '→' : '←' %}
+<div class="uo">
+    <div class="pagebody" data-site-page="training">
+        <section class="pagehero" data-page="training">
+            <div class="wrap">
+                <div class="crumb">
+                    <a{% if kafaat.home %} href="{{ kafaat.home }}"{% endif %}>{{ trans('uoctc.crumb.home') }}</a>
+                    / {{ trans('uoctc.training.title') }}
+                </div>
+                <div class="goldline"></div>
+                <h1>{{ trans('uoctc.training.title') }}</h1>
+                <p class="lead">{{ trans('uoctc.training.lead') }}</p>
+            </div>
+        </section>
+
+        <section class="section subsection" id="navigator">
+            <div class="wrap reveal">
+                <div class="catalog-head"><div><h2>{{ trans('uoctc.training.programs') }}</h2></div></div>
+                <div class="tabbar" role="tablist" aria-label="{{ trans('uoctc.training.ways') }}">
+                    <button type="button" id="careerTab" role="tab" aria-selected="false" aria-controls="careerPanel">{{ trans('uoctc.training.careerTab') }}</button>
+                    <button type="button" id="specialtyTab" role="tab" aria-selected="false" aria-controls="specialtyPanel">{{ trans('uoctc.training.specialtyTab') }}</button>
+                </div>
+
+                <div class="discovery-panel" id="careerPanel" role="tabpanel" aria-labelledby="careerTab" hidden>
+                    <div class="formbox">
+                        <div class="step-label">{{ trans('uoctc.training.steps.0') }}</div>
+                        <div data-step="0">
+                            <div class="formgrid">
+                                <label>{{ trans('uoctc.training.stage') }}<select name="stage"></select></label>
+                                <label>{{ trans('uoctc.training.qualification') }}<select name="qualification"></select></label>
+                            </div>
+                        </div>
+                        <div data-step="1" hidden>
+                            <div class="formgrid">
+                                <label>{{ trans('uoctc.training.field') }}
+                                    <select name="field"><option value="">{{ trans('uoctc.training.chooseField') }}</option></select>
+                                </label>
+                                <label>{{ trans('uoctc.training.specialty') }}
+                                    <select name="specialty" disabled><option value="">{{ trans('uoctc.training.optional') }}</option></select>
+                                </label>
+                                <label hidden>{{ trans('uoctc.training.experience') }}<select name="experience"></select></label>
+                            </div>
+                        </div>
+                        <div data-step="2" hidden><div class="goals"></div></div>
+                        <div class="step-buttons">
+                            <button type="button" class="btn light" data-back hidden>{{ trans('uoctc.training.back') }}</button>
+                            <button type="button" class="btn" data-next>{{ trans('uoctc.training.next') }} {{ arrow }}</button>
+                        </div>
+                        <div class="result" aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <div class="discovery-panel" id="specialtyPanel" role="tabpanel" aria-labelledby="specialtyTab" hidden>
+                    <div class="formbox">
+                        <div class="formgrid">
+                            <label>{{ trans('uoctc.training.field') }}
+                                <select name="field"><option value="">{{ trans('uoctc.training.chooseField') }}</option></select>
+                            </label>
+                            <label>{{ trans('uoctc.training.specialty') }}
+                                <select name="specialty" disabled><option value="">{{ trans('uoctc.training.fieldFirst') }}</option></select>
+                            </label>
+                        </div>
+                        <button type="button" class="btn" data-result style="margin-top:22px">{{ trans('uoctc.training.showResult') }} {{ arrow }}</button>
+                        <div class="result" aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <div id="programs">
+                    <div class="catalog-area">
+                        <div class="program-tools uo-program-tools--two">
+                            <label class="uo-program-tools__wide">{{ trans('uoctc.catalog.field') }}
+                                <select name="field">
+                                    <option value="">{{ trans('uoctc.catalog.chooseField') }}</option>
+                                    {% for index in 0..14 %}
+                                        <option value="{{ index }}">{{ trans('uoctc.taxonomy.fields.' ~ index ~ '.name') }}</option>
+                                    {% endfor %}
+                                </select>
+                            </label>
+                            <label class="uo-program-tools__wide">{{ trans('uoctc.catalog.specialty') }}
+                                <select name="specialty" disabled><option value="">{{ trans('uoctc.catalog.allSpecialties') }}</option></select>
+                            </label>
+                            <label hidden>{{ trans('uoctc.catalog.language') }}
+                                <select name="language"><option value="">{{ trans('uoctc.catalog.allLanguages') }}</option></select>
+                            </label>
+                            <label hidden>{{ trans('uoctc.catalog.type') }}
+                                <select name="type"><option value="">{{ trans('uoctc.catalog.allPrograms') }}</option></select>
+                            </label>
+                        </div>
+                        <div class="catalog-meta">
+                            <span aria-live="polite">{{ trans('uoctc.catalog.allPrograms') }}</span>
+                            <button type="button" class="catalog-reset">{{ trans('uoctc.catalog.reset') }}</button>
+                        </div>
+                        <div class="catalog-list" aria-live="polite" aria-busy="true">
+                            <div class="catalog-state"><p>{{ trans('uoctc.catalog.loading') }}</p></div>
+                        </div>
+                        <h3 class="catalog-subhead" hidden></h3>
+                        <div class="catalog-list" aria-live="polite" aria-busy="false" hidden></div>
+                        <div class="catalog-more" hidden>
+                            <button type="button" class="btn light">{{ trans('uoctc.catalog.more') }}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

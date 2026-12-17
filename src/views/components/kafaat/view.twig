@@ -1,0 +1,19 @@
+<div data-kafaat-page="{{ kafaat_view }}">
+{% if kafaat_view == 'about' %}
+    {% include 'components.kafaat.about' %}
+{% elseif kafaat_view == 'training' %}
+    {% include 'components.kafaat.training' %}
+{% elseif kafaat_view == 'certifications' %}
+    {% include 'components.kafaat.certifications' %}
+{% elseif kafaat_view == 'professional' %}
+    {% include 'components.kafaat.professional' %}
+{% elseif kafaat_view == 'business' %}
+    {% include 'components.kafaat.business' %}
+{% elseif kafaat_view == 'resources' %}
+    {% include 'components.kafaat.resources' %}
+{% elseif kafaat_view == 'learning' %}
+    {% include 'components.kafaat.learning' %}
+{% elseif kafaat_view == 'preview' %}
+    {% include 'components.kafaat.career-network-preview' %}
+{% endif %}
+</div>

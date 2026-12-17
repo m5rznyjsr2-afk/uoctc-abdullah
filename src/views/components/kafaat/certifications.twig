@@ -1,0 +1,141 @@
+{# The source keeps the wall empty until the merchant supplies both the image and its name. #}
+{% set logos = [] %}
+{% for row in theme.settings.get('certifications_issuers', []) %}
+  {% set image = row.image|default(row['certifications_issuers.image']|default('')) %}
+  {% set name = row.name|default(row['certifications_issuers.name']|default('')) %}
+  {% set image = (image is iterable ? image.url|default('') : image)|trim %}
+  {% set name = (name is iterable ? name[language.code]|default(name.ar|default(name|first)) : name)|trim %}
+  {% if image and name %}
+    {% set logos = logos|merge([{'image': image, 'name': name}]) %}
+  {% endif %}
+{% endfor %}
+{% set arrow = language.code == 'en' ? '→' : '←' %}
+<div class="uo">
+  <div class="pagebody" data-site-page="certifications">
+    <section class="pagehero" data-page="certifications">
+      {% if logos|length %}
+        <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="cert-ink-only" color-interpolation-filters="sRGB">
+              <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.2126 -0.7152 -0.0722 0 1" result="matte" />
+              <feComponentTransfer in="matte" result="inkAlpha">
+                <feFuncA type="linear" slope="5" intercept="-0.86" />
+              </feComponentTransfer>
+              <feComposite in="SourceGraphic" in2="inkAlpha" operator="in" />
+            </filter>
+          </defs>
+        </svg>
+        <div class="issuer-backdrop issuer-art aligned-issuers{{ logos|length < 5 ? ' issuer-art--few' : '' }}"
+             {% if logos|length < 5 %}style="--issuer-count:{{ logos|length }}"{% endif %} aria-hidden="true">
+          {% for logo in logos %}
+            <div class="issuer-tile"><img src="{{ logo.image|e }}" alt="{{ logo.name|e }}" width="240" height="110" /></div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      <div class="wrap">
+        <div class="crumb">
+          <a{% if kafaat.home %} href="{{ kafaat.home|e }}"{% endif %}>{{ trans('uoctc.crumb.home') }}</a> / {{ trans('uoctc.certifications.page.title') }}
+        </div>
+        <div class="goldline"></div>
+        <h1>{{ trans('uoctc.certifications.page.title') }}</h1>
+        <p class="lead">{{ trans('uoctc.certifications.page.lead') }}</p>
+        {% if logos|length %}<p class="issuer-context">{{ trans('uoctc.certifications.page.issuers') }}</p>{% endif %}
+        <a class="btn gold" href="#explore">{{ trans('uoctc.certifications.page.explore') }} {{ arrow }}</a>
+      </div>
+    </section>
+
+    <section class="section certificate-explore subsection" id="explore">
+      <div class="wrap reveal">
+        <div class="catalog-head">
+          <div><h2>{{ trans('uoctc.certifications.page.explore') }}</h2></div>
+        </div>
+        <div class="catalog-filters uo-catalog-filters--1">
+          <label>
+            {{ trans('uoctc.certifications.explorer.search') }}
+            <input type="search" placeholder="{{ trans('uoctc.certifications.explorer.searchPlaceholder') }}" />
+          </label>
+        </div>
+        <template data-credential-field>
+          <label>
+            {{ trans('uoctc.certifications.explorer.field') }}
+            <select><option value="">{{ trans('uoctc.certifications.explorer.allFields') }}</option></select>
+          </label>
+        </template>
+        <template data-credential-issuer>
+          <label>
+            {{ trans('uoctc.certifications.explorer.issuer') }}
+            <select><option value="">{{ trans('uoctc.certifications.explorer.allIssuers') }}</option></select>
+          </label>
+        </template>
+        <div class="catalog-meta">
+          <span aria-live="polite">{{ trans('uoctc.certifications.explorer.listTitle') }}</span>
+          <button type="button" class="catalog-reset">{{ trans('uoctc.certifications.explorer.reset') }}</button>
+        </div>
+        <div class="credential-grid" aria-busy="true">
+          <p class="catalog-empty">{{ trans('uoctc.certifications.explorer.loading') }}</p>
+        </div>
+        <template data-credential-card>
+          <article class="credential uo-store-credential">
+            <a class="uo-credential-link">
+              <span class="cred-accent" aria-hidden="true"></span>
+              <span class="cred-content">
+                <span class="uo-cred-sold-out">{{ trans('uoctc.certifications.explorer.soldOut') }}</span>
+                <h3 class="cred-name"></h3>
+                <span class="uo-cred-summary"></span>
+                <span class="cred-issuer" dir="ltr"></span>
+                <span class="cred-link">{{ trans('uoctc.certifications.explorer.details') }}<span aria-hidden="true">{{ arrow }}</span></span>
+              </span>
+            </a>
+          </article>
+        </template>
+        <div class="catalog-more">
+          <button type="button" class="btn light" hidden>{{ trans('uoctc.certifications.explorer.more') }}</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section paper subsection" id="value">
+      <div class="wrap reveal">
+        <div class="knowledge-strip">
+          <div>
+            <h2>{{ trans('uoctc.certifications.page.valueTitle') }}</h2>
+            <p>{{ trans('uoctc.certifications.page.valueText') }}</p>
+          </div>
+          <div>
+            <h3>{{ trans('uoctc.certifications.page.chooseTitle') }}</h3>
+            <p>{{ trans('uoctc.certifications.page.chooseText') }}</p>
+            <div style="margin-top:22px">
+              <a class="btn light" {% if kafaat.training %}href="{{ kafaat.training }}#navigator"{% endif %}>
+                {{ trans('uoctc.certifications.page.careerExplorer') }}<span aria-hidden="true">{{ arrow }}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section subsection" id="support">
+      <div class="wrap reveal">
+        <div class="knowledge-strip">
+          <div>
+            <h2>{{ trans('uoctc.certifications.page.supportTitle') }}</h2>
+            <p>{{ trans('uoctc.certifications.page.supportText') }}</p>
+          </div>
+          <div>
+            <h3>{{ trans('uoctc.certifications.page.coveredTitle') }}</h3>
+            <p>{{ trans('uoctc.certifications.page.coveredText') }}</p>
+            <div style="margin-top:22px">
+              <a class="btn light" {% if kafaat.resources %}href="{{ kafaat.resources }}#support"{% endif %}>
+                {{ trans('uoctc.certifications.page.hrdfGuide') }}<span aria-hidden="true">{{ arrow }}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section paper subsection" id="videos">
+      <div class="wrap reveal">
+        {% include 'components.kafaat.video-block' %}
+      </div>
+    </section>
+  </div>
+</div>

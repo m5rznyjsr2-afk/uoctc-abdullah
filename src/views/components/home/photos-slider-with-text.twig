@@ -1,0 +1,39 @@
+{% if component.slides|default([])|length %}
+  <section component-id="{{ componentId }}" class="s-block s-block--photos-slider-with-text{% if component.in_container|default(false) %} s-block--photos-slider-with-text-boxed{% endif %}">
+    <div class="scroll-carousel" data-kafaat-media="photos" data-play="{{ (component.auto_play ?? true) ? '1' : '0' }}">
+      <div class="scroll-carousel__track hide-scroll">
+        {% for slide in component.slides %}
+          {% set image = slide.image|default(slide['slides.image']|default('')) %}
+          {% set title = slide.title|default(slide['slides.title']|default('')) %}
+          {% set description = slide.description|default(slide['slides.description']|default('')) %}
+          {% set button = slide.btnname|default(slide['slides.btnname']|default('')) %}
+          {% set title = title is iterable ? title[language.code]|default(title|first) : title %}
+          {% set description = description is iterable ? description[language.code]|default(description|first) : description %}
+          {% set button = (button is iterable ? button[language.code]|default(button|first) : button)|trim %}
+          {% set url = slide.url|default(slide['slides.url']|default('')) %}
+          {% set url = (url is iterable ? url.url|default('') : url)|trim %}
+          {% set kind = slide.url__type|default(slide['slides.url__type']|default('')) %}
+          {% if not url and kind in ['offers_link','brands_link','blog_link'] %}
+            {% set url = link(kind|split('_')|first) %}
+          {% endif %}
+          {% if not (url starts with 'https://' or url starts with 'http://' or (url starts with '/' and not (url starts with '//'))) or '\\' in url %}
+            {% set url = '' %}
+          {% endif %}
+          {% set tag = not button and url ? 'a' : 'div' %}
+          <{{ tag }} class="s-text-photos-slider__slide"{% if tag == 'a' %} href="{{ url|e }}"{% endif %}
+                     data-video="{{ slide.video|default(slide['slides.video']|default(''))|e }}">
+            <img class="absolute inset-0 w-full h-full object-cover" width="1200" height="800"
+                 src="{{ (image is iterable ? image.url|default('') : image)|e }}" alt="{{ title|default('photos-slider-' ~ loop.index0)|e }}"
+                 {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+            {% if not (slide.without_overlay ?? slide['slides.without_overlay'] ?? false) %}<span class="s-text-photos-slider__overlay"></span>{% endif %}
+            <div class="s-text-photos-slider__content">
+              {% if title %}<h3 class="s-text-photos-slider__title">{{ title|e }}</h3>{% endif %}
+              {% if description %}<p class="s-text-photos-slider__description">{{ description|e }}</p>{% endif %}
+              {% if button %}<a class="home-slider__cta"{% if url %} href="{{ url|e }}"{% endif %}>{{ button|e }}</a>{% endif %}
+            </div>
+          </{{ tag }}>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}

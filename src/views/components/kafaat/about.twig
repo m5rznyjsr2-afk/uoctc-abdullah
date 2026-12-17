@@ -1,0 +1,70 @@
+{% set supervisor = theme.settings.get('about_supervisor_mark') %}
+{% set mark = (supervisor is iterable ? supervisor.url|default('') : supervisor)|default('')|trim %}
+{% set location = 'مركز اتحاد الكفاءات للتدريب الرياض حي الشهداء طريق الإمام عبدالله بن سعود' %}
+<div class="uo">
+  <div class="pagebody" data-site-page="about">
+    <section class="about-continuous" id="intro">
+      <div class="wrap">
+        <div class="crumb">
+          <a{% if kafaat.home %} href="{{ kafaat.home|e }}"{% endif %}>{{ trans('uoctc.crumb.home') }}</a> / {{ trans('uoctc.about.title') }}
+        </div>
+        <div class="about-intro">
+          <h1 class="about-logo-title">
+            <img class="about-original-logo" src="{{ 'images/uoctc/logo-about.webp'|asset }}"
+                 alt="{{ trans('uoctc.about.logoAlt') }}" width="900" height="818">
+          </h1>
+          <p class="supervision supervision-with-logo">
+            {% if mark %}
+              <span class="supervision-mark">
+                <img src="{{ mark|e }}" alt="{{ trans('uoctc.about.tvtcAlt') }}" width="83" height="111">
+              </span>
+            {% endif %}
+            <span>{{ trans('uoctc.about.supervision') }}</span>
+          </p>
+          <p class="about-narrative">{{ trans('uoctc.about.narrative') }}</p>
+          <a class="address-line" href="https://www.google.com/maps/search/?api=1&amp;query={{ location|url_encode }}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+              <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+            <div>
+              <strong>{{ trans('uoctc.about.location') }}</strong>
+              <p>{{ trans('uoctc.about.address') }}</p>
+            </div>
+          </a>
+        </div>
+        <div class="about-nav">
+          <a href="#vision">{{ trans('uoctc.about.toVision') }}</a>
+          <a href="#values">{{ trans('uoctc.about.toValues') }}</a>
+        </div>
+      </div>
+    </section>
+    <section class="section vision-section subsection" id="vision">
+      <div class="wrap reveal">
+        <div class="vision-flow">
+          <article>
+            <h2>{{ trans('uoctc.about.vision') }}</h2>
+            <p>{{ trans('uoctc.about.visionText') }}</p>
+          </article>
+          <article>
+            <h2>{{ trans('uoctc.about.mission') }}</h2>
+            <p>{{ trans('uoctc.about.missionText') }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section values-section subsection" id="values">
+      <div class="wrap reveal">
+        <h2 class="center-heading">{{ trans('uoctc.about.values') }}</h2>
+        <div class="value-gold-grid">
+          {% for i in 0..5 %}
+            <article class="value-gold">
+              <h3>{{ trans('uoctc.about.valueList.' ~ i ~ '.0') }}</h3>
+              <p>{{ trans('uoctc.about.valueList.' ~ i ~ '.1') }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+{% set saved = theme.settings.toArray() %}
+{% set platform = saved.learning_platform_url is defined ? saved.learning_platform_url : 'https://learn.uoctc.com' %}
+{% set address = (platform is iterable ? platform[language.code]|default(platform.ar|default(platform|first)) : platform)|default('')|trim %}
+<div class="uo">
+  <div class="pagebody" data-site-page="learning">
+    <section class="pagehero" data-page="learning">
+      <div class="wrap">
+        <div class="crumb">
+          <a{% if kafaat.home %} href="{{ kafaat.home|e }}"{% endif %}>{{ trans('uoctc.crumb.home') }}</a> / {{ trans('uoctc.learning.title') }}
+        </div>
+        <div class="goldline"></div>
+        <h1>{{ trans('uoctc.learning.title') }}</h1>
+        <p class="lead">{{ trans('uoctc.learning.lead') }}</p>
+      </div>
+    </section>
+    <section class="section learning-section">
+      <div class="wrap reveal">
+        <div class="learning-scene">
+          <div>
+            <div class="kicker">{{ trans('uoctc.learning.kicker') }}</div>
+            <h2>{{ trans('uoctc.learning.heading') }}</h2>
+            <p>{{ trans('uoctc.learning.text') }}</p>
+            {% if address|lower starts with 'https://' or address|lower starts with 'http://' %}
+              <a class="btn gold" href="{{ address|e }}" target="_blank" rel="noopener">{{ trans('uoctc.learning.enter') }}<span aria-hidden="true">↗</span></a>
+            {% endif %}
+          </div>
+          <div class="learning-screen" role="img" aria-label="{{ trans('uoctc.learning.art') }}">
+            <div class="screen-top"><span></span><span></span><span></span></div>
+            <div class="screen-body">
+              <div class="play-symbol">▷</div>
+              <div>
+                <strong>{{ trans('uoctc.learning.content') }}</strong>
+                <div class="screen-line"></div>
+                <div class="screen-line short"></div>
+              </div>
+            </div>
+            <div class="screen-row">{{ trans('uoctc.learning.row') }}</div>
+            <div class="screen-progress"><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

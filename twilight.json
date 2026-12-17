@@ -1,0 +1,3401 @@
+{
+  "name": {
+    "ar": "كفاءات",
+    "en": "Kafaat"
+  },
+  "repository": "",
+  "author_email": "info@uoctc.com",
+  "features": [
+    "mega-menu",
+    "fonts",
+    "color",
+    "breadcrumb",
+    "unite-cards-height",
+    "component-fixed-banner",
+    "component-fixed-products",
+    "component-products-slider",
+    "component-photos-slider",
+    "component-parallax-background",
+    "component-testimonials",
+    "component-square-photos",
+    "component-store-features",
+    "component-youtube",
+    "menu-images",
+    "filters"
+  ],
+  "settings": [
+    {
+      "id": "product_card_layout",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-01",
+      "label": "شكل بطاقة المنتج",
+      "description": "يطبَّق على بطاقات المنتجات في عناصر الصفحة الرئيسية، وهو العرض الافتراضي في صفحات قوائم المنتجات (يستطيع الزائر تغييره).",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "عمودي",
+          "value": "vertical",
+          "key": "product-card-layout-vertical"
+        }
+      ],
+      "options": [
+        {
+          "label": "عمودي",
+          "value": "vertical",
+          "key": "product-card-layout-vertical"
+        },
+        {
+          "label": "أفقي",
+          "value": "horizontal",
+          "key": "product-card-layout-horizontal"
+        }
+      ]
+    },
+    {
+      "id": "product_card_img_ratio",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-image",
+      "label": "شكل صورة بطاقة المنتج",
+      "description": "يطبَّق على بطاقات المنتجات العمودية. عند اختيار «حسب شكل الصورة» يأخذ إطار الصورة شكل الصورة الأصلي، وتتساوى بطاقات الصف الواحد مع أطولها فتُقص الصور الأقصر منها.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "حسب شكل الصورة",
+          "value": "auto",
+          "key": "product-card-img-ratio-auto"
+        }
+      ],
+      "options": [
+        {
+          "label": "حسب شكل الصورة",
+          "value": "auto",
+          "key": "product-card-img-ratio-auto"
+        },
+        {
+          "label": "مربعة (1:1)",
+          "value": "square",
+          "key": "product-card-img-ratio-square"
+        },
+        {
+          "label": "مستطيلة أفقية (4:3)",
+          "value": "landscape",
+          "key": "product-card-img-ratio-landscape"
+        },
+        {
+          "label": "طولية (3:4)",
+          "value": "portrait",
+          "key": "product-card-img-ratio-portrait"
+        }
+      ]
+    },
+    {
+      "type": "static",
+      "id": "static-line1",
+      "format": "line"
+    },
+    {
+      "id": "squar_photo_bg_image_size",
+      "type": "items",
+      "format": "dropdown-list",
+      "label": "طريقة عرض الصور في قسم قائمة عناصر ",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-list",
+      "selected": [
+        {
+          "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
+          "value": "contain",
+          "key": "f4adec13-6e4c-654b-b978-b2807935ced9"
+        }
+      ],
+      "options": [
+        {
+          "label": "تغطية الصورة كامل المساحة مع المحافظة على أبعاد الصورة (Cover)",
+          "value": "cover",
+          "key": "e9c8ea8f-c5c6-234e-935-3bce269afde4"
+        },
+        {
+          "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
+          "value": "contain",
+          "key": "f4adec13-6e4c-654b-b978-b2807935ced9"
+        }
+      ],
+      "source": "Manual",
+      "required": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "وضع عمودي للمنتجات في مربع المنتجات الثابتة في الصفحة الرئيسية",
+      "description": null,
+      "id": "vertical_fixed_products",
+      "format": "switch",
+      "required": false,
+      "value": false,
+      "selected": false
+    },
+    {
+      "type": "boolean",
+      "id": "is_more_button_enabled",
+      "label": "عرض (زر الكل) في الصفحة الرئيسية",
+      "format": "switch"
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "أقسام المركز في أعلى الصفحة الرئيسية",
+      "description": "الواجهة الرئيسية و«كيف يمكننا مساعدتك؟» و«اتخذ قرارك المهني بمعرفة» تظهر بمحتواها الأصلي ما لم يُضف أيٌّ منها من عناصر الصفحة الرئيسية. عند إيقافه تعرض الصفحة الرئيسية العناصر المضافة فقط.",
+      "id": "uoctc_home_sections",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "static",
+      "id": "static-line5",
+      "format": "line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-label6",
+      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> خيارات صفحة المنتج</h6></div>",
+      "variant": "h6"
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "إظهار مسار التنقل في صفحة المنتج",
+      "description": null,
+      "id": "product_show_breadcrumbs",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "إظهار مسار التنقل في صفحة قائمة المنتجات",
+      "description": null,
+      "id": "product_index_show_breadcrumbs",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "تفعيل إشعار الإضافة للسلة المحسن",
+      "description": null,
+      "id": "enable_add_product_toast",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "إظهار زر \"أعلمني عند التوفر\" في بطاقة المنتج",
+      "description": "يظهر زر إشعار التوفر في بطاقات المنتجات التي نفذت كميتها",
+      "id": "notify_when_available_in_card",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "تثبيت زر الإضافة والكمية أسفل شاشة الجوال",
+      "description": null,
+      "id": "sticky_add_to_cart",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "عرض خيارات المنتج في لوحة قابلة للطي",
+      "description": "تظهر الخيارات ملخّصة في صف واحد ويفتحها الزائر عند الحاجة، في صفحة المنتج والسلة. عند الإيقاف تظهر الخيارات كاملة مباشرة. ملاحظة: المنتجات التي لها خياران أو أقل تعرض خياراتها كاملة دائمًا، حتى عند تفعيل هذا الخيار.",
+      "id": "product_options_collapsible",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "اظهار الوسوم",
+      "description": null,
+      "id": "show_tags",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "id": "slider_background_size",
+      "type": "items",
+      "format": "dropdown-list",
+      "label": "طريقة عرض الصور في سليدر صور المنتج",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-list",
+      "selected": [
+        {
+          "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
+          "value": "contain",
+          "key": "f4adec13-6e4c-433b-b141-b2807935ced9"
+        }
+      ],
+      "options": [
+        {
+          "label": "تغطية الصورة كامل المساحة مع المحافظة على أبعاد الصورة (Cover)",
+          "value": "cover",
+          "key": "e9c8ea8f-c5c6-438e-9d45-3bce269afde4"
+        },
+        {
+          "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
+          "value": "contain",
+          "key": "f4adec13-6e4c-433b-b141-b2807935ced9"
+        }
+      ],
+      "source": "Manual",
+      "required": true
+    },
+    {
+      "type": "static",
+      "id": "static-line-uoctc-business",
+      "format": "line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-label-uoctc-business",
+      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> صفحة «حلول الأعمال»: الشرائط المتحركة</h6></div>",
+      "variant": "h6"
+    },
+    {
+      "id": "business_partners",
+      "type": "collection",
+      "format": "collection",
+      "icon": "sicon-image-carousel",
+      "required": false,
+      "minLength": 0,
+      "maxLength": 40,
+      "label": "شركاء التدريب",
+      "description": "يظهر في صفحة «حلول الأعمال» شريطاً متحركاً بالشعار والاسم، مهما كان عدد الجهات، ولا يظهر في الصفحة ما دام فارغاً.",
+      "item_label": "جهة شريكة",
+      "value": [],
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "value": null,
+          "id": "business_partners.image",
+          "label": "شعار الجهة",
+          "format": "image",
+          "required": true,
+          "placeholder": null,
+          "description": "* يفضّل شعار بخلفية شفافة، بمقاس 280×130 بكسل تقريباً"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "اسم الجهة",
+          "multilanguage": true,
+          "id": "business_partners.name",
+          "value": null,
+          "required": true,
+          "format": "text",
+          "description": "يظهر تحت الشعار.",
+          "placeholder": "مثال: اسم الجهة الشريكة",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      ]
+    },
+    {
+      "id": "business_accreditations",
+      "type": "collection",
+      "format": "collection",
+      "icon": "sicon-image-carousel",
+      "required": false,
+      "minLength": 0,
+      "maxLength": 40,
+      "label": "اعتمادات التدريب",
+      "description": "يظهر في صفحة «حلول الأعمال» شريطاً متحركاً بالشعار والاسم، مهما كان عدد الجهات، ولا يظهر في الصفحة ما دام فارغاً.",
+      "item_label": "جهة مانحة للاعتماد",
+      "value": [],
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "value": null,
+          "id": "business_accreditations.image",
+          "label": "شعار الجهة",
+          "format": "image",
+          "required": true,
+          "placeholder": null,
+          "description": "* يفضّل شعار بخلفية شفافة، بمقاس 280×130 بكسل تقريباً"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "اسم الجهة",
+          "multilanguage": true,
+          "id": "business_accreditations.name",
+          "value": null,
+          "required": true,
+          "format": "text",
+          "description": "يظهر تحت الشعار.",
+          "placeholder": "مثال: اسم الجهة المانحة للاعتماد",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      ]
+    },
+    {
+      "id": "business_clients",
+      "type": "collection",
+      "format": "collection",
+      "icon": "sicon-image-carousel",
+      "required": false,
+      "minLength": 0,
+      "maxLength": 40,
+      "label": "عملاء التدريب",
+      "description": "يظهر في صفحة «حلول الأعمال» شريطاً متحركاً بالشعار والاسم، مهما كان عدد الجهات، ولا يظهر في الصفحة ما دام فارغاً.",
+      "item_label": "عميل",
+      "value": [],
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "value": null,
+          "id": "business_clients.image",
+          "label": "شعار الجهة",
+          "format": "image",
+          "required": true,
+          "placeholder": null,
+          "description": "* يفضّل شعار بخلفية شفافة، بمقاس 280×130 بكسل تقريباً"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "اسم الجهة",
+          "multilanguage": true,
+          "id": "business_clients.name",
+          "value": null,
+          "required": true,
+          "format": "text",
+          "description": "يظهر تحت الشعار.",
+          "placeholder": "مثال: اسم الشركة",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      ]
+    },
+    {
+      "type": "static",
+      "id": "static-line-uoctc-network",
+      "format": "line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-label-uoctc-network",
+      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> صفحة «التدريب والتطوير»: شبكة الإرشاد المهني</h6></div>",
+      "variant": "h6"
+    },
+    {
+      "id": "career_network_sheet",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-list",
+      "required": false,
+      "label": "ملف شبكة الإرشاد المهني (Google Sheet)",
+      "description": "منه تأتي نتائج «ابحث حسب مسارك المهني» و«ابحث حسب تخصصك». الصق رابط الملف أو رقمه. يجب أن تكون مشاركته «أي شخص لديه الرابط: عارض»، وإلا لا يقرؤه الموقع.",
+      "placeholder": "https://docs.google.com/spreadsheets/d/…",
+      "value": "1qY4S73PyiZK4OaxUoE-CcSfLjZulpxH9wlk4SCK1jEU"
+    },
+    {
+      "type": "static",
+      "id": "static-line-uoctc-about",
+      "format": "line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-label-uoctc-about",
+      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> صفحة «تعرّف علينا»: شعار جهة الإشراف</h6></div>",
+      "variant": "h6"
+    },
+    {
+      "id": "about_supervisor_mark",
+      "type": "string",
+      "format": "image",
+      "icon": "sicon-image",
+      "required": false,
+      "label": "شعار جهة الإشراف",
+      "description": "يظهر بجانب سطر «تحت إشراف …» في صفحة «تعرّف علينا»، ولا يظهر ما دام فارغاً. * يفضّل شعار بخلفية شفافة، بمقاس 85×110 بكسل تقريباً",
+      "placeholder": null,
+      "value": null
+    },
+    {
+      "type": "static",
+      "id": "static-line-uoctc-certifications",
+      "format": "line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-label-uoctc-certifications",
+      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> صفحة «الشهادات الاحترافية»: شعارات الجهات المانحة ورابط المحتوى المرئي</h6></div>",
+      "variant": "h6"
+    },
+    {
+      "id": "certifications_issuers",
+      "type": "collection",
+      "format": "collection",
+      "icon": "sicon-award-ribbon",
+      "required": false,
+      "minLength": 0,
+      "maxLength": 40,
+      "label": "شعارات جهات الشهادات",
+      "description": "تظهر في بانر صفحة «الشهادات الاحترافية»، ولا تظهر ما دامت القائمة فارغة.",
+      "item_label": "جهة مانحة",
+      "value": [],
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "value": null,
+          "id": "certifications_issuers.image",
+          "label": "شعار الجهة",
+          "format": "image",
+          "required": true,
+          "placeholder": null,
+          "description": "* يفضّل شعار بخلفية بيضاء أو شفافة، بمقاس 240×110 بكسل تقريباً"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "اسم الجهة",
+          "multilanguage": true,
+          "id": "certifications_issuers.name",
+          "value": null,
+          "required": true,
+          "format": "text",
+          "description": "لا يظهر في الصفحة: هو النص البديل للشعار.",
+          "placeholder": "مثال: اسم الجهة المانحة",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      ]
+    },
+    {
+      "id": "certifications_videos_url",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-video",
+      "required": false,
+      "label": "رابط المحتوى المرئي",
+      "description": "يفتحه زر «شاهد المحتوى» في قسم «المحتوى المرئي» بصفحتي «الشهادات الاحترافية» و«المعرفة والموارد». عنوان كامل يبدأ بـ https://، ولا يظهر الزر إذا حُفظ الحقل فارغاً؛ وما لم يُحفظ قط يفتح الزر الرابط المكتوب في القالب.",
+      "placeholder": "https://",
+      "value": "https://www.tiktok.com/@close3a"
+    },
+    {
+      "type": "static",
+      "id": "static-line-uoctc-resources",
+      "format": "line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-label-uoctc-resources",
+      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> صفحة «المعرفة والموارد»: شعار صندوق تنمية الموارد البشرية</h6></div>",
+      "variant": "h6"
+    },
+    {
+      "id": "resources_hrdf_logo",
+      "type": "string",
+      "format": "image",
+      "icon": "sicon-image",
+      "required": false,
+      "label": "شعار صندوق تنمية الموارد البشرية (هدف)",
+      "description": "يظهر فوق اسم الصندوق في قسم «دليل دعم الشهادات المهنية الاحترافية» بصفحة «المعرفة والموارد»، ولا يظهر ما دام فارغاً. * يفضّل شعار بخلفية شفافة، بمقاس 360×190 بكسل تقريباً",
+      "placeholder": null,
+      "value": null
+    },
+    {
+      "type": "static",
+      "id": "static-line-uoctc-footer",
+      "format": "line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-label-uoctc-footer",
+      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> تذييل الموقع: روابط ذات صلة ومنصة التعلم وعنوان المقر</h6></div>",
+      "variant": "h6"
+    },
+    {
+      "id": "footer_related_links",
+      "type": "collection",
+      "format": "collection",
+      "icon": "sicon-link",
+      "required": false,
+      "minLength": 0,
+      "maxLength": 8,
+      "label": "روابط ذات صلة",
+      "description": "تظهر في تذييل كل الصفحات تحت عنوان «روابط ذات صلة»، ولا يظهر العمود كله ما دامت القائمة فارغة.",
+      "item_label": "جهة ذات صلة",
+      "value": [],
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "value": null,
+          "id": "footer_related_links.logo",
+          "label": "شعار الجهة",
+          "format": "image",
+          "required": true,
+          "placeholder": null,
+          "description": "* يفضّل شعار بخلفية شفافة، بمقاس 260×120 بكسل تقريباً"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "اسم الجهة",
+          "multilanguage": true,
+          "id": "footer_related_links.name",
+          "value": null,
+          "required": true,
+          "format": "text",
+          "description": "يظهر بجانب الشعار نصاً للرابط، وهو النص البديل للشعار.",
+          "placeholder": "مثال: اسم الجهة",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        {
+          "type": "string",
+          "icon": "sicon-link",
+          "label": "رابط موقع الجهة",
+          "multilanguage": true,
+          "id": "footer_related_links.link",
+          "value": null,
+          "required": true,
+          "format": "text",
+          "description": "عنوان كامل يبدأ بـ https://، ولكل لغة رابطها فيفتح الزائر صفحة الجهة بلغته.",
+          "placeholder": "https://",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      ]
+    },
+    {
+      "id": "learning_platform_url",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-link",
+      "required": false,
+      "label": "رابط منصة التعلم",
+      "description": "يفتحه رابط «منصة التعلم ↗» في تذييل كل الصفحات وزر «الدخول إلى منصة التعلم» في صفحة «منصة التعلم». عنوان كامل يبدأ بـ https://، ولا يظهر الرابط ولا الزر إذا حُفظ الحقل فارغاً؛ وما لم يُحفظ قط يُستخدم الرابط المكتوب في القالب.",
+      "placeholder": "https://",
+      "value": "https://learn.uoctc.com"
+    },
+    {
+      "id": "footer_address",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-format-text-alt",
+      "required": false,
+      "multilanguage": true,
+      "label": "عنوان المقر",
+      "description": "يظهر في سطر التذييل أسفل كل الصفحات، ولكل لغة نصها، ولا يظهر إذا حُفظ الحقل فارغاً؛ وما لم يُحفظ قط يظهر العنوان المكتوب في القالب. أما البريد والجوال وواتساب وتليجرام والسجل التجاري والرقم الضريبي فتأتي من بيانات المتجر نفسه، ويظهر منها ما أُدخل فقط.",
+      "placeholder": "مثال: المدينة، الحي، الشارع",
+      "value": null
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "عرض جميع الصور بنفس الحجم في قسم قائمة عناصر",
+      "description": "يؤثر على العدد الفردي فقط (٣ و٥). العدد الزوجي متساوٍ دائماً. عند التفعيل تُرص الصور في صفوف بحد أقصى ثلاث في السطر",
+      "id": "square_photos_equal_size",
+      "format": "switch",
+      "required": false,
+      "value": false,
+      "selected": false
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "تكبير الصور في سليدر صور المنتج",
+      "description": "هذه الخاصية تمكنك من تكبير الصورة لتسهل رؤية المزيد من التفاصيل بها",
+      "id": "imageZoom",
+      "format": "switch",
+      "required": false,
+      "value": false,
+      "selected": false
+    },
+    {
+      "id": "kafaat_page_about",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-link",
+      "required": false,
+      "multilanguage": true,
+      "label": "رابط صفحة سلة · تعرّف علينا",
+      "value": null
+    },
+    {
+      "id": "kafaat_page_training",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-link",
+      "required": false,
+      "multilanguage": true,
+      "label": "رابط صفحة سلة · التدريب والتطوير",
+      "value": null
+    },
+    {
+      "id": "kafaat_page_certifications",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-link",
+      "required": false,
+      "multilanguage": true,
+      "label": "رابط صفحة سلة · الشهادات الاحترافية",
+      "value": null
+    },
+    {
+      "id": "kafaat_page_professional",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-link",
+      "required": false,
+      "multilanguage": true,
+      "label": "رابط صفحة سلة · الخدمات المهنية",
+      "value": null
+    },
+    {
+      "id": "kafaat_page_business",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-link",
+      "required": false,
+      "multilanguage": true,
+      "label": "رابط صفحة سلة · حلول الأعمال",
+      "value": null
+    },
+    {
+      "id": "kafaat_page_resources",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-link",
+      "required": false,
+      "multilanguage": true,
+      "label": "رابط صفحة سلة · المعرفة والموارد",
+      "value": null
+    },
+    {
+      "id": "kafaat_page_learning",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-link",
+      "required": false,
+      "multilanguage": true,
+      "label": "رابط صفحة سلة · منصة التعلم",
+      "value": null
+    },
+    {
+      "id": "kafaat_page_preview",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-link",
+      "required": false,
+      "multilanguage": true,
+      "label": "رابط صفحة سلة · معاينة شبكة الإرشاد المهني",
+      "value": null
+    }
+  ],
+  "components": [
+    {
+      "key": "186b3f4f-25cf-4d3c-abca-cef7eed6f0ab",
+      "title": {
+        "en": "Enhances Animated Images",
+        "ar": " صور متحركة (محسنة)"
+      },
+      "icon": "sicon-image-carousel",
+      "path": "home.enhanced-slider",
+      "image": "https://cdn.salla.network/images/themes/raed/preview-images/images-slider-enhancement.png?v=1.1",
+      "is_default": true,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "static-desc",
+          "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/images-slider-enhancement.png?v=1.1'></div>"
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "enhance-slider-note",
+          "value": "<div >هذا العنصر غير مناسب لعرض البنرات، يمكنك استخدام عنصر <strong>صور متحركة</strong> بدلاً منه لتظهر صورة البنر بشكل كامل</div>"
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-layout-grid",
+          "label": "عرض داخل حاوية",
+          "description": "يعرض المعرض بعرض محتوى الصفحة مع زوايا دائرية، بدلاً من امتداده على كامل عرض الشاشة.",
+          "id": "in_container",
+          "format": "switch",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-play",
+          "label": "التنقل التلقائي بين الصور",
+          "description": "ينتقل المعرض إلى الصورة التالية تلقائياً كل بضع ثوانٍ. عند إيقافه يتنقل الزائر بالأسهم أو بالسحب.",
+          "id": "auto_play",
+          "format": "switch",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "slides",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 10,
+          "label": null,
+          "item_label": "صورة",
+          "value": [
+            {
+              "slides.image": "https://cdn.salla.sa/ZrBEO/MopzhoqpTkDObcKc8Q8n77AuydanfsGXdZO7iinH.jpg",
+              "slides.title": "روِّج لمنتجاتك كصور متحركة",
+              "slides.description": "اعرض المنتجات التي تود إبرازها لزوّار متجرك في هذه المساحة",
+              "slides.without_overlay": false
+            },
+            {
+              "slides.image": "https://cdn.salla.sa/ZrBEO/3gOhYSaIhaHxhH2IHWxJYDl9JHwxP6dGKiZFSq4K.jpg",
+              "slides.title": "شجّع زوار متجرك على الشراء عبر عروض خاصة",
+              "slides.description": "اعرض المنتجات التي تود إبرازها لزوّار متجرك في هذه المساحة",
+              "slides.without_overlay": false
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "value": null,
+              "id": "slides.image",
+              "label": "صورة البنر",
+              "format": "image",
+              "required": true,
+              "placeholder": null,
+              "description": "* المقاس المناسب للصورة هو 900×600 بكسل"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-video",
+              "label": "فيديو الخلفية (اختياري)",
+              "id": "slides.video",
+              "value": null,
+              "format": "url",
+              "required": false,
+              "placeholder": "https://www.youtube.com/watch?v=...",
+              "description": "رابط يوتيوب أو رابط ملف فيديو (MP4 أو WebM) يُعرض بدلاً من الصورة كخلفية متحركة بدون صوت. تبقى الصورة ظاهرة حتى يبدأ الفيديو، وتُعرض بدلاً منه للزوار الذين فعّلوا تقليل الحركة."
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "عنوان رئيسي",
+              "multilanguage": true,
+              "id": "slides.title",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "description": "يتم عرضه على الصورة بحجم بارز جداً، مع إضافة تأثير دخول للنص يضيف لمسة جمالية على معرض الصور.",
+              "placeholder": "يمكنك إضافة عنوان بارز هنا...",
+              "hide": false,
+              "minLength": 0,
+              "maxLength": 100
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "نص إضافي",
+              "multilanguage": true,
+              "id": "slides.description",
+              "value": null,
+              "description": "يتم عرضه على الصورة بحجم أصغر من العنوان الرئيسي، مع إضافة تأثير دخول للنص يضيف لمسة جمالية على معرض الصور.",
+              "format": "textarea",
+              "required": false,
+              "placeholder": "يمكنك إضافة تفاصيل إضافية هنا",
+              "minLength": 0,
+              "maxLength": 255
+            },
+            {
+              "type": "string",
+              "icon": "sicon-type-square",
+              "label": "نص الزر (اختياري)",
+              "multilanguage": true,
+              "id": "slides.btnname",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "description": "يظهر كزر أسفل النص على الصورة. اتركه فارغاً لإخفاء الزر.",
+              "placeholder": "مثال: اكتشف التشكيلة",
+              "minLength": 0,
+              "maxLength": 40
+            },
+            {
+              "type": "items",
+              "icon": "sicon-link",
+              "label": "رابط الزر",
+              "id": "slides.url",
+              "value": null,
+              "description": "الصفحة التي ينتقل إليها الزائر عند الضغط على الزر.",
+              "required": false,
+              "format": "variable-list",
+              "searchable": true,
+              "source": "custom",
+              "sources": [
+                {
+                  "label": "منتج",
+                  "key": "products",
+                  "value": "products"
+                },
+                {
+                  "label": "منتجات مع وسم",
+                  "key": "products_tags",
+                  "value": "products_tags"
+                },
+                {
+                  "label": "تصنيف",
+                  "key": "categories",
+                  "value": "categories"
+                },
+                {
+                  "label": "ماركة تجارية",
+                  "key": "brands",
+                  "value": "brands"
+                },
+                {
+                  "label": "صفحة تعريفية",
+                  "key": "pages",
+                  "value": "pages"
+                },
+                {
+                  "label": "مقالة",
+                  "key": "blog_articles",
+                  "value": "blog_articles"
+                },
+                {
+                  "label": "تصنيف ضمن المدونة",
+                  "key": "blog_categories",
+                  "value": "blog_categories"
+                },
+                {
+                  "label": "التخفيضات",
+                  "key": "offers_link",
+                  "value": "offers_link"
+                },
+                {
+                  "label": "الماركات التجارية",
+                  "key": "brands_link",
+                  "value": "brands_link"
+                },
+                {
+                  "label": "المدونة",
+                  "key": "blog_link",
+                  "value": "blog_link"
+                },
+                {
+                  "label": "رابط خارجي",
+                  "key": "custom",
+                  "value": "custom"
+                }
+              ]
+            },
+            {
+              "type": "boolean",
+              "icon": "sicon-toggle-off",
+              "label": "إزالة طبقة التعتم",
+              "description": null,
+              "id": "slides.without_overlay",
+              "format": "switch",
+              "required": false,
+              "value": false,
+              "selected": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "7b65ae0b-e4d0-49d0-b723-7bf3547d5deb",
+      "title": {
+        "en": "Animated Images with Text",
+        "ar": "صور متحركة مع نصوص"
+      },
+      "icon": "sicon-image-carousel",
+      "path": "home.photos-slider-with-text",
+      "fields": [
+        {
+          "type": "boolean",
+          "icon": "sicon-layout-grid",
+          "label": "عرض داخل حاوية",
+          "description": "يعرض الصور ضمن عرض محتوى الصفحة من الجهتين، بدلاً من امتداد الشريط إلى حافة الشاشة.",
+          "id": "in_container",
+          "format": "switch",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-play",
+          "label": "التنقل التلقائي بين الصور",
+          "description": "ينتقل الشريط إلى الصورة التالية تلقائياً كل بضع ثوانٍ، ويتوقف أثناء تفاعل الزائر معه. عند إيقافه يتنقل الزائر بالأسهم أو بالسحب.",
+          "id": "auto_play",
+          "format": "switch",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "slides",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 10,
+          "label": null,
+          "item_label": "صورة",
+          "value": [
+            {
+              "slides.image": "https://cdn.salla.sa/ZrBEO/MopzhoqpTkDObcKc8Q8n77AuydanfsGXdZO7iinH.jpg",
+              "slides.title": "روِّج لمنتجاتك كصور متحركة",
+              "slides.description": "اعرض المنتجات التي تود إبرازها لزوّار متجرك في هذه المساحة",
+              "slides.without_overlay": false
+            },
+            {
+              "slides.image": "https://cdn.salla.sa/ZrBEO/3gOhYSaIhaHxhH2IHWxJYDl9JHwxP6dGKiZFSq4K.jpg",
+              "slides.title": "شجّع زوار متجرك على الشراء عبر عروض خاصة",
+              "slides.description": "اعرض المنتجات التي تود إبرازها لزوّار متجرك في هذه المساحة",
+              "slides.without_overlay": false
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "value": null,
+              "id": "slides.image",
+              "label": "صورة البنر",
+              "format": "image",
+              "required": true,
+              "placeholder": null,
+              "description": "* المقاس المناسب للصورة هو 1200×800 بكسل"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-video",
+              "label": "فيديو الخلفية (اختياري)",
+              "id": "slides.video",
+              "value": null,
+              "format": "url",
+              "required": false,
+              "placeholder": "https://www.youtube.com/watch?v=...",
+              "description": "رابط يوتيوب أو رابط ملف فيديو (MP4 أو WebM) يُعرض بدلاً من الصورة كخلفية متحركة بدون صوت. تبقى الصورة ظاهرة حتى يبدأ الفيديو، وتُعرض بدلاً منه للزوار الذين فعّلوا تقليل الحركة."
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "عنوان رئيسي",
+              "multilanguage": true,
+              "id": "slides.title",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "description": "يتم عرضه في منتصف الصورة بخط بارز.",
+              "placeholder": "يمكنك إضافة عنوان بارز هنا...",
+              "hide": false,
+              "minLength": 0,
+              "maxLength": 100
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "نص إضافي",
+              "multilanguage": true,
+              "id": "slides.description",
+              "value": null,
+              "description": "يتم عرضه أسفل العنوان بحجم أصغر.",
+              "format": "textarea",
+              "required": false,
+              "placeholder": "يمكنك إضافة تفاصيل إضافية هنا",
+              "minLength": 0,
+              "maxLength": 255
+            },
+            {
+              "type": "string",
+              "icon": "sicon-type-square",
+              "label": "نص الزر (اختياري)",
+              "multilanguage": true,
+              "id": "slides.btnname",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "description": "يظهر كزر أسفل النص على الصورة. اتركه فارغاً لإخفاء الزر.",
+              "placeholder": "مثال: اكتشف التشكيلة",
+              "minLength": 0,
+              "maxLength": 40
+            },
+            {
+              "type": "items",
+              "icon": "sicon-link",
+              "label": "رابط الزر",
+              "id": "slides.url",
+              "value": null,
+              "description": "الصفحة التي ينتقل إليها الزائر عند الضغط على الزر.",
+              "required": false,
+              "format": "variable-list",
+              "searchable": true,
+              "source": "custom",
+              "sources": [
+                {
+                  "label": "منتج",
+                  "key": "products",
+                  "value": "products"
+                },
+                {
+                  "label": "منتجات مع وسم",
+                  "key": "products_tags",
+                  "value": "products_tags"
+                },
+                {
+                  "label": "تصنيف",
+                  "key": "categories",
+                  "value": "categories"
+                },
+                {
+                  "label": "ماركة تجارية",
+                  "key": "brands",
+                  "value": "brands"
+                },
+                {
+                  "label": "صفحة تعريفية",
+                  "key": "pages",
+                  "value": "pages"
+                },
+                {
+                  "label": "مقالة",
+                  "key": "blog_articles",
+                  "value": "blog_articles"
+                },
+                {
+                  "label": "تصنيف ضمن المدونة",
+                  "key": "blog_categories",
+                  "value": "blog_categories"
+                },
+                {
+                  "label": "التخفيضات",
+                  "key": "offers_link",
+                  "value": "offers_link"
+                },
+                {
+                  "label": "الماركات التجارية",
+                  "key": "brands_link",
+                  "value": "brands_link"
+                },
+                {
+                  "label": "المدونة",
+                  "key": "blog_link",
+                  "value": "blog_link"
+                },
+                {
+                  "label": "رابط خارجي",
+                  "key": "custom",
+                  "value": "custom"
+                }
+              ]
+            },
+            {
+              "type": "boolean",
+              "icon": "sicon-toggle-off",
+              "label": "إزالة طبقة التعتم",
+              "description": null,
+              "id": "slides.without_overlay",
+              "format": "switch",
+              "required": false,
+              "value": false,
+              "selected": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2b1b130b-5b37-422a-9683-e0fd367460c0",
+      "title": {
+        "en": "Quick Links",
+        "ar": "روابط سريعة"
+      },
+      "icon": "sicon-layout-grid-rearrange",
+      "path": "home.main-links",
+      "image": "https://cdn.salla.network/images/themes/raed/main-links-with-bg.jpg?v=1.1",
+      "is_default": true,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "with-bg",
+          "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/main-links-with-bg.jpg?v=1.1'></div>",
+          "conditions": [
+            {
+              "id": "merge_with_top_component",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "without-bg",
+          "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/main-links.png?v=1.1'></div>",
+          "conditions": [
+            {
+              "id": "merge_with_top_component",
+              "operation": "=",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان",
+          "multilanguage": true,
+          "id": "title",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "description": null,
+          "placeholder": "أدخل العنوان هنا...",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-toggle-off",
+          "label": "دمج مع العنصر السابق",
+          "description": null,
+          "id": "merge_with_top_component",
+          "format": "switch",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "static-desc",
+          "value": "<small >* إزاحة كامل العنصر ومحتوياته مع العنصر السابق، وجعلهما يظهران كعنصر واحد متناسق، يكون ذا فائدة في حالة كان العنصر السابق هو (صور متحركة محسنة). </small>"
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-toggle-off",
+          "label": "عرض أسهم التحرك",
+          "description": null,
+          "id": "show_controls",
+          "format": "switch",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-toggle-off",
+          "label": "عرض روابط التصنيفات",
+          "description": "يمكنك تحديد التصنيفات بدل العناصر الخاصة، مع امكانية عرض صورة التصنيف مع العنصر",
+          "id": "show_cats",
+          "format": "switch",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "categories",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "حدد التصنيفات",
+          "labelHTML": null,
+          "icon": "sicon-keyboard_arrow_down",
+          "selected": [],
+          "options": [],
+          "source": "categories",
+          "multichoice": true,
+          "searchable": true,
+          "required": false,
+          "conditions": [
+            {
+              "id": "show_cats",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "links",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 3,
+          "maxLength": 100,
+          "item_label": "رابط",
+          "value": [
+            {
+              "links.icon": "sicon-packed-box",
+              "links.title": "منتج جاهز",
+              "links.url__type": "offers_link"
+            },
+            {
+              "links.icon": "sicon-fabric-swatch",
+              "links.title": "خدمة حسب الطلب",
+              "links.url__type": "offers_link"
+            },
+            {
+              "links.icon": "sicon-cake",
+              "links.title": "أكل ومشروبات",
+              "links.url__type": "offers_link"
+            },
+            {
+              "links.icon": "sicon-game-controller-alt",
+              "links.title": "منتج رقمي",
+              "links.url__type": "offers_link"
+            },
+            {
+              "links.icon": "sicon-barcode-scan",
+              "links.title": "بطاقة رقمية",
+              "links.url__type": "offers_link"
+            },
+            {
+              "links.icon": "sicon-inbox-full",
+              "links.title": "مجموعة منتجات",
+              "links.url__type": "offers_link"
+            },
+            {
+              "links.icon": "sicon-calendar-date",
+              "links.title": "حجوزات",
+              "links.url__type": "offers_link"
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "أيقونة الرابط",
+              "id": "links.icon",
+              "value": "sicon-store2",
+              "required": false,
+              "format": "icon",
+              "class": "form--inline",
+              "description": "تظهر عند عدم إضافة صورة للرابط"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "label": "صورة الرابط",
+              "id": "links.image",
+              "value": null,
+              "required": false,
+              "format": "image",
+              "placeholder": null,
+              "description": "تظهر بدل الأيقونة وتملأ الدائرة. المقاس المناسب 200×200 بكسل (صورة مربعة)"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "id": "links.title",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "description": null,
+              "placeholder": "أدخل عنوان للرابط هنا...",
+              "minLength": 2,
+              "maxLength": 80
+            },
+            {
+              "type": "items",
+              "icon": "sicon-link",
+              "label": "الرابط",
+              "id": "links.url",
+              "value": null,
+              "description": null,
+              "required": false,
+              "format": "variable-list",
+              "searchable": true,
+              "source": "custom",
+              "sources": [
+                {
+                  "label": "منتج",
+                  "key": "products",
+                  "value": "products"
+                },
+                {
+                  "label": "منتجات مع وسم",
+                  "key": "products_tags",
+                  "value": "products_tags"
+                },
+                {
+                  "label": "تصنيف",
+                  "key": "categories",
+                  "value": "categories"
+                },
+                {
+                  "label": "ماركة تجارية",
+                  "key": "brands",
+                  "value": "brands"
+                },
+                {
+                  "label": "صفحة تعريفية",
+                  "key": "pages",
+                  "value": "pages"
+                },
+                {
+                  "label": "مقالة",
+                  "key": "blog_articles",
+                  "value": "blog_articles"
+                },
+                {
+                  "label": "تصنيف ضمن المدونة",
+                  "key": "blog_categories",
+                  "value": "blog_categories"
+                },
+                {
+                  "label": "التخفيضات",
+                  "key": "offers_link",
+                  "value": "offers_link"
+                },
+                {
+                  "label": "الماركات التجارية",
+                  "key": "brands_link",
+                  "value": "brands_link"
+                },
+                {
+                  "label": "المدونة",
+                  "key": "blog_link",
+                  "value": "blog_link"
+                },
+                {
+                  "label": "رابط خارجي",
+                  "key": "custom",
+                  "value": "custom"
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "id": "show_cats",
+              "operation": "=",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "6a73e723-1357-43a3-ac70-de94a15280ef",
+      "title": {
+        "en": "Featured products",
+        "ar": "منتجات مميزة"
+      },
+      "icon": "sicon-list-play",
+      "path": "home.featured-products",
+      "image": "https://cdn.salla.network/images/themes/legacy-blocks/products_without_special_product.png",
+      "fields": [
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "label": "تبويبات المنتجات",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 4,
+          "item_label": "تبويب ",
+          "description": "يمكن إضافة عدة منتجات على شكل مجموعات (تبويبات)، ويمكن للزائر التنقل بينها عن طريق النقر على اسماء التبويبات",
+          "value": [
+            {
+              "items.name": "أحدث المنتجات",
+              "items.type": "latest_products",
+              "items.category": "",
+              "items.chosen_products": null
+            }
+          ],
+          "fields": [
+            {
+              "id": "items.name",
+              "icon": "sicon-type-square",
+              "type": "string",
+              "label": "عنوان التبويب",
+              "value": "",
+              "format": "text",
+              "required": true,
+              "maxLength": 40,
+              "minLength": 1,
+              "description": "",
+              "placeholder": "عنوان التبويب",
+              "multilanguage": true
+            },
+            {
+              "id": "items.type",
+              "icon": "sicon-t-shirt",
+              "type": "items",
+              "label": "مجموعة منتجات من:",
+              "format": "dropdown-list",
+              "source": "Manual",
+              "options": [
+                {
+                  "key": "category",
+                  "label": "تصنيف",
+                  "value": "category"
+                },
+                {
+                  "key": "most_sales",
+                  "label": "الأكثر مبيعا",
+                  "value": "most_sales"
+                },
+                {
+                  "key": "latest_products",
+                  "label": "أحدث المنتجات",
+                  "value": "latest_products"
+                },
+                {
+                  "key": "chosen_products",
+                  "label": "منتجات مختارة",
+                  "value": "chosen_products"
+                },
+                {
+                  "key": "top_rated_products",
+                  "label": "الأعلى تقييما",
+                  "value": "top_rated_products"
+                },
+                {
+                  "key": "tag",
+                  "label": "منتجات مع وسم",
+                  "value": "tag"
+                }
+              ],
+              "required": true,
+              "selected": [
+                {
+                  "key": "latest_products",
+                  "label": "أحدث المنتجات",
+                  "value": "latest_products"
+                }
+              ],
+              "description": ""
+            },
+            {
+              "id": "items.chosen_products",
+              "icon": "sicon-keyboard_arrow_down",
+              "type": "items",
+              "label": "المنتجات المختارة",
+              "format": "dropdown-list",
+              "source": "products",
+              "options": [],
+              "selected": [],
+              "maxLength": 6,
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "chosen_products",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": "",
+              "multichoice": true
+            },
+            {
+              "id": "items.category",
+              "icon": "sicon-keyboard_arrow_down",
+              "type": "items",
+              "label": "التصنيف",
+              "format": "dropdown-list",
+              "source": "categories",
+              "options": [],
+              "selected": [],
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "category",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": ""
+            },
+            {
+              "id": "items.tag",
+              "icon": "sicon-tag",
+              "type": "items",
+              "label": "الوسم",
+              "format": "dropdown-list",
+              "source": "products_tags",
+              "options": [],
+              "required": true,
+              "selected": [],
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "tag",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": "اختر وسم المنتجات التي تريد عرضها"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5534e3c8-4c3c-480c-b547-d2f74d50f39e",
+      "title": {
+        "en": "Special offer + products",
+        "ar": "عرض خاص + منتجات"
+      },
+      "icon": "sicon-discount-calculator",
+      "path": "home.featured-products-special-offer",
+      "image": "https://cdn.salla.network/images/themes/legacy-blocks/special_offer_with_products.png",
+      "fields": [
+        {
+          "id": "main_product_title",
+          "icon": "sicon-type-square",
+          "type": "string",
+          "label": "المنتج الرئيسي",
+          "value": "",
+          "format": "text",
+          "required": true,
+          "maxLength": 100,
+          "minLength": 1,
+          "description": "",
+          "placeholder": "العنوان الرئيسي",
+          "multilanguage": true
+        },
+        {
+          "id": "main_product",
+          "icon": "sicon-keyboard_arrow_down",
+          "type": "items",
+          "label": "منتج عليه عرض تخفيض",
+          "format": "dropdown-list",
+          "source": "products",
+          "options": [],
+          "selected": [],
+          "searchable": true,
+          "description": "في حال إختيار منتج، سيتم عرضه بشكل بارز وبجواره بطاقات لأربعة منتجات"
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "label": "تبويبات المنتجات",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 4,
+          "item_label": "تبويب ",
+          "description": "يمكن إضافة عدة منتجات على شكل مجموعات (تبويبات)، ويمكن للزائر التنقل بينها عن طريق النقر على اسماء التبويبات",
+          "value": [
+            {
+              "items.name": "أحدث المنتجات",
+              "items.type": "latest_products",
+              "items.category": "",
+              "items.chosen_products": null
+            }
+          ],
+          "fields": [
+            {
+              "id": "items.name",
+              "icon": "sicon-type-square",
+              "type": "string",
+              "label": "عنوان التبويب",
+              "value": "",
+              "format": "text",
+              "required": true,
+              "maxLength": 40,
+              "minLength": 1,
+              "description": "",
+              "placeholder": "عنوان التبويب",
+              "multilanguage": true
+            },
+            {
+              "id": "items.type",
+              "icon": "sicon-t-shirt",
+              "type": "items",
+              "label": "مجموعة منتجات من:",
+              "format": "dropdown-list",
+              "source": "Manual",
+              "options": [
+                {
+                  "key": "category",
+                  "label": "تصنيف",
+                  "value": "category"
+                },
+                {
+                  "key": "most_sales",
+                  "label": "الأكثر مبيعا",
+                  "value": "most_sales"
+                },
+                {
+                  "key": "latest_products",
+                  "label": "أحدث المنتجات",
+                  "value": "latest_products"
+                },
+                {
+                  "key": "chosen_products",
+                  "label": "منتجات مختارة",
+                  "value": "chosen_products"
+                },
+                {
+                  "key": "top_rated_products",
+                  "label": "الأعلى تقييما",
+                  "value": "top_rated_products"
+                },
+                {
+                  "key": "tag",
+                  "label": "منتجات مع وسم",
+                  "value": "tag"
+                }
+              ],
+              "required": true,
+              "selected": [
+                {
+                  "key": "latest_products",
+                  "label": "أحدث المنتجات",
+                  "value": "latest_products"
+                }
+              ],
+              "description": ""
+            },
+            {
+              "id": "items.chosen_products",
+              "icon": "sicon-keyboard_arrow_down",
+              "type": "items",
+              "label": "المنتجات المختارة",
+              "format": "dropdown-list",
+              "source": "products",
+              "options": [],
+              "selected": [],
+              "maxLength": 6,
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "chosen_products",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": "",
+              "multichoice": true
+            },
+            {
+              "id": "items.category",
+              "icon": "sicon-keyboard_arrow_down",
+              "type": "items",
+              "label": "التصنيف",
+              "format": "dropdown-list",
+              "source": "categories",
+              "options": [],
+              "selected": [],
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "category",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": ""
+            },
+            {
+              "id": "items.tag",
+              "icon": "sicon-tag",
+              "type": "items",
+              "label": "الوسم",
+              "format": "dropdown-list",
+              "source": "products_tags",
+              "options": [],
+              "required": true,
+              "selected": [],
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "tag",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": "اختر وسم المنتجات التي تريد عرضها"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "88cd8243-20fb-43df-be65-6a8bee601ea8",
+      "title": {
+        "en": "Featured product + products",
+        "ar": "منتج مميز + منتجات"
+      },
+      "icon": "sicon-star2",
+      "path": "home.featured-products-special-product",
+      "image": "https://cdn.salla.network/images/themes/legacy-blocks/products_with_special_product.png",
+      "fields": [
+        {
+          "id": "static-desc",
+          "type": "static",
+          "format": "description",
+          "value": "\nيفضل إضافة مجموعتان (تبويبان) من المنتجات لطريقة العرض هذه\n"
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "label": "تبويبات المنتجات",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 4,
+          "item_label": "تبويب ",
+          "description": "يمكن إضافة عدة منتجات على شكل مجموعات (تبويبات)، ويمكن للزائر التنقل بينها عن طريق النقر على اسماء التبويبات",
+          "value": [
+            {
+              "items.name": "أحدث المنتجات",
+              "items.type": "latest_products",
+              "items.category": "",
+              "items.chosen_products": null,
+              "items.special_product": null
+            }
+          ],
+          "fields": [
+            {
+              "id": "items.name",
+              "icon": "sicon-type-square",
+              "type": "string",
+              "label": "عنوان التبويب",
+              "value": "",
+              "format": "text",
+              "required": true,
+              "maxLength": 40,
+              "minLength": 1,
+              "description": "",
+              "placeholder": "عنوان التبويب",
+              "multilanguage": true
+            },
+            {
+              "id": "items.type",
+              "icon": "sicon-t-shirt",
+              "type": "items",
+              "label": "مجموعة منتجات من:",
+              "format": "dropdown-list",
+              "source": "Manual",
+              "options": [
+                {
+                  "key": "category",
+                  "label": "تصنيف",
+                  "value": "category"
+                },
+                {
+                  "key": "most_sales",
+                  "label": "الأكثر مبيعا",
+                  "value": "most_sales"
+                },
+                {
+                  "key": "latest_products",
+                  "label": "أحدث المنتجات",
+                  "value": "latest_products"
+                },
+                {
+                  "key": "chosen_products",
+                  "label": "منتجات مختارة",
+                  "value": "chosen_products"
+                },
+                {
+                  "key": "top_rated_products",
+                  "label": "الأعلى تقييما",
+                  "value": "top_rated_products"
+                },
+                {
+                  "key": "tag",
+                  "label": "منتجات مع وسم",
+                  "value": "tag"
+                }
+              ],
+              "required": true,
+              "selected": [
+                {
+                  "key": "latest_products",
+                  "label": "أحدث المنتجات",
+                  "value": "latest_products"
+                }
+              ],
+              "description": ""
+            },
+            {
+              "id": "items.chosen_products",
+              "icon": "sicon-keyboard_arrow_down",
+              "type": "items",
+              "label": "المنتجات المختارة",
+              "format": "dropdown-list",
+              "source": "products",
+              "options": [],
+              "selected": [],
+              "maxLength": 6,
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "chosen_products",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": "",
+              "multichoice": true
+            },
+            {
+              "id": "items.category",
+              "icon": "sicon-keyboard_arrow_down",
+              "type": "items",
+              "label": "التصنيف",
+              "format": "dropdown-list",
+              "source": "categories",
+              "options": [],
+              "selected": [],
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "category",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": ""
+            },
+            {
+              "id": "items.tag",
+              "icon": "sicon-tag",
+              "type": "items",
+              "label": "الوسم",
+              "format": "dropdown-list",
+              "source": "products_tags",
+              "options": [],
+              "required": true,
+              "selected": [],
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "tag",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": "اختر وسم المنتجات التي تريد عرضها"
+            },
+            {
+              "id": "items.special_product",
+              "icon": "sicon-keyboard_arrow_down",
+              "type": "items",
+              "label": "منتج مميز",
+              "format": "dropdown-list",
+              "source": "products",
+              "options": [],
+              "selected": [],
+              "searchable": true,
+              "description": "في حال إختيار منتج، سيتم عرضه بشكل بارز وبجواره بطاقات لثلاثة منتجات"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "9a758d20-2ce4-4782-91fe-c04466464588",
+      "title": {
+        "en": "Animated products with a background",
+        "ar": "منتجات متحركة مع خلفية"
+      },
+      "icon": "sicon-list-play",
+      "path": "home.slider-products-with-header",
+      "image": "https://cdn.salla.network/images/themes/raed/preview-images/slider-products-with-bg.png?v=1.1",
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "with-bg",
+          "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/slider-products-with-bg.png?v=1.1'></div>"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "value": "https://cdn.salla.sa/form-builder/D7bG3pgSit43TheOejBOZV7LIfG1y1Cj0hWLmgIh.jpg",
+          "label": "صورة الخلفية",
+          "id": "background",
+          "format": "image",
+          "required": true,
+          "placeholder": null,
+          "description": "* المقاس المناسب للصورة هو 1233×500 بكسل",
+          "settings": {
+            "height": 580,
+            "width": 1400
+          }
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "عنوان رئيسي",
+          "multilanguage": true,
+          "id": "title",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "description": null,
+          "placeholder": "يمكنك إضافة العنوان الرئيسي هنا...",
+          "hide": false,
+          "minLength": 0,
+          "maxLength": "80"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "نص توضيحي",
+          "multilanguage": true,
+          "id": "description",
+          "value": null,
+          "description": null,
+          "format": "textarea",
+          "required": false,
+          "placeholder": "يمكنك إضافة وصف لهذا القسم هنا...",
+          "minLength": 0,
+          "maxLength": "256"
+        },
+        {
+          "type": "items",
+          "icon": "sicon-keyboard_arrow_down",
+          "label": "منتجات",
+          "id": "products",
+          "format": "dropdown-list",
+          "description": null,
+          "selected": [],
+          "options": [],
+          "required": true,
+          "multichoice": true,
+          "source": "products",
+          "searchable": true,
+          "maxLength": 8,
+          "minLength": 1,
+          "value": []
+        },
+        {
+          "type": "items",
+          "icon": "sicon-link",
+          "label": "رابط عرض الكل",
+          "id": "display_all_url",
+          "value": [],
+          "description": "عند إختيار رابط فارغ سيتم إخفاء زر 'عرض الكل'",
+          "required": false,
+          "format": "variable-list",
+          "searchable": true,
+          "source": "custom",
+          "sources": [
+            {
+              "label": "منتج",
+              "key": "products",
+              "value": "products"
+            },
+            {
+              "label": "منتجات مع وسم",
+              "key": "products_tags",
+              "value": "products_tags"
+            },
+            {
+              "label": "تصنيف",
+              "key": "categories",
+              "value": "categories"
+            },
+            {
+              "label": "ماركة تجارية",
+              "key": "brands",
+              "value": "brands"
+            },
+            {
+              "label": "صفحة تعريفية",
+              "key": "pages",
+              "value": "pages"
+            },
+            {
+              "label": "مقالة",
+              "key": "blog_articles",
+              "value": "blog_articles"
+            },
+            {
+              "label": "تصنيف ضمن المدونة",
+              "key": "blog_categories",
+              "value": "blog_categories"
+            },
+            {
+              "label": "التخفيضات",
+              "key": "offers_link",
+              "value": "offers_link"
+            },
+            {
+              "label": "الماركات التجارية",
+              "key": "brands_link",
+              "value": "brands_link"
+            },
+            {
+              "label": "المدونة",
+              "key": "blog_link",
+              "value": "blog_link"
+            },
+            {
+              "label": "رابط خارجي",
+              "key": "custom",
+              "value": "custom"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "b89edc4a-ce0b-468f-8323-2da48147bb32",
+      "title": {
+        "en": "Enhanced square images",
+        "ar": "صور مربعة (محسنة)"
+      },
+      "icon": "sicon-image",
+      "path": "home.enhanced-square-banners",
+      "image": "https://cdn.salla.network/images/themes/raed/preview-images/square-images.png?v=1.1",
+      "is_default": true,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "with-bg",
+          "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/square-images.png?v=1.1'></div>"
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "banners-note",
+          "value": "<div style='background-color:#f5f5f5;border-radius:8px;padding:12px 16px;margin-bottom:16px;color:#333;font-size:14px;line-height:1.6;direction:inherit;text-align:inherit;'><strong style='color:#e53e3e;'>تنبيه:</strong> يتم اقتصاص الصور من الأطراف لتناسب مقاسات الشاشات، لذا يُرجى مراعاة الأجزاء المقتصّة طولاً وعرضاً عند التصميم لتظهر الصورة كاملة قدر الإمكان.</div>"
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-toggle-off",
+          "label": "إظهار زر «اكتشف الآن»",
+          "description": "يظهر الزر على كل صورة لها رابط فقط عندما يحتوي العنصر على خمس صور بالضبط.",
+          "id": "show_button",
+          "format": "switch",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-toggle-off",
+          "label": "إظهار طبقة التعتيم (Overlay)",
+          "description": "تساعد على إظهار النصوص بشكل أوضح عند تداخلها مع صورة الخلفية.",
+          "id": "show_overlay",
+          "format": "switch",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "banners",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 5,
+          "label": "قائمة الصور",
+          "item_label": "صورة",
+          "value": [
+            {
+              "banners.image": "https://cdn.salla.sa/mQgZlG/pzOCEw10wCfXeVSpKnL0Ifd1O9ZkTfnZ17RkE14R.jpg",
+              "banners.url": null,
+              "banners.title": "تصفَّح حسب التصنيف",
+              "banners.description": "سهِّل تجربة التسوُّق والوصول لمنتجاتك"
+            },
+            {
+              "banners.image": "https://cdn.salla.sa/mQgZlG/lkyDjYwvWJNmAQoGnLALLcUkm66rCCDbTyVlSGdH.jpg",
+              "banners.url": null,
+              "banners.title": "تصفَّح حسب التصنيف",
+              "banners.description": "سهِّل تجربة التسوُّق والوصول لمنتجاتك"
+            },
+            {
+              "banners.image": "https://cdn.salla.sa/mQgZlG/lkyDjYwvWJNmAQoGnLALLcUkm66rCCDbTyVlSGdH.jpg",
+              "banners.url": null,
+              "banners.title": "تصفَّح حسب التصنيف",
+              "banners.description": "سهِّل تجربة التسوُّق والوصول لمنتجاتك"
+            },
+            {
+              "banners.image": "https://cdn.salla.sa/mQgZlG/lkyDjYwvWJNmAQoGnLALLcUkm66rCCDbTyVlSGdH.jpg",
+              "banners.url": null,
+              "banners.title": "تصفَّح حسب التصنيف",
+              "banners.description": "سهِّل تجربة التسوُّق والوصول لمنتجاتك"
+            },
+            {
+              "banners.image": "https://cdn.salla.sa/mQgZlG/lkyDjYwvWJNmAQoGnLALLcUkm66rCCDbTyVlSGdH.jpg",
+              "banners.url": null,
+              "banners.title": "تصفَّح حسب التصنيف",
+              "banners.description": "سهِّل تجربة التسوُّق والوصول لمنتجاتك"
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "value": null,
+              "label": "صورة البنر",
+              "id": "banners.image",
+              "format": "image",
+              "required": true,
+              "placeholder": null,
+              "description": "* المقاس المناسب للصورة هو 640×427 بكسل",
+              "settings": {
+                "height": 427,
+                "width": 640
+              }
+            },
+            {
+              "type": "items",
+              "icon": "sicon-link",
+              "label": "الرابط",
+              "id": "banners.url",
+              "value": null,
+              "description": null,
+              "required": false,
+              "format": "variable-list",
+              "searchable": true,
+              "source": "custom",
+              "sources": [
+                {
+                  "label": "منتج",
+                  "key": "products",
+                  "value": "products"
+                },
+                {
+                  "label": "منتجات مع وسم",
+                  "key": "products_tags",
+                  "value": "products_tags"
+                },
+                {
+                  "label": "تصنيف",
+                  "key": "categories",
+                  "value": "categories"
+                },
+                {
+                  "label": "ماركة تجارية",
+                  "key": "brands",
+                  "value": "brands"
+                },
+                {
+                  "label": "صفحة تعريفية",
+                  "key": "pages",
+                  "value": "pages"
+                },
+                {
+                  "label": "مقالة",
+                  "key": "blog_articles",
+                  "value": "blog_articles"
+                },
+                {
+                  "label": "تصنيف ضمن المدونة",
+                  "key": "blog_categories",
+                  "value": "blog_categories"
+                },
+                {
+                  "label": "التخفيضات",
+                  "key": "offers_link",
+                  "value": "offers_link"
+                },
+                {
+                  "label": "الماركات التجارية",
+                  "key": "brands_link",
+                  "value": "brands_link"
+                },
+                {
+                  "label": "المدونة",
+                  "key": "blog_link",
+                  "value": "blog_link"
+                },
+                {
+                  "label": "رابط خارجي",
+                  "key": "custom",
+                  "value": "custom"
+                }
+              ]
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "عنوان رئيسي",
+              "multilanguage": true,
+              "id": "banners.title",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "description": "نص يتم إضافته على الصورة بنمط خط كبير",
+              "placeholder": "أدخل النص هنا...",
+              "hide": false,
+              "minLength": 0,
+              "maxLength": 100
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "نص توضيحي",
+              "multilanguage": true,
+              "id": "banners.description",
+              "value": null,
+              "description": "نص يتم إضافته على الصورة بخط أصغر من العنوان الرئيسي",
+              "format": "textarea",
+              "required": false,
+              "placeholder": "Your text here",
+              "minLength": 0,
+              "maxLength": 255
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "25f6cf26-a53f-4954-9b32-739b311b32c7",
+      "title": {
+        "en": "Brands",
+        "ar": "الماركات التجارية"
+      },
+      "icon": "sicon-award-ribbon",
+      "path": "home.brands",
+      "image": "https://cdn.salla.network/images/themes/raed/preview-images/brands.png?v=1.1",
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "with-bg",
+          "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/brands.png?v=1.1'></div>"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان",
+          "multilanguage": true,
+          "id": "title",
+          "required": false,
+          "format": "text",
+          "description": null,
+          "placeholder": "أدخل العنوان هنا...",
+          "minLength": 0,
+          "maxLength": 200,
+          "value": "تصفح من خلال العلامات التجارية"
+        },
+        {
+          "type": "items",
+          "icon": "sicon-keyboard_arrow_down",
+          "label": "الماركات التجارية",
+          "id": "brands",
+          "format": "dropdown-list",
+          "description": null,
+          "selected": [],
+          "options": [],
+          "required": true,
+          "multichoice": true,
+          "searchable": true,
+          "source": "brands"
+        }
+      ]
+    },
+    {
+      "key": "541cc423-90c7-4230-8a33-a0342cfde4ad",
+      "title": {
+        "en": "Custom testimonials",
+        "ar": "آراء عملاء مخصصة"
+      },
+      "icon": "sicon-chat-bubbles",
+      "path": "home.custom-testimonials",
+      "image": "https://cdn.salla.network/images/themes/raed/preview-images/custom-testimonials.png?v=1.1",
+      "is_default": true,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "static-desc",
+          "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/custom-testimonials.png?v=1.1'></div>"
+        },
+        {
+          "id": "items",
+          "key": "0473eb46-c7f5-44c5-bd6f-b1fe716a5e64",
+          "type": "collection",
+          "format": "collection",
+          "label": "التقييمات",
+          "description": null,
+          "labelHTML": null,
+          "item_label": "التقييم",
+          "icon": "sicon-list-add",
+          "value": [
+            {
+              "items.name": "ندى الحسيني",
+              "items.avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_female.png",
+              "items.stars": 5,
+              "items.text": "وصلتني اليوم  وطلعت جميلة متحمسة أجربها ❤️"
+            },
+            {
+              "items.name": "خالد الأحمد",
+              "items.avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
+              "items.stars": 5,
+              "items.text": "اشتريت من هنا لعيالي وصراحة شئ لا يعلى عليه 👏"
+            },
+            {
+              "items.name": "خالد المسعودي",
+              "items.avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
+              "items.stars": 5,
+              "items.text": "رهيبين يفكون أزمة. 👌"
+            },
+            {
+              "items.name": "عبدالعزيز اليامي",
+              "items.avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
+              "items.stars": 5,
+              "items.text": "أحب هذا المتجر وتعاملهم الراقي مع العملاء ❤️"
+            }
+          ],
+          "fields": [
+            {
+              "id": "items.name",
+              "key": "04e34d04-d1c3-4b75-b1d6-4e5b4ed22623",
+              "type": "string",
+              "format": "text",
+              "label": "اسم العميل",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "اسم العميل",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "multilanguage": false,
+              "required": false
+            },
+            {
+              "id": "items.avatar",
+              "key": "9ae4a6cc-7d20-4ae9-8bc0-33b2452502ca",
+              "type": "string",
+              "format": "image",
+              "label": "صورة العميل",
+              "description": "المقاس المناسب للصورة هو 68*68 بكسل",
+              "labelHTML": null,
+              "placeholder": "e.g. https://hostname.com/image.png",
+              "icon": "sicon-image",
+              "value": null,
+              "required": true
+            },
+            {
+              "id": "items.stars",
+              "type": "number",
+              "format": "integer",
+              "label": "عدد النجوم",
+              "description": null,
+              "key": "f0caf793-88f8-4178-b1cc-a7ace5c09ff6",
+              "labelHTML": "من 1 إلى 5",
+              "placeholder": "القيمة",
+              "icon": "sicon-pencil-ruler",
+              "value": 5,
+              "required": false,
+              "minimum": 1,
+              "maximum": 5
+            },
+            {
+              "id": "items.text",
+              "key": "0d474cc4-39f6-4495-8e24-a8eb10d4bbab",
+              "type": "string",
+              "format": "textarea",
+              "label": "نص التقييم",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "نص التقييم",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "multilanguage": true,
+              "required": false
+            }
+          ],
+          "required": false,
+          "minLength": 1,
+          "maxLength": 30
+        }
+      ]
+    },
+    {
+      "key": "f3372a16-2ec0-4345-b03f-867f443f628e",
+      "title": {
+        "en": "Blog",
+        "ar": "المدونة"
+      },
+      "icon": "sicon-journal-pencil",
+      "path": "home.blog",
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان الرئيسي",
+          "multilanguage": true,
+          "id": "title",
+          "value": "المدونة",
+          "required": false,
+          "format": "text",
+          "description": "يظهر أعلى المقالات. اتركه فارغاً لإخفائه.",
+          "placeholder": "مثال: المدونة",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان الفرعي",
+          "multilanguage": true,
+          "id": "description",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "description": "يظهر أسفل العنوان الرئيسي بخط أصغر. اتركه فارغاً لإخفائه.",
+          "placeholder": "مثال: تصفح أحدث مقالات المدونة",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        {
+          "type": "string",
+          "icon": "sicon-color-palette",
+          "label": "لون الخلفية",
+          "id": "background_color",
+          "format": "color",
+          "required": false,
+          "value": "#f9fafb",
+          "description": "لون خلفية العنصر خلف المقالات. اللون الرمادي الفاتح هو الافتراضي."
+        },
+        {
+          "type": "items",
+          "icon": "sicon-journal-pencil",
+          "label": "مقالات المدونة",
+          "id": "posts",
+          "format": "dropdown-list",
+          "description": "اختر المقالات التي تظهر في العنصر، وتُعرض لكل مقالة صورتها وعنوانها ونبذة عنها وتاريخ نشرها وكاتبها.",
+          "selected": [],
+          "options": [],
+          "required": true,
+          "multichoice": true,
+          "source": "blog_articles",
+          "searchable": true,
+          "minLength": 1,
+          "maxLength": 10
+        }
+      ]
+    },
+    {
+      "key": "a3f1c9d2-6b47-4e8a-9c3d-2f5b8e1a7c64",
+      "title": {
+        "en": "Hero (scenes on scroll)",
+        "ar": "الواجهة الرئيسية (مشاهد مع التمرير)"
+      },
+      "icon": "sicon-image",
+      "path": "home.uoctc-hero",
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "static-uoctc-hero-note",
+          "value": "تظهر الأقسام الثلاثة (الواجهة الرئيسية، «كيف يمكننا مساعدتك؟»، «اتخذ قرارك المهني بمعرفة») أعلى الصفحة الرئيسية بمحتواها الأصلي ما لم يُضف أيٌّ منها. عند إضافة أحدها لا يظهر منها إلا ما أُضيف، فالأنسب إضافة الثلاثة وترتيبها حسب الحاجة. الحقل الفارغ يبقى كما كان، وفي الصفحة الإنجليزية يبقى النص الأصلي حيث لا يوجد نص بالإنجليزية."
+        },
+        {
+          "id": "scenes",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-color-palette",
+          "label": "المشاهد",
+          "description": "مشهدان: يتبدّل الثاني مكان الأول في منتصف التمرير، وتكبر الصورة قليلاً مع التمرير. مشهد واحد: واجهة ثابتة بالمشهد الأول وحده.",
+          "source": "Manual",
+          "required": true,
+          "selected": [
+            {
+              "label": "مشهدان يتبدّلان مع التمرير",
+              "value": "two",
+              "key": "scenes-two"
+            }
+          ],
+          "options": [
+            {
+              "label": "مشهدان يتبدّلان مع التمرير",
+              "value": "two",
+              "key": "scenes-two"
+            },
+            {
+              "label": "مشهد واحد ثابت",
+              "value": "one",
+              "key": "scenes-one"
+            }
+          ]
+        },
+        {
+          "id": "shade",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-color-palette",
+          "label": "تظليل الصورة",
+          "description": "يبقى النص أبيض فوق الصورة؛ و«أقوى» يناسب الصور الفاتحة.",
+          "source": "Manual",
+          "required": true,
+          "selected": [
+            {
+              "label": "عادي",
+              "value": "normal",
+              "key": "shade-normal"
+            }
+          ],
+          "options": [
+            {
+              "label": "عادي",
+              "value": "normal",
+              "key": "shade-normal"
+            },
+            {
+              "label": "أقوى، للصور الفاتحة",
+              "value": "strong",
+              "key": "shade-strong"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "id": "scene1_image",
+          "label": "المشهد الأول: الصورة",
+          "format": "image",
+          "required": false,
+          "value": null,
+          "placeholder": null,
+          "description": "عند تركها فارغة تبقى صورة المركز. * يفضّل صورة أفقية بمقاس 1920×1080 بكسل تقريباً، جانبها الأيمن هادئ لأن النص فوقه، وبلا كتابة لأنها تظهر معكوسة في الصفحة الإنجليزية."
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "المشهد الأول: السطر الأول من العنوان",
+          "multilanguage": true,
+          "id": "scene1_title1",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "description": "عند تركه فارغاً مع السطر الثاني يبقى «المعرفة تصنع الكفاءات».",
+          "placeholder": "المعرفة تصنع",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "المشهد الأول: السطر الثاني من العنوان",
+          "multilanguage": true,
+          "id": "scene1_title2",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "description": "اختياري عند كتابة السطر الأول.",
+          "placeholder": "الكفاءات",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "المشهد الأول: النص",
+          "multilanguage": true,
+          "id": "scene1_text",
+          "value": null,
+          "required": false,
+          "format": "textarea",
+          "description": "عند تركه فارغاً يبقى «التدريب والتطوير المهني للأفراد والمنشآت.»",
+          "placeholder": "التدريب والتطوير المهني للأفراد والمنشآت.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "المشهد الأول: نص الزر",
+          "multilanguage": true,
+          "id": "scene1_button",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "description": "عند تركه فارغاً يبقى «استكشف فرص التطوير».",
+          "placeholder": "استكشف فرص التطوير",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        {
+          "type": "items",
+          "icon": "sicon-link",
+          "label": "المشهد الأول: رابط الزر",
+          "id": "scene1_link",
+          "value": null,
+          "description": "عند تركه فارغاً ينتقل الزائر إلى قسم «كيف يمكننا مساعدتك؟» في الصفحة نفسها. لصفحات المركز: «رابط خارجي» مع عنوان الصفحة كاملاً أو مسارها، مثل /training.",
+          "required": false,
+          "format": "variable-list",
+          "searchable": true,
+          "source": "custom",
+          "sources": [
+            {
+              "label": "منتج",
+              "key": "products",
+              "value": "products"
+            },
+            {
+              "label": "منتجات مع وسم",
+              "key": "products_tags",
+              "value": "products_tags"
+            },
+            {
+              "label": "تصنيف",
+              "key": "categories",
+              "value": "categories"
+            },
+            {
+              "label": "ماركة تجارية",
+              "key": "brands",
+              "value": "brands"
+            },
+            {
+              "label": "صفحة تعريفية",
+              "key": "pages",
+              "value": "pages"
+            },
+            {
+              "label": "مقالة",
+              "key": "blog_articles",
+              "value": "blog_articles"
+            },
+            {
+              "label": "تصنيف ضمن المدونة",
+              "key": "blog_categories",
+              "value": "blog_categories"
+            },
+            {
+              "label": "التخفيضات",
+              "key": "offers_link",
+              "value": "offers_link"
+            },
+            {
+              "label": "الماركات التجارية",
+              "key": "brands_link",
+              "value": "brands_link"
+            },
+            {
+              "label": "المدونة",
+              "key": "blog_link",
+              "value": "blog_link"
+            },
+            {
+              "label": "رابط خارجي",
+              "key": "custom",
+              "value": "custom"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "id": "scene2_image",
+          "label": "المشهد الثاني: الصورة",
+          "format": "image",
+          "required": false,
+          "value": null,
+          "placeholder": null,
+          "description": "عند تركها فارغة تبقى صورة المركز. يظهر مع «مشهدان». * يفضّل صورة أفقية بمقاس 1920×1080 بكسل تقريباً، جانبها الأيمن هادئ لأن النص فوقه، وبلا كتابة لأنها تظهر معكوسة في الصفحة الإنجليزية."
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "المشهد الثاني: السطر الأول من العنوان",
+          "multilanguage": true,
+          "id": "scene2_title1",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "description": "عند تركه فارغاً مع السطر الثاني يبقى «فرص للتعلم. وآفاق للتطور.».",
+          "placeholder": "فرص للتعلم.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "المشهد الثاني: السطر الثاني من العنوان",
+          "multilanguage": true,
+          "id": "scene2_title2",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "description": "اختياري عند كتابة السطر الأول.",
+          "placeholder": "وآفاق للتطور.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "المشهد الثاني: النص",
+          "multilanguage": true,
+          "id": "scene2_text",
+          "value": null,
+          "required": false,
+          "format": "textarea",
+          "description": "عند تركه فارغاً يبقى «اكتشف الخيارات التي تتوافق مع تخصصك وأهدافك المهنية.»",
+          "placeholder": "اكتشف الخيارات التي تتوافق مع تخصصك وأهدافك المهنية.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "المشهد الثاني: نص الزر",
+          "multilanguage": true,
+          "id": "scene2_button",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "description": "عند تركه فارغاً يبقى «اختر ما يناسبك».",
+          "placeholder": "اختر ما يناسبك",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        {
+          "type": "items",
+          "icon": "sicon-link",
+          "label": "المشهد الثاني: رابط الزر",
+          "id": "scene2_link",
+          "value": null,
+          "description": "عند تركه فارغاً ينتقل الزائر إلى قسم «كيف يمكننا مساعدتك؟» في الصفحة نفسها. لصفحات المركز: «رابط خارجي» مع عنوان الصفحة كاملاً أو مسارها، مثل /training.",
+          "required": false,
+          "format": "variable-list",
+          "searchable": true,
+          "source": "custom",
+          "sources": [
+            {
+              "label": "منتج",
+              "key": "products",
+              "value": "products"
+            },
+            {
+              "label": "منتجات مع وسم",
+              "key": "products_tags",
+              "value": "products_tags"
+            },
+            {
+              "label": "تصنيف",
+              "key": "categories",
+              "value": "categories"
+            },
+            {
+              "label": "ماركة تجارية",
+              "key": "brands",
+              "value": "brands"
+            },
+            {
+              "label": "صفحة تعريفية",
+              "key": "pages",
+              "value": "pages"
+            },
+            {
+              "label": "مقالة",
+              "key": "blog_articles",
+              "value": "blog_articles"
+            },
+            {
+              "label": "تصنيف ضمن المدونة",
+              "key": "blog_categories",
+              "value": "blog_categories"
+            },
+            {
+              "label": "التخفيضات",
+              "key": "offers_link",
+              "value": "offers_link"
+            },
+            {
+              "label": "الماركات التجارية",
+              "key": "brands_link",
+              "value": "brands_link"
+            },
+            {
+              "label": "المدونة",
+              "key": "blog_link",
+              "value": "blog_link"
+            },
+            {
+              "label": "رابط خارجي",
+              "key": "custom",
+              "value": "custom"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "نص التمرير أسفل الواجهة",
+          "multilanguage": true,
+          "id": "scroll_text",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "description": "يقود إلى قسم «كيف يمكننا مساعدتك؟». عند تركه فارغاً يبقى «مرّر لاكتشاف المزيد».",
+          "placeholder": "مرّر لاكتشاف المزيد",
+          "minLength": 0,
+          "maxLength": 60
+        }
+      ]
+    },
+    {
+      "key": "5d8e2b71-c04a-4f39-8e16-b7a9d3c2e510",
+      "title": {
+        "en": "How can we help? (link rows)",
+        "ar": "كيف يمكننا مساعدتك؟ (روابط)"
+      },
+      "icon": "sicon-list",
+      "path": "home.uoctc-needs",
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "static-uoctc-needs-note",
+          "value": "تظهر الأقسام الثلاثة (الواجهة الرئيسية، «كيف يمكننا مساعدتك؟»، «اتخذ قرارك المهني بمعرفة») أعلى الصفحة الرئيسية بمحتواها الأصلي ما لم يُضف أيٌّ منها. عند إضافة أحدها لا يظهر منها إلا ما أُضيف، فالأنسب إضافة الثلاثة وترتيبها حسب الحاجة. الحقل الفارغ يبقى كما كان، وفي الصفحة الإنجليزية يبقى النص الأصلي حيث لا يوجد نص بالإنجليزية."
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان الصغير",
+          "multilanguage": true,
+          "id": "kicker",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "description": "يظهر فوق العنوان. عند تركه فارغاً يبقى «ابدأ من احتياجك».",
+          "placeholder": "ابدأ من احتياجك",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان",
+          "multilanguage": true,
+          "id": "title",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "description": "عند تركه فارغاً يبقى «كيف يمكننا مساعدتك؟».",
+          "placeholder": "كيف يمكننا مساعدتك؟",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "النص تحت العنوان",
+          "multilanguage": true,
+          "id": "lead",
+          "value": null,
+          "required": false,
+          "format": "textarea",
+          "description": "اختياري: سطر قصير تحت العنوان.",
+          "placeholder": null,
+          "minLength": 0,
+          "maxLength": 200
+        },
+        {
+          "id": "rows",
+          "type": "collection",
+          "format": "collection",
+          "required": false,
+          "minLength": 0,
+          "maxLength": 8,
+          "label": "الروابط",
+          "description": "عند تركها فارغة تبقى الروابط الأربعة: «تطوير مهاراتي»، «الحصول على شهادة احترافية»، «تطوير مسيرتي المهنية»، «تطوير كفاءات الموظفين». الروابط المضافة تحلّ محلها، وأي رابط من أول أربعة يبقى عنوانه فارغاً يأخذ عنوان المركز ووصفه ورابطه، إلا ما كُتب فيه أو اختير له.",
+          "item_label": "رابط",
+          "value": [],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "العنوان",
+              "multilanguage": true,
+              "id": "rows.title",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "description": "عنوان الرابط بخط كبير.",
+              "placeholder": null,
+              "minLength": 0,
+              "maxLength": 80
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "الوصف",
+              "multilanguage": true,
+              "id": "rows.text",
+              "value": null,
+              "required": false,
+              "format": "textarea",
+              "description": "سطر قصير تحت العنوان (اختياري).",
+              "placeholder": null,
+              "minLength": 0,
+              "maxLength": 200
+            },
+            {
+              "type": "items",
+              "icon": "sicon-link",
+              "label": "الرابط",
+              "id": "rows.link",
+              "value": null,
+              "description": "الصفحة التي ينتقل إليها الزائر. لصفحات المركز: «رابط خارجي» مع عنوان الصفحة كاملاً أو مسارها، مثل /training.",
+              "required": false,
+              "format": "variable-list",
+              "searchable": true,
+              "source": "custom",
+              "sources": [
+                {
+                  "label": "منتج",
+                  "key": "products",
+                  "value": "products"
+                },
+                {
+                  "label": "منتجات مع وسم",
+                  "key": "products_tags",
+                  "value": "products_tags"
+                },
+                {
+                  "label": "تصنيف",
+                  "key": "categories",
+                  "value": "categories"
+                },
+                {
+                  "label": "ماركة تجارية",
+                  "key": "brands",
+                  "value": "brands"
+                },
+                {
+                  "label": "صفحة تعريفية",
+                  "key": "pages",
+                  "value": "pages"
+                },
+                {
+                  "label": "مقالة",
+                  "key": "blog_articles",
+                  "value": "blog_articles"
+                },
+                {
+                  "label": "تصنيف ضمن المدونة",
+                  "key": "blog_categories",
+                  "value": "blog_categories"
+                },
+                {
+                  "label": "التخفيضات",
+                  "key": "offers_link",
+                  "value": "offers_link"
+                },
+                {
+                  "label": "الماركات التجارية",
+                  "key": "brands_link",
+                  "value": "brands_link"
+                },
+                {
+                  "label": "المدونة",
+                  "key": "blog_link",
+                  "value": "blog_link"
+                },
+                {
+                  "label": "رابط خارجي",
+                  "key": "custom",
+                  "value": "custom"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "id": "image",
+          "label": "صورة الخلفية",
+          "format": "image",
+          "required": false,
+          "value": null,
+          "placeholder": null,
+          "description": "عند تركها فارغة تبقى صورة المركز. تظهر تحت تظليل فاتح يبقى النص فوقه واضحاً، ومعكوسة في الصفحة الإنجليزية، لذا تناسبها صورة بلا كتابة."
+        },
+        {
+          "id": "background",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-color-palette",
+          "label": "الخلفية",
+          "description": "صورة الخلفية تحت تظليل فاتح، أو لون فاتح وحده بلا صورة.",
+          "source": "Manual",
+          "required": true,
+          "selected": [
+            {
+              "label": "صورة مع تظليل فاتح",
+              "value": "photo",
+              "key": "background-photo"
+            }
+          ],
+          "options": [
+            {
+              "label": "صورة مع تظليل فاتح",
+              "value": "photo",
+              "key": "background-photo"
+            },
+            {
+              "label": "لون فاتح بلا صورة",
+              "value": "plain",
+              "key": "background-plain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "e7b4a6f0-3d92-4c15-a8e1-9f60c2d84b37",
+      "title": {
+        "en": "Decide with knowledge (link rows)",
+        "ar": "اتخذ قرارك المهني بمعرفة (روابط)"
+      },
+      "icon": "sicon-link",
+      "path": "home.uoctc-knowledge",
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "static-uoctc-knowledge-note",
+          "value": "تظهر الأقسام الثلاثة (الواجهة الرئيسية، «كيف يمكننا مساعدتك؟»، «اتخذ قرارك المهني بمعرفة») أعلى الصفحة الرئيسية بمحتواها الأصلي ما لم يُضف أيٌّ منها. عند إضافة أحدها لا يظهر منها إلا ما أُضيف، فالأنسب إضافة الثلاثة وترتيبها حسب الحاجة. الحقل الفارغ يبقى كما كان، وفي الصفحة الإنجليزية يبقى النص الأصلي حيث لا يوجد نص بالإنجليزية."
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان الصغير",
+          "multilanguage": true,
+          "id": "kicker",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "description": "يظهر فوق العنوان. عند تركه فارغاً يبقى «المعرفة والموارد».",
+          "placeholder": "المعرفة والموارد",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان",
+          "multilanguage": true,
+          "id": "title",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "description": "عند تركه فارغاً يبقى «اتخذ قرارك المهني بمعرفة».",
+          "placeholder": "اتخذ قرارك المهني بمعرفة",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "النص تحت العنوان",
+          "multilanguage": true,
+          "id": "lead",
+          "value": null,
+          "required": false,
+          "format": "textarea",
+          "description": "عند تركه فارغاً يبقى «أدلة مهنية وشهادات احترافية، وفرص الدعم والتطوير المهني.».",
+          "placeholder": "أدلة مهنية وشهادات احترافية، وفرص الدعم والتطوير المهني.",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        {
+          "id": "rows",
+          "type": "collection",
+          "format": "collection",
+          "required": false,
+          "minLength": 0,
+          "maxLength": 8,
+          "label": "الروابط",
+          "description": "عند تركها فارغة يبقى الرابطان: «تعرّف على الجهات المانحة»، «دليل دعم هدف». الروابط المضافة تحلّ محلها، وأي رابط من الرابطين الأولين يبقى عنوانه فارغاً يأخذ عنوان المركز ووصفه ورابطه، إلا ما كُتب فيه أو اختير له.",
+          "item_label": "رابط",
+          "value": [],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "العنوان",
+              "multilanguage": true,
+              "id": "rows.title",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "description": "عنوان الرابط بخط كبير.",
+              "placeholder": null,
+              "minLength": 0,
+              "maxLength": 80
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "الوصف",
+              "multilanguage": true,
+              "id": "rows.text",
+              "value": null,
+              "required": false,
+              "format": "textarea",
+              "description": "سطر قصير تحت العنوان (اختياري).",
+              "placeholder": null,
+              "minLength": 0,
+              "maxLength": 200
+            },
+            {
+              "type": "items",
+              "icon": "sicon-link",
+              "label": "الرابط",
+              "id": "rows.link",
+              "value": null,
+              "description": "الصفحة التي ينتقل إليها الزائر. لصفحات المركز: «رابط خارجي» مع عنوان الصفحة كاملاً أو مسارها، مثل /training.",
+              "required": false,
+              "format": "variable-list",
+              "searchable": true,
+              "source": "custom",
+              "sources": [
+                {
+                  "label": "منتج",
+                  "key": "products",
+                  "value": "products"
+                },
+                {
+                  "label": "منتجات مع وسم",
+                  "key": "products_tags",
+                  "value": "products_tags"
+                },
+                {
+                  "label": "تصنيف",
+                  "key": "categories",
+                  "value": "categories"
+                },
+                {
+                  "label": "ماركة تجارية",
+                  "key": "brands",
+                  "value": "brands"
+                },
+                {
+                  "label": "صفحة تعريفية",
+                  "key": "pages",
+                  "value": "pages"
+                },
+                {
+                  "label": "مقالة",
+                  "key": "blog_articles",
+                  "value": "blog_articles"
+                },
+                {
+                  "label": "تصنيف ضمن المدونة",
+                  "key": "blog_categories",
+                  "value": "blog_categories"
+                },
+                {
+                  "label": "التخفيضات",
+                  "key": "offers_link",
+                  "value": "offers_link"
+                },
+                {
+                  "label": "الماركات التجارية",
+                  "key": "brands_link",
+                  "value": "brands_link"
+                },
+                {
+                  "label": "المدونة",
+                  "key": "blog_link",
+                  "value": "blog_link"
+                },
+                {
+                  "label": "رابط خارجي",
+                  "key": "custom",
+                  "value": "custom"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "id": "image",
+          "label": "صورة الخلفية",
+          "format": "image",
+          "required": false,
+          "value": null,
+          "placeholder": null,
+          "description": "عند تركها فارغة تبقى صورة المركز. تظهر تحت تظليل فاتح يبقى النص فوقه واضحاً، ومعكوسة في الصفحة الإنجليزية، لذا تناسبها صورة بلا كتابة."
+        },
+        {
+          "id": "background",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-color-palette",
+          "label": "الخلفية",
+          "description": "صورة الخلفية تحت تظليل فاتح، أو لون فاتح وحده بلا صورة.",
+          "source": "Manual",
+          "required": true,
+          "selected": [
+            {
+              "label": "صورة مع تظليل فاتح",
+              "value": "photo",
+              "key": "background-photo"
+            }
+          ],
+          "options": [
+            {
+              "label": "صورة مع تظليل فاتح",
+              "value": "photo",
+              "key": "background-photo"
+            },
+            {
+              "label": "لون فاتح بلا صورة",
+              "value": "plain",
+              "key": "background-plain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "420c2f32-a306-4b58-ab9b-af6fd0d92f98",
+      "title": {
+        "en": "Partners strip (moving logos)",
+        "ar": "شريط الشركاء (شعارات متحركة)"
+      },
+      "icon": "sicon-image-carousel",
+      "path": "home.uoctc-partners",
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان",
+          "multilanguage": true,
+          "id": "title",
+          "required": false,
+          "format": "text",
+          "description": "يظهر فوق الشعارات. اتركه فارغاً ليظهر «الشركاء والاعتمادات».",
+          "placeholder": "الشركاء والاعتمادات",
+          "minLength": 0,
+          "maxLength": 80,
+          "value": "الشركاء والاعتمادات"
+        },
+        {
+          "id": "logos",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 30,
+          "label": "الشعارات",
+          "description": "تتحرك الشعارات في شريط متواصل مهما كان عددها، ويستطيع الزائر إيقاف الحركة.",
+          "item_label": "شعار",
+          "value": [],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "value": null,
+              "id": "logos.image",
+              "label": "صورة الشعار",
+              "format": "image",
+              "required": true,
+              "placeholder": null,
+              "description": "* يفضّل شعار بخلفية شفافة، بمقاس 280×130 بكسل تقريباً"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "اسم الجهة",
+              "multilanguage": true,
+              "id": "logos.name",
+              "value": null,
+              "required": true,
+              "format": "text",
+              "description": "يُقرأ لمن يستخدم قارئ الشاشة بدل الصورة.",
+              "placeholder": "مثال: اسم الجهة الشريكة",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            {
+              "type": "string",
+              "icon": "sicon-link",
+              "label": "رابط موقع الجهة (اختياري)",
+              "id": "logos.url",
+              "value": null,
+              "required": false,
+              "format": "url",
+              "description": "يفتح في نافذة جديدة عند الضغط على الشعار.",
+              "placeholder": "https://"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "support_url": "https://uoctc.com/",
+  "description": {
+    "ar": "كفاءات ثيم لمراكز التدريب والتطوير المهني، يعرض البرامج التدريبية والشهادات الاحترافية والخدمات المهنية بالعربية والإنجليزية.\n\nأبرز المزايا:\n- واجهة رئيسية بمشهدين يتبدّلان مع التمرير، وأقسام روابط يعدّلها التاجر من محرر الثيم.\n- تصفّح البرامج حسب المجال والتخصص من تصنيفات المتجر، مع فلاتر للغة البرنامج ونوعه.\n- مستكشف للشهادات الاحترافية يعرض البرامج التحضيرية في كل مجال.\n- إرشاد مهني حسب التخصص والمرحلة المهنية والهدف، يقترح برامج المتجر المناسبة، ويقرأ بياناته من ملف Google Sheet يحدّده التاجر في إعدادات الثيم.\n- صفحات جاهزة: التدريب والتطوير، والشهادات الاحترافية، والخدمات المهنية، وحلول الأعمال، والمعرفة والموارد، وتعرّف علينا، ومنصة التعلم.\n- شريط متحرك لشعارات الشركاء، وشعارات الجهات والروابط ذات الصلة من إعدادات الثيم.\n- بطاقة منتج خاصة بالثيم تُظهر نفاد الكمية، وشكل موحّد لصفحات المنتج والتصنيف والبحث والسلة والحساب.\n- ملاحظات الطلب والشراء السريع في السلة.\n- تذييل يعرض بيانات التواصل والسجل التجاري والرقم الضريبي من بيانات المتجر، وعنوان المقر ورابط منصة التعلم من إعدادات الثيم.\n- تصميم متجاوب للجوال والحاسب، مع احترام خيار تقليل الحركة.\n\nدليل الإعداد: https://docs.google.com/document/d/1FDpGJ2S2aaSzaYIolJP-F3OcIXonqGpGuQpWjwn9br8/edit?usp=drivesdk",
+    "en": "Kafaat is a theme for training and professional development centres. It presents training programs, professional certifications and career services in Arabic and English.\n\nHighlights:\n- A home hero with two scenes that change on scroll, and link sections the merchant edits in the theme editor.\n- Programs browsed by field and specialty from the store's categories, with filters for program language and type.\n- A professional certifications explorer that shows the preparation programs in each field.\n- Career guidance by specialty, career stage and goal that suggests matching store programs, read from a Google Sheet the merchant sets in the theme settings.\n- Ready pages: Training & Development, Professional Certifications, Career Services, Business Solutions, Knowledge & Resources, About Us and Learning Platform.\n- A moving strip of partner logos, and issuer logos and related links from the theme settings.\n- The theme's own product card with a sold-out state, and one look across the product, category, search, cart and account pages.\n- Order notes and quick-buy in the cart.\n- A footer that shows the store's contact details, commercial registration and VAT number from the store's data, and the head office address and learning platform link from the theme settings.\n- Responsive on phones and desktops, and respects the reduced-motion setting.\n\nSetup guide: https://docs.google.com/document/d/1FDpGJ2S2aaSzaYIolJP-F3OcIXonqGpGuQpWjwn9br8/edit?usp=drivesdk"
+  }
+}

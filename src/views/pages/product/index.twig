@@ -1,0 +1,144 @@
+{#
+| Variable                   | Type        | Description                                                          |
+|----------------------------|-------------|----------------------------------------------------------------------|
+| page                       | object      |                                                                      |
+| page.title                 | string      | *could be html                                                       |
+| page.slug                  | string      | ex: "cat.show"                                                       |
+| category                   | ?Category   |                                                                      |
+| category.name              | string      |                                                                      |
+| category.url               | string      |                                                                      |
+| category.sub_categories    | ?Category[] |                                                                      |
+| category.image             | ?string     |                                                                      |
+| filters                     | bool        | is filters allowed here or not                                        |
+| sort_options[]             | SortList[]  |                                                                      |
+| sort_options[].id          | string      | ourSuggest, bestSell, topRated, priceFromTopToLow, priceFromLowToTop |
+| sort_options[].name        | string      |                                                                      |
+| sort_options[].is_selected | bool        | Is current page sorted by it                                         |
+| search_query               | ?string     |                                                                      |
+#}
+{% extends "layouts.master" %}
+{% block content %}
+	{% if theme.settings.get('product_index_show_breadcrumbs', true) %}
+		<div
+			class="container container--breadcrumbs">
+			{# add breadcumbs container in pages to make a space in case breadcrumbs is off #}
+			<nav class="breadcrumbs w-full py-5">
+				<salla-breadcrumb></salla-breadcrumb>
+			</nav>
+		</div>
+	{% endif %}
+
+    {% block listing_header %}{% endblock %}
+
+	{#
+    Hook: product.index.before_products_group_with_filter
+    Fires before the products grid and filter sidebar wrapper.
+    Use this hook to inject content above the products listing area.
+  #}
+	<div class="s-blocks-wrapper s-before-products-list !mt-0">{% hook 'product.index.before_products_group_with_filter' %}</div>
+
+    {% set layout_choice = theme.settings.get('product_card_layout', 'vertical') %}
+    {% set layout_value = layout_choice[0].value|default(layout_choice.value|default(layout_choice)) %}
+    {% set card_layout = layout_value == 'horizontal' ? 'horizontal' : 'vertical' %}
+    <div class="container container--products-list" data-layout="{{ card_layout }}" data-view="{{ card_layout == 'horizontal' ? 'list' : 'grid' }}">
+        {% if brand %}
+            <h1 class="font-bold text-xl mb-4" id="page-main-title">{{ trans('blocks.cart.products') }}</h1>
+        {% elseif category.image or category.description %}
+            <header class="s-category-head">
+                {% if category.image %}<img src="{{ category.image }}" loading="eager" width="192" height="192" alt="" class="s-category-head__image object-cover">{% endif %}
+                <div class="s-category-head__body">
+                    <h1 class="font-bold text-xl mb-4" id="page-main-title">{{ page.title|raw }}</h1>
+                    {% if category.description %}<div class="s-category-head__text">{{ category.description|striptags }}</div>{% endif %}
+                </div>
+            </header>
+        {% else %}
+            <h1 class="font-bold text-xl mb-4" id="page-main-title">{{ page.title|raw }}</h1>
+        {% endif %}
+        <div class="s-catalog-toolbar-sticky">
+            <div class="s-catalog-toolbar">
+                {% if filters %}
+                    <div class="s-catalog-toolbar__group s-catalog-toolbar__filters">
+                        <button type="button" class="s-catalog-toolbar__filters-toggle hidden md:inline-flex" aria-pressed="false" aria-controls="filters-menu"
+                                data-show-label="{{ trans('blocks.catalog.show_filters') }}" data-hide-label="{{ trans('blocks.catalog.hide_filters') }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" color="currentColor" aria-hidden="true" class=""> <path d="M3 7H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /> <path d="M3 17H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /> <path d="M18 17L21 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /> <path d="M15 7L21 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /> <path d="M6 7C6 6.06812 6 5.60218 6.15224 5.23463C6.35523 4.74458 6.74458 4.35523 7.23463 4.15224C7.60218 4 8.06812 4 9 4C9.93188 4 10.3978 4 10.7654 4.15224C11.2554 4.35523 11.6448 4.74458 11.8478 5.23463C12 5.60218 12 6.06812 12 7C12 7.93188 12 8.39782 11.8478 8.76537C11.6448 9.25542 11.2554 9.64477 10.7654 9.84776C10.3978 10 9.93188 10 9 10C8.06812 10 7.60218 10 7.23463 9.84776C6.74458 9.64477 6.35523 9.25542 6.15224 8.76537C6 8.39782 6 7.93188 6 7Z" stroke="currentColor" stroke-width="1.5" /> <path d="M12 17C12 16.0681 12 15.6022 12.1522 15.2346C12.3552 14.7446 12.7446 14.3552 13.2346 14.1522C13.6022 14 14.0681 14 15 14C15.9319 14 16.3978 14 16.7654 14.1522C17.2554 14.3552 17.6448 14.7446 17.8478 15.2346C18 15.6022 18 16.0681 18 17C18 17.9319 18 18.3978 17.8478 18.7654C17.6448 19.2554 17.2554 19.6448 16.7654 19.8478C16.3978 20 15.9319 20 15 20C14.0681 20 13.6022 20 13.2346 19.8478C12.7446 19.6448 12.3552 19.2554 12.1522 18.7654C12 18.3978 12 17.9319 12 17Z" stroke="currentColor" stroke-width="1.5" /></svg>
+                            <span>{{ trans('blocks.catalog.hide_filters') }}</span>
+                        </button>
+                        <button type="button" data-testid="store-products-filters-mobile-trigger" class="s-catalog-toolbar__filters-trigger md:hidden" aria-label="{{ trans('pages.categories.filters') }}" aria-controls="catalog-filters">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" color="currentColor" aria-hidden="true" class=""> <path d="M3 7H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /> <path d="M3 17H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /> <path d="M18 17L21 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /> <path d="M15 7L21 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /> <path d="M6 7C6 6.06812 6 5.60218 6.15224 5.23463C6.35523 4.74458 6.74458 4.35523 7.23463 4.15224C7.60218 4 8.06812 4 9 4C9.93188 4 10.3978 4 10.7654 4.15224C11.2554 4.35523 11.6448 4.74458 11.8478 5.23463C12 5.60218 12 6.06812 12 7C12 7.93188 12 8.39782 11.8478 8.76537C11.6448 9.25542 11.2554 9.64477 10.7654 9.84776C10.3978 10 9.93188 10 9 10C8.06812 10 7.60218 10 7.23463 9.84776C6.74458 9.64477 6.35523 9.25542 6.15224 8.76537C6 8.39782 6 7.93188 6 7Z" stroke="currentColor" stroke-width="1.5" /> <path d="M12 17C12 16.0681 12 15.6022 12.1522 15.2346C12.3552 14.7446 12.7446 14.3552 13.2346 14.1522C13.6022 14 14.0681 14 15 14C15.9319 14 16.3978 14 16.7654 14.1522C17.2554 14.3552 17.6448 14.7446 17.8478 15.2346C18 15.6022 18 16.0681 18 17C18 17.9319 18 18.3978 17.8478 18.7654C17.6448 19.2554 17.2554 19.6448 16.7654 19.8478C16.3978 20 15.9319 20 15 20C14.0681 20 13.6022 20 13.2346 19.8478C12.7446 19.6448 12.3552 19.2554 12.1522 18.7654C12 18.3978 12 17.9319 12 17Z" stroke="currentColor" stroke-width="1.5" /></svg>
+                        </button>
+                    </div>
+                {% endif %}
+                <div class="s-catalog-toolbar__group s-catalog-toolbar__options">
+                    <div class="s-catalog-toolbar__views" role="group" aria-label="{{ trans('blocks.catalog.view') }}">
+                        <button type="button" aria-pressed="{{ card_layout == 'horizontal' ? 'false' : 'true' }}" data-catalog-view="grid" aria-label="{{ trans('blocks.catalog.view_grid') }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" color="currentColor" aria-hidden="true" class=""> <path d="M13.6903 19.4567C13.5 18.9973 13.5 18.4149 13.5 17.25C13.5 16.0851 13.5 15.5027 13.6903 15.0433C13.944 14.4307 14.4307 13.944 15.0433 13.6903C15.5027 13.5 16.0851 13.5 17.25 13.5C18.4149 13.5 18.9973 13.5 19.4567 13.6903C20.0693 13.944 20.556 14.4307 20.8097 15.0433C21 15.5027 21 16.0851 21 17.25C21 18.4149 21 18.9973 20.8097 19.4567C20.556 20.0693 20.0693 20.556 19.4567 20.8097C18.9973 21 18.4149 21 17.25 21C16.0851 21 15.5027 21 15.0433 20.8097C14.4307 20.556 13.944 20.0693 13.6903 19.4567Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round" /> <path d="M13.6903 8.95671C13.5 8.49728 13.5 7.91485 13.5 6.75C13.5 5.58515 13.5 5.00272 13.6903 4.54329C13.944 3.93072 14.4307 3.44404 15.0433 3.1903C15.5027 3 16.0851 3 17.25 3C18.4149 3 18.9973 3 19.4567 3.1903C20.0693 3.44404 20.556 3.93072 20.8097 4.54329C21 5.00272 21 5.58515 21 6.75C21 7.91485 21 8.49728 20.8097 8.95671C20.556 9.56928 20.0693 10.056 19.4567 10.3097C18.9973 10.5 18.4149 10.5 17.25 10.5C16.0851 10.5 15.5027 10.5 15.0433 10.3097C14.4307 10.056 13.944 9.56928 13.6903 8.95671Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round" /> <path d="M3.1903 19.4567C3 18.9973 3 18.4149 3 17.25C3 16.0851 3 15.5027 3.1903 15.0433C3.44404 14.4307 3.93072 13.944 4.54329 13.6903C5.00272 13.5 5.58515 13.5 6.75 13.5C7.91485 13.5 8.49728 13.5 8.95671 13.6903C9.56928 13.944 10.056 14.4307 10.3097 15.0433C10.5 15.5027 10.5 16.0851 10.5 17.25C10.5 18.4149 10.5 18.9973 10.3097 19.4567C10.056 20.0693 9.56928 20.556 8.95671 20.8097C8.49728 21 7.91485 21 6.75 21C5.58515 21 5.00272 21 4.54329 20.8097C3.93072 20.556 3.44404 20.0693 3.1903 19.4567Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round" /> <path d="M3.1903 8.95671C3 8.49728 3 7.91485 3 6.75C3 5.58515 3 5.00272 3.1903 4.54329C3.44404 3.93072 3.93072 3.44404 4.54329 3.1903C5.00272 3 5.58515 3 6.75 3C7.91485 3 8.49728 3 8.95671 3.1903C9.56928 3.44404 10.056 3.93072 10.3097 4.54329C10.5 5.00272 10.5 5.58515 10.5 6.75C10.5 7.91485 10.5 8.49728 10.3097 8.95671C10.056 9.56928 9.56928 10.056 8.95671 10.3097C8.49728 10.5 7.91485 10.5 6.75 10.5C5.58515 10.5 5.00272 10.5 4.54329 10.3097C3.93072 10.056 3.44404 9.56928 3.1903 8.95671Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round" /></svg></button>
+                        <button type="button" aria-pressed="{{ card_layout == 'horizontal' ? 'true' : 'false' }}" data-catalog-view="list" aria-label="{{ trans('blocks.catalog.view_list') }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" color="currentColor" aria-hidden="true" class=""> <path d="M3.87949 5.5L15.8795 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /> <path opacity="0.4" d="M3.87949 12.5L15.8795 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /> <path d="M3.87949 19.5L15.8795 19.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /> <path opacity="0.4" d="M20.0045 5.5H19.8795M20.1295 5.5C20.1295 5.63807 20.0176 5.75 19.8795 5.75C19.7414 5.75 19.6295 5.63807 19.6295 5.5C19.6295 5.36193 19.7414 5.25 19.8795 5.25C20.0176 5.25 20.1295 5.36193 20.1295 5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /> <path opacity="0.4" d="M20.0045 12.5H19.8795M20.1295 12.5C20.1295 12.6381 20.0176 12.75 19.8795 12.75C19.7414 12.75 19.6295 12.6381 19.6295 12.5C19.6295 12.3619 19.7414 12.25 19.8795 12.25C20.0176 12.25 20.1295 12.3619 20.1295 12.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /> <path opacity="0.4" d="M20.0045 19.5H19.8795M20.1295 19.5C20.1295 19.6381 20.0176 19.75 19.8795 19.75C19.7414 19.75 19.6295 19.6381 19.6295 19.5C19.6295 19.3619 19.7414 19.25 19.8795 19.25C20.0176 19.25 20.1295 19.3619 20.1295 19.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+                    </div>
+                    {% if sort_options|length %}
+                        <label class="s-catalog-toolbar__sort">
+                            <span class="s-catalog-toolbar__sort-label">{{ trans('pages.categories.sorting') }}: <b>{% for sort in sort_options %}{% if sort.is_selected %}{{ sort.name }}{% endif %}{% endfor %}</b></span>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" color="currentColor" aria-hidden="true" class=""> <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            <select id="product-filter">
+                                {% for sort in sort_options %}
+                                    <option value="{{ sort.id }}" {{ sort.is_selected ? 'selected' : '' }}>{{ sort.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </label>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="flex gap-8 items-start">
+            {% if filters %}
+                <div id="desktop-filters" class="hidden md:block md:w-72 shrink-0 lg:sticky lg:top-20">
+                    <salla-filters data-testid="store-products-filters" id="filters-menu"></salla-filters>
+                </div>
+                <dialog id="catalog-filters" aria-labelledby="catalog-filters-title">
+                    <div class="flex justify-between items-center p-4">
+                        <h2 id="catalog-filters-title">{{ trans('pages.categories.filters') }}</h2>
+                        <button type="button" aria-label="{{ trans('blocks.header.close') }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" color="currentColor" aria-hidden="true" class=""> <path d="M6 6L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /> <path d="M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+                    </div>
+                </dialog>
+            {% endif %}
+            <div class="main-content flex-1 min-w-0">
+
+			{% hook 'product:index.items.start' %}
+            {% if brand %}{% hook 'brands:single.items.start' %}{% endif %}
+
+			{# nothing is marked selected when the store default sort is disabled, so send the shown option with the first request #}
+			{% set sort_list = sort_options|default([]) %}
+			{% set first_sort = sort_list|first %}
+			{% set has_selected_sort = sort_list|filter(sort => sort.is_selected)|length %}
+			{% set fallback_sort = (sort_list|length and not has_selected_sort and first_sort.id != 'ourSuggest') ? first_sort.id : '' %}
+
+			<div class="flex">
+				<salla-products-list data-testid="{{ brand ? 'store-brand-products' : 'store-products-list' }}" class="flex-1 min-w-0" source="{{ page.slug }}" source-value="{{ page.id }}" sort-by="{{ fallback_sort }}" autoload {{ filters ? 'filters-results' : '' }} {{ card_layout == 'horizontal' ? 'horizontal-cards' : '' }}></salla-products-list>
+			</div>
+
+			{% if brand %}{% hook 'brands:single.items.end' %}{% endif %}
+            {% hook 'product:index.items.end' %}
+            </div>
+		</div>
+	</div>
+
+	{#
+    Hook: product.index.after_products_group_with_filter
+    Fires after the products grid and filter sidebar wrapper.
+    Use this hook to inject content below the products listing area.
+  #}
+	<div class="s-blocks-wrapper s-after-products-list">{% hook 'product.index.after_products_group_with_filter' %}</div>
+
+	{% if category and store.settings.category.testimonial_enabled %}
+		{% component 'home.testimonials' %}
+	{% endif %}
+
+	{#
+    Hook: product.index.after_testimonials
+    Fires after the testimonials (store reviews) section.
+    Use this hook to inject content below the testimonials area.
+  #}
+	<div class="s-blocks-wrapper s-after-testimonials">{% hook 'product.index.after_testimonials' %}</div>
+{% endblock %}
+
+{% block scripts %}
+	<script defer src="{{ 'product.js' | asset }}"></script>
+{% endblock %}

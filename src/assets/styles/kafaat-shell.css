@@ -1,0 +1,45 @@
+/* UOCTC's header also uses the base action and cart rules from
+   app/styles/04-components/header.scss. Twilight owns the live count. */
+.header-action {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  transition: color 150ms, background-color 150ms;
+}
+.header-action svg:not(.s-user-menu-dropdown-item *) {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.uo-header-actions .s-cart-summary-total {
+  display: none;
+}
+.uo-header-actions .s-cart-summary-count {
+  height: 1rem;
+  width: 1rem;
+  padding: 0;
+  font-size: 10px;
+  line-height: 1;
+  top: auto !important;
+  right: auto;
+  bottom: -0.375rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.uo .uo-lang[hidden] {
+  display: none !important;
+}
+/* At intermediate widths a browser's fallback font can push the last
+   English link past the Twig wrapper's clipped edge. Allow the existing
+   labels and logo to shrink to fit until the phone menu takes over. */
+@media (min-width: 761px) and (max-width: 1150px) {
+  [dir='ltr'] .uo .headrow .brand,
+  [dir='ltr'] .uo .headrow .uo-brand-en {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  [dir='ltr'] .uo .nav .wrap > a {
+    white-space: normal;
+  }
+}

@@ -1,0 +1,29 @@
+{% extends 'layouts.master' %}
+{% block content %}
+    {# Let Salla render merchant blocks once and keep their exact order. Only the three
+       centre sections replace the default composition, as in homeLayout.ts. #}
+    {% set placed_home %}{% component home %}{% endset %}
+    {% if embedded_sections %}<div data-kafaat-home>{% endif %}
+    {% set enabled = theme.settings.get('uoctc_home_sections', true) %}
+    {% if enabled and enabled is not same as('false') and 'data-kafaat-placed' not in placed_home %}
+        <div data-kafaat-defaults>
+            {% include 'components.home.uoctc-hero' with { component: {}, is_default: true } %}
+            {% include 'components.home.uoctc-needs' with { component: {}, is_default: true } %}
+            {% include 'components.home.uoctc-knowledge' with { component: {}, is_default: true } %}
+        </div>
+    {% endif %}
+    <div class="uo-home-blocks">{{ placed_home|raw }}</div>
+    {% if embedded_sections %}
+        </div>
+        {# Template content is inert until the visitor opens that specific page.
+           The diagnostic stays out of the public navigation. #}
+        {% for section in embedded_sections %}
+            <template data-kafaat-template="{{ section == 'preview' ? 'career-network-preview' : section }}">
+                {% include 'components.kafaat.view' with { kafaat_view: section } %}
+            </template>
+        {% endfor %}
+    {% endif %}
+{% endblock %}
+{% block scripts %}
+    <script defer src="{{ 'home.js'|asset }}"></script>
+{% endblock %}

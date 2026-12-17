@@ -1,0 +1,60 @@
+{% macro label(item, lang, number) -%}
+    {% set text = item.name|default(item['items.name']|default(item.label|default(item.title|default('')))) %}
+    {% set localized = text is iterable ? text[lang]|default(text.ar|default('')) : text %}
+    {{ localized|trim ?: trans('blocks.home.featured_products_tab') ~ ' ' ~ number }}
+{%- endmacro %}
+{% import _self as block %}
+{% set sections = component.items|default([]) %}
+{% if sections|length %}
+    {% set style = component.view_style|default('default')|lower %}
+    {% set grid = '3' in style or style == 'grid' %}
+    {% set tabbed = '2' in style or style in ['tabs','slider','products'] %}
+    {% set method = featured_method|default(component.show_method[0].value|default(component.show_method.value|default(component.show_method|default('')))) %}
+    {% set legacy = component.main_product.product|default(null) %}
+    {% set columns = method == 'products_with_special_product' and not legacy %}
+    {% set special = legacy ?: (method == 'special_offer_with_products' ? component.main_product|default(null) : null) %}
+    {% set heading = component.main_product.title|default((method == 'special_offer_with_products' ? component.main_product_title|default('') : '') ?: component.title|default('')) %}
+    {% set block_id = 'featured-products-' ~ style ~ '-' ~ position|default(0) %}
+    <section id="{{ block_id }}" component-id="{{ componentId }}" data-kafaat-featured
+             data-card-layout="{{ theme.settings.get('product_card_layout', 'vertical')|json_encode|e('html_attr') }}"
+             class="s-block s-block--featured-products s-block-tabs tabs-initialized {% if grid %}s-block--features-products {{ sections|length > 1 ? 'two-cols' : '' }} container{% elseif tabbed %}s-block--tabs-produtcs bg-gray-100 py-8 sm:py-16 {{ component.is_slider|default(false) ? 'as-slider' : 'as-grid' }}{% else %}container{% endif %}">
+        {% if columns %}
+            <div class="featured-products__columns grid grid-cols-1 gap-8 {{ sections|length > 1 ? 'lg:grid-cols-2' : '' }}">
+                {% for item in sections %}
+                    {% set picked = item.special_product|default(item['items.special_product']|default(null)) %}
+                    <div class="featured-products__column">
+                        <h2 class="s-block__title text-lg font-semibold">{{ block.label(item, language.code, loop.index) }}</h2>
+                        <div class="featured-products__column-body grid grid-cols-1 gap-4 {{ picked ? 'has-special sm:grid-cols-2' : '' }}">
+                            {% if picked %}<div class="featured-products__special flex flex-col" data-featured-special="{{ picked|json_encode|e('html_attr') }}"></div>{% endif %}
+                            <div class="s-products-list" data-featured-items="{{ item|json_encode|e('html_attr') }}"></div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            {% if special and (heading or sections|length > 1) %}<div class="featured-products__header">{% endif %}
+            {% if heading %}<h2 class="s-block__title text-lg font-semibold {{ special ? '' : 'text-center mb-4' }}">{{ heading is iterable ? heading[language.code]|default(heading.ar|default('')) : heading }}</h2>{% endif %}
+            {% if sections|length > 1 %}
+                <div class="tabs hide-scroll {{ special ? 'tabs--inline' : '' }}">
+                    {% for item in sections %}
+                        <button type="button" aria-pressed="{{ loop.first ? 'true' : 'false' }}" class="tab-trigger {{ loop.first ? 'is-active' : '' }}"
+                                data-component-id="{{ block_id }}" data-target="{{ block_id }}-{{ loop.index0 }}">
+                            <span class="s-button-text">{{ block.label(item, language.code, loop.index) }}</span>
+                        </button>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% if special and (heading or sections|length > 1) %}</div>{% endif %}
+            <div class="featured-products__layout grid grid-cols-1 gap-8 {{ special ? 'has-special lg:grid-cols-2' : '' }}">
+                {% if special %}<div class="featured-products__special flex flex-col" data-featured-special="{{ special|json_encode|e('html_attr') }}"></div>{% endif %}
+                <div class="tabs-wrapper flex flex-1 flex-col">
+                    {% for item in sections %}
+                        <div id="{{ block_id }}-{{ loop.index0 }}" class="tabs__item {{ loop.first ? 'is-active' : '' }}">
+                            <div class="s-products-list" data-featured-items="{{ item|json_encode|e('html_attr') }}"></div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </section>
+{% endif %}

@@ -1,0 +1,9 @@
+/* From app/styles/app.css. Clipping the outer wrapper does not create a scroll
+   container, which keeps the hero sticky over its whole track. */
+html { scrollbar-gutter: stable; }
+body.menu-opened, body.modal-is-open { overflow: hidden; }
+.app-inner { overflow-x: clip; background: #fff; }
+.uo [hidden], [data-kafaat-defaults][hidden] { display:none !important; }
+[data-kafaat-defaults], [data-kafaat-page] { display:contents; }
+[data-kafaat-home] { display:contents; }
+[data-kafaat-home][hidden] { display:none !important; }

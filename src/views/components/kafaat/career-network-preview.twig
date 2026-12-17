@@ -1,0 +1,29 @@
+{# Merchant diagnostics. No navigation links point here. #}
+<div class="uo">
+    <div class="pagebody" data-site-page="training">
+        <section class="pagehero" data-page="training">
+            <div class="wrap">
+                <div class="crumb">
+                    <a {% if kafaat.home %}href="{{ kafaat.home }}"{% endif %}>{{ trans('uoctc.crumb.home') }}</a> / {{ trans('uoctc.network.preview.title') }}
+                </div>
+                <div class="goldline"></div>
+                <h1>{{ trans('uoctc.network.preview.title') }}</h1>
+                <p class="lead">{{ trans('uoctc.network.preview.lead') }}</p>
+            </div>
+        </section>
+        <section class="section uo-np">
+            <div class="wrap">
+                <div class="uo-np-status">
+                    <div>
+                        <p><strong>{{ trans('uoctc.network.preview.source') }}: </strong>{{ trans('uoctc.network.preview.sheet') }} <code dir="ltr" data-np-sheet></code></p>
+                        <div data-np-read></div>
+                    </div>
+                    <button type="button" class="btn light" data-np-refresh disabled>{{ trans('uoctc.network.preview.refresh') }}</button>
+                </div>
+                <div aria-live="polite" data-np-body>
+                    <p class="note">{{ trans('uoctc.network.preview.loading') }}</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

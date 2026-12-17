@@ -1,0 +1,772 @@
+/*
+ * «شبكة الإرشاد المهني»: a finder's result (both finders of the training page) and the
+ * merchant's preview page. Loaded after pages.css and before english.css (see app.css).
+ * Logical properties only, so the Arabic and English results mirror by themselves, even side
+ * by side on the preview page.
+ */
+
+/* ---------------------------------------------------------------- result */
+
+.uo .uo-network-result {
+  display: grid;
+  gap: 18px;
+  text-align: start;
+}
+
+.uo .uo-network-result p {
+  max-width: 70ch;
+}
+
+.uo .uo-network-note {
+  margin: 0;
+  padding: 14px 18px;
+  background: #f8f3e8;
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 4px;
+  font-size: 17px;
+  color: #3d4a3f;
+}
+
+.uo .uo-network-result .uo-network-title {
+  color: var(--green);
+  font-size: clamp(24px, 2.2vw, 31px);
+}
+
+.uo .uo-network-result .uo-network-why {
+  margin: 0;
+}
+
+/* The advice, then its field's, then the sections added for the visitor's other choices. */
+.uo .uo-network-section {
+  display: grid;
+  gap: 18px;
+}
+
+.uo .uo-network-section--field,
+.uo .uo-network-section--addon {
+  padding-block-start: 22px;
+  border-block-start: 1px solid var(--line);
+}
+
+.uo .uo-network-section-label {
+  margin: 0;
+  color: #7d6331;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.uo .uo-network-result .uo-network-subtitle {
+  margin: 0;
+  color: var(--green);
+  font-size: clamp(21px, 1.8vw, 25px);
+}
+
+.uo .uo-network-path {
+  margin: 0;
+  padding-block: 10px;
+  border-block: 1px solid var(--line);
+  font-size: 17px;
+}
+
+.uo .uo-network-path strong {
+  color: var(--teal);
+}
+
+.uo .uo-network-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  counter-reset: uo-network-point;
+}
+
+.uo .uo-network-point {
+  counter-increment: uo-network-point;
+  position: relative;
+  padding-block: 20px;
+  padding-inline: 64px 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.uo .uo-network-point::before {
+  content: counter(uo-network-point);
+  position: absolute;
+  inset-block-start: 20px;
+  inset-inline-start: 20px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.uo .uo-network-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.uo .uo-network-kind,
+.uo .uo-network-need {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.uo .uo-network-kind {
+  border: 1px solid #b9cdc5;
+  color: var(--teal);
+  background: #f3f7f5;
+}
+
+.uo .uo-network-need--required {
+  background: var(--gold);
+  color: #fff;
+}
+
+.uo .uo-network-need--optional {
+  border: 1px solid #dcc9a0;
+  color: #7d6331;
+  background: #fbf7ee;
+}
+
+/* Whether a course or certificate helps now, later, or depends on its condition of entry. */
+.uo .uo-network-timing {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.uo .uo-network-timing--now {
+  border: 1px solid #a9d2bb;
+  color: #17603f;
+  background: #ebf6ef;
+}
+
+.uo .uo-network-timing--later {
+  border: 1px solid #d9d3c4;
+  color: #5d5543;
+  background: #f5f3ee;
+}
+
+.uo .uo-network-timing--check {
+  border: 1px dashed #9db8ae;
+  color: var(--teal);
+  background: #fff;
+}
+
+.uo .uo-network-point > .uo-network-eligibility {
+  margin-top: 8px;
+  font-size: 16px;
+  color: #3d4a3f;
+}
+
+.uo .uo-network-eligibility strong {
+  color: var(--teal);
+}
+
+.uo .uo-network-point h4 {
+  margin: 10px 0 0;
+  color: var(--green);
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.6;
+}
+
+.uo .uo-network-point > p {
+  margin-top: 6px;
+  font-size: 17px;
+}
+
+/* A program of the store, under the point it serves only. */
+.uo .uo-network-program {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: center;
+  margin-top: 16px;
+  padding: 16px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--teal);
+  border-radius: 6px;
+}
+
+.uo .uo-network-program-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--teal);
+}
+
+.uo .uo-network-program strong {
+  display: block;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.uo .uo-network-program p {
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.uo .uo-network-program .btn {
+  min-height: 46px;
+  white-space: nowrap;
+}
+
+.uo .uo-network-next {
+  padding: 16px 20px;
+  background: #eef4f1;
+  border-radius: 6px;
+}
+
+.uo .uo-network-next strong {
+  display: block;
+  color: var(--teal);
+  font-size: 16px;
+}
+
+.uo .uo-network-next p {
+  margin-top: 4px;
+}
+
+/* The store's programs of the visitor's choice, after the sources. */
+.uo .uo-network-store {
+  display: grid;
+  gap: 12px;
+}
+
+.uo .uo-network-store h4 {
+  margin: 0;
+  color: var(--green);
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.uo .uo-network-store .uo-network-program {
+  margin-top: 0;
+}
+
+.uo .uo-network-browse {
+  justify-self: start;
+}
+
+/* Each part ends with the numbers of its sources: [1، 2]. */
+.uo .uo-network-cite {
+  margin-inline-start: 4px;
+  color: var(--teal);
+  font-size: 0.72em;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* The preview page's mark on a part a visitor does not see. */
+.uo .uo-network-unsourced {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 8px;
+  padding: 1px 10px;
+  border: 1px solid #e4b4ae;
+  border-radius: 999px;
+  background: #fbefed;
+  color: #8f1f17;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+
+.uo .uo-network-tags .uo-network-unsourced {
+  margin-inline-start: 0;
+}
+
+/* The sources, after the advice: link, date read, and the words quoted from each. */
+.uo .uo-network-sources {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.uo .uo-network-sources h4 {
+  margin: 0 0 10px;
+  color: var(--green);
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.uo .uo-network-sources ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.uo .uo-network-sources li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.uo .uo-network-source-number {
+  color: var(--teal);
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.uo .uo-network-sources a {
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.uo .uo-network-accessed {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.uo .uo-network-sources details {
+  margin-top: 2px;
+}
+
+.uo .uo-network-sources summary {
+  cursor: pointer;
+  width: fit-content;
+  color: var(--teal);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.uo .uo-network-sources blockquote {
+  margin: 6px 0 0;
+  padding-block: 6px;
+  padding-inline: 12px 0;
+  border-inline-start: 3px solid var(--gold);
+  color: #3d4a3f;
+  font-size: 15px;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+/* The consultation: at the end of every result, quieter than a program. */
+.uo .uo-network-consult {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.uo .uo-network-consult p {
+  margin: 0;
+  font-size: 17px;
+}
+
+@media (max-width: 760px) {
+  .uo .uo-network-point {
+    padding-inline: 18px;
+    padding-block-start: 58px;
+  }
+
+  .uo .uo-network-point::before {
+    inset-inline-start: 18px;
+    inset-block-start: 18px;
+  }
+
+  .uo .uo-network-program {
+    grid-template-columns: 1fr;
+  }
+
+  .uo .uo-network-program .btn,
+  .uo .uo-network-consult .btn {
+    width: 100%;
+    white-space: normal;
+  }
+
+  .uo .uo-network-consult {
+    justify-items: stretch;
+  }
+}
+
+/* ---------------------------------------------------------------- preview page */
+
+.uo .uo-np h2 {
+  margin: 44px 0 14px;
+  font-size: clamp(26px, 2.6vw, 36px);
+}
+
+.uo .uo-np h3 {
+  font-size: clamp(20px, 1.8vw, 24px);
+  color: var(--green);
+}
+
+.uo .uo-np h4 {
+  margin: 20px 0 10px;
+  font-size: 19px;
+  color: var(--green);
+}
+
+.uo .uo-np-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px 26px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.uo .uo-np-status p {
+  font-size: 17px;
+}
+
+.uo .uo-np-status code {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.uo .uo-np-failed {
+  margin-top: 18px;
+  padding: 16px 20px;
+  background: #fbefed;
+  border-inline-start: 3px solid #b3261e;
+  border-radius: 4px;
+  color: #6b1a14;
+}
+
+.uo .uo-np-problems {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.uo .uo-np-problem {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 6px 14px;
+  align-items: baseline;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.uo .uo-np-problem--error {
+  border-inline-start-color: #b3261e;
+}
+
+.uo .uo-np-level {
+  font-weight: 750;
+  color: #7d6331;
+}
+
+.uo .uo-np-problem--error .uo-np-level {
+  color: #b3261e;
+}
+
+.uo .uo-np-where {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.uo .uo-np-block {
+  scroll-margin-top: 160px;
+}
+
+.uo .uo-np-form {
+  margin-top: 22px;
+}
+
+.uo .uo-np-goals {
+  margin: 22px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.uo .uo-np-goals legend {
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.uo .formbox .uo-np-drafts {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  font-weight: 650;
+}
+
+.uo .uo-np-drafts input {
+  width: 19px;
+  height: 19px;
+  min-height: 0;
+  flex: none;
+  accent-color: var(--green);
+}
+
+.uo .uo-np-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+.uo .uo-np-column > h3 {
+  margin-bottom: 10px;
+}
+
+.uo .uo-np-result {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.uo .uo-np-why {
+  margin-top: 28px;
+  padding: 24px 26px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.uo .uo-np-why p {
+  font-size: 17px;
+  margin-top: 8px;
+}
+
+.uo .uo-np-table-wrap {
+  overflow-x: auto;
+}
+
+.uo .uo-np-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.uo .uo-np-table th,
+.uo .uo-np-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.uo .uo-np-table th {
+  background: var(--paper);
+  color: var(--green);
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.uo .uo-np-table .uo-np-fits td {
+  background: #f1f7f3;
+}
+
+.uo .uo-np-table tr[data-status='draft'] td:nth-child(2) {
+  color: #8a6d1f;
+  font-weight: 750;
+}
+
+.uo .uo-np-table tr[data-status='stopped'] td {
+  color: var(--muted);
+}
+
+.uo .uo-np-title,
+.uo .uo-np-notes {
+  display: block;
+}
+
+.uo .uo-np-title {
+  margin-top: 4px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.uo .uo-np-notes {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.uo .uo-np-table .uo-np-missing {
+  color: #8f1f17;
+  font-weight: 750;
+}
+
+.uo .uo-np-table .btn {
+  min-height: 40px;
+  padding: 6px 16px;
+  font-size: 15px;
+}
+
+/* The sheet as a whole: coverage, what each option changes, examples side by side. */
+.uo .uo-np-block > .note {
+  margin-top: 6px;
+}
+
+.uo .uo-np-totals {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.uo .uo-np-totals li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.uo .uo-np-totals strong {
+  color: var(--green);
+}
+
+.uo .uo-np-totals .uo-np-missing,
+.uo .uo-np-coverage .uo-np-missing,
+.uo .uo-np-effects .uo-np-missing {
+  color: #8f1f17;
+  font-weight: 750;
+}
+
+.uo .uo-np-lines {
+  margin: 0;
+  padding-inline-start: 18px;
+}
+
+.uo .uo-np-lines li + li {
+  margin-top: 4px;
+}
+
+.uo .uo-np-table .uo-np-gap td:first-child {
+  border-inline-start: 3px solid #8f1f17;
+}
+
+.uo .uo-np-block h3 {
+  margin-top: 26px;
+}
+
+.uo .uo-np-effects h3 {
+  margin-bottom: 8px;
+}
+
+.uo .uo-np-effects td:first-child {
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.uo .uo-np-example {
+  margin-top: 26px;
+}
+
+.uo .uo-np-example h3 {
+  margin: 0 0 8px;
+}
+
+.uo .uo-np-example-field,
+.uo .uo-np-choices {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.uo .uo-np-choices {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  white-space: normal;
+}
+
+.uo .uo-np-compare th[scope='row'] {
+  width: 150px;
+  white-space: nowrap;
+}
+
+.uo .uo-np-compare thead th {
+  min-width: 220px;
+  white-space: normal;
+}
+
+.uo .uo-np-compare thead th:first-child {
+  min-width: 0;
+}
+
+.uo .uo-np-table .uo-np-changed {
+  background: #fbf3e2;
+  box-shadow: inset 0 0 0 1px rgba(188, 150, 73, 0.45);
+}
+
+.uo .uo-np-try td {
+  border-bottom: 0;
+}
+
+.uo .uo-np-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 12px 0 14px;
+}
+
+.uo .uo-np-filter input {
+  flex: 1 1 320px;
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+
+@media (max-width: 900px) {
+  .uo .uo-np-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .uo .uo-np-problem {
+    grid-template-columns: auto 1fr;
+  }
+
+  .uo .uo-np-problem > :last-child {
+    grid-column: 1 / -1;
+  }
+}

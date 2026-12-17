@@ -1,0 +1,602 @@
+/* Compiled from Kafaat 04-components/home-blocks.scss for the two optional home blocks. */
+.s-text-photos-slider__slide{
+ position: relative;
+ display: block;
+ flex-shrink: 0;
+ overflow: hidden;
+ border-radius: 1rem;
+ --tw-bg-opacity: 1;
+ background-color: rgb(17 24 39 / var(--tw-bg-opacity, 1));
+ --tw-text-opacity: 1;
+ color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+.s-text-photos-slider__slide:hover{
+ text-decoration-line: none;
+}
+.s-text-photos-slider__slide { /* fixed dark: behind a photo */
+  flex: 0 0 88%;
+  aspect-ratio: 4/3; /* room for the title, text and button on a phone */
+  container-type: size; /* sizes a YouTube background to cover the card */
+  scroll-snap-align: start;
+}
+@media (min-width: 640px) {
+  .s-text-photos-slider__slide {
+    flex-basis: 70%;
+    aspect-ratio: 3/2;
+  }
+}
+@media (min-width: 1024px) {
+  .s-text-photos-slider__slide {
+    flex-basis: calc(50% - 0.75rem);
+  }
+}
+
+.s-text-photos-slider__overlay{
+ pointer-events: none;
+ position: absolute;
+ inset: 0px;
+ background-color: rgb(0 0 0 / 0.4);
+}
+
+.s-text-photos-slider__content{
+ position: relative;
+ display: flex;
+ height: 100%;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ padding-left: 1.5rem;
+ padding-right: 1.5rem;
+ text-align: center;
+}
+
+@media (min-width: 640px){
+ .s-text-photos-slider__content{
+  padding-left: 3rem;
+  padding-right: 3rem;
+ }
+}
+
+@media (min-width: 1024px){
+ .s-text-photos-slider__content{
+  padding-left: 4rem;
+  padding-right: 4rem;
+ }
+}
+
+.s-text-photos-slider__title{
+ margin-bottom: 0.75rem;
+ font-size: 1.25rem;
+ line-height: 1.75rem;
+ font-weight: 700;
+ line-height: 1.25;
+}
+
+.s-text-photos-slider__title:last-child{
+ margin-bottom: 0px;
+}
+
+@media (min-width: 640px){
+ .s-text-photos-slider__title{
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+ }
+}
+
+@media (min-width: 1024px){
+ .s-text-photos-slider__title{
+  font-size: 2rem;
+ }
+}
+
+.s-text-photos-slider__description{
+ overflow: hidden;
+ display: -webkit-box;
+ -webkit-box-orient: vertical;
+ -webkit-line-clamp: 2;
+ font-size: 0.875rem;
+ line-height: 1.25rem;
+ line-height: 1.625;
+}
+
+@media (min-width: 640px){
+ .s-text-photos-slider__description{
+  font-size: 1rem;
+  line-height: 1.5rem;
+ }
+}
+
+@media (min-width: 1024px){
+ .s-text-photos-slider__description{
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+ }
+}
+
+.s-block--photos-slider-with-text {
+  /* Off the container: two whole cards across the screen, with the same gutter
+     on both sides, up to 1920px. */
+}
+.s-block--photos-slider-with-text .scroll-carousel{
+ margin-left: auto;
+ margin-right: auto;
+  max-width: 1920px;
+}
+.s-block--photos-slider-with-text .scroll-carousel__track {
+  margin-inline: 0;
+  padding-inline: 1rem;
+  scroll-padding-inline: 1rem;
+}
+.s-block--photos-slider-with-text .scroll-carousel__foot{
+ padding-left: 1rem;
+ padding-right: 1rem;
+}
+.s-block--photos-slider-with-text .home-slider__cta{
+ margin-top: 1.25rem;
+}
+@media (min-width: 640px){
+ .s-block--photos-slider-with-text .home-slider__cta{
+  margin-top: 2rem;
+ }
+}
+.s-block--photos-slider-with-text {
+  /* `in_container`: boxed to the container on both sides. */
+}
+.s-block--photos-slider-with-text.s-block--photos-slider-with-text-boxed .scroll-carousel{
+ width: 100%;
+ margin-right: auto;
+ margin-left: auto;
+ padding-right: 10px;
+ padding-left: 10px;
+}
+@media (min-width: 1280px){
+ .s-block--photos-slider-with-text.s-block--photos-slider-with-text-boxed .scroll-carousel{
+  max-width: 1280px;
+ }
+}
+.s-block--photos-slider-with-text.s-block--photos-slider-with-text-boxed .scroll-carousel .scroll-carousel__foot{
+ padding-left: 0px;
+ padding-right: 0px;
+}
+@media (min-width: 768px) {
+  .s-block--photos-slider-with-text.s-block--photos-slider-with-text-boxed .scroll-carousel .scroll-carousel__track {
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+}
+
+.s-block--photos-slider-with-text {
+  /* CTA pill under the title / subtitle — `EnhancedSlider.tsx` and
+     `PhotosSliderWithText.tsx` only render it when the slide has a `btnname`. */
+}
+.s-block--photos-slider-with-text .home-slider__cta{
+ margin-top: 1.5rem;
+ display: inline-flex;
+ min-height: 2.75rem;
+ align-items: center;
+ justify-content: center;
+ border-radius: .75rem;
+ --tw-bg-opacity: 1;
+ background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+ padding-left: 1.25rem;
+ padding-right: 1.25rem;
+ padding-top: 0.375rem;
+ padding-bottom: 0.375rem;
+ font-size: 0.875rem;
+ line-height: 1.25rem;
+ font-weight: 500;
+ --tw-text-opacity: 1;
+ color: rgb(17 24 39 / var(--tw-text-opacity, 1));
+ --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+ --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
+ box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+ transition-property: transform;
+ transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+ transition-duration: 150ms;
+}
+.s-block--photos-slider-with-text .home-slider__cta:hover{
+ --tw-scale-x: 1.03;
+ --tw-scale-y: 1.03;
+ transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+ text-decoration-line: none;
+}
+@media (min-width: 640px){
+ .s-block--photos-slider-with-text .home-slider__cta{
+  margin-top: 2rem;
+  min-height: 44px;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+ }
+}
+.s-block--photos-slider-with-text {
+  /* A slide's background video (EnhancedSlider `SlideVideo`): covers the slide
+     over its image and under the overlay (`.overlay-bg:after` comes later). It
+     never takes taps, so swipes and the CTA still work. */
+}
+.s-block--photos-slider-with-text .bg-cover:has(> .enhanced-slider__video) {
+  container-type: size;
+  overflow: hidden; /* the embed is wider than a 4:3 slide; keep it off the next one */
+}
+.s-block--photos-slider-with-text .enhanced-slider__video{
+ pointer-events: none;
+ position: absolute;
+ inset: 0px;
+ height: 100%;
+ width: 100%;
+ object-fit: cover;
+}
+.s-block--photos-slider-with-text {
+  /* An embed letterboxes, so it is sized to cover the slide at 16:9 and centred. */
+}
+.s-block--photos-slider-with-text .enhanced-slider__video--embed {
+  inset: 50% auto auto 50%;
+  width: max(100cqw, 177.78cqh);
+  height: max(100cqh, 56.25cqw);
+  border: 0;
+  translate: -50% -50%;
+  transition: opacity 0.4s;
+  /* Hidden until YouTube says it plays, so the image shows meanwhile. */
+}
+.s-block--photos-slider-with-text .enhanced-slider__video--embed:not([data-state=playing]) {
+  opacity: 0;
+}
+
+.scroll-carousel__head{
+ margin-bottom: 1rem;
+ display: flex;
+ align-items: center;
+ gap: 1rem;
+}
+
+@media (min-width: 1024px){
+ .scroll-carousel__head{
+  margin-bottom: 1.5rem;
+ }
+}
+@media (min-width: 768px) {
+  .scroll-carousel__head {
+    min-height: 2.75rem; /* the arrows, which arrive once the row is measured */
+  }
+}
+.scroll-carousel__heading{
+ min-width: 0px;
+ flex: 1 1 0%;
+}
+.scroll-carousel__track{
+ display: flex;
+ cursor: grab;
+ gap: 0.75rem;
+ overflow-x: auto;
+}
+@media (min-width: 768px){
+ .scroll-carousel__track{
+  gap: 1rem;
+ }
+}
+@media (min-width: 1024px){
+ .scroll-carousel__track{
+  gap: 1.5rem;
+ }
+}
+.scroll-carousel__track {
+  margin-inline: -10px; /* the container's padding */
+  padding-inline: 10px;
+  scroll-padding-inline: 10px;
+  padding-block-end: 0.25rem;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+@media (min-width: 768px) {
+  .scroll-carousel__track {
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+}
+.scroll-carousel__track.is-dragging{
+ cursor: grabbing;
+ user-select: none;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+.scroll-carousel__foot{
+ margin-top: 1rem;
+ display: flex;
+ justify-content: flex-end;
+}
+.scroll-carousel__nav{
+ display: flex;
+ flex-shrink: 0;
+ align-items: center;
+ gap: 0.5rem;
+}
+.scroll-carousel__nav button{
+ display: inline-flex;
+ height: 2.75rem;
+ width: 2.75rem;
+ align-items: center;
+ justify-content: center;
+ border-radius: 9999px;
+ border-width: 1px;
+ --tw-border-opacity: 1;
+ border-color: rgb(209 213 219 / var(--tw-border-opacity, 1));
+ --tw-text-opacity: 1;
+ color: rgb(31 41 55 / var(--tw-text-opacity, 1));
+ transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+ transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+ transition-duration: 150ms;
+}
+.scroll-carousel__nav button:hover:not(:disabled){
+ border-color: var(--color-primary);
+ background-color: var(--color-primary);
+ color: var(--color-primary-reverse);
+}
+.scroll-carousel__nav button:focus-visible{
+ outline-style: solid;
+ outline-width: 2px;
+ outline-offset: 2px;
+ outline-color: var(--color-primary);
+}
+.scroll-carousel__nav button {
+  /* Disabled, not hidden, so nothing jumps at the end of the row. */
+}
+.scroll-carousel__nav button:disabled{
+ cursor: default;
+ opacity: 0.35;
+}
+.scroll-carousel__nav button {
+  /* The chevrons are drawn for RTL, where prev sits on the right and
+     points right; in LTR both point the other way. */
+}
+.scroll-carousel__nav button svg{
+ height: 1.25rem;
+ width: 1.25rem;
+}
+.scroll-carousel__nav button svg:where([dir="ltr"], [dir="ltr"] *){
+ --tw-scale-x: -1;
+ transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.scroll-carousel__count{
+ margin-inline-end: 0.5rem;
+ white-space: nowrap;
+ font-size: 0.875rem;
+ line-height: 1.25rem;
+ --tw-numeric-spacing: tabular-nums;
+ font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction);
+ --tw-text-opacity: 1;
+ color: rgb(107 114 128 / var(--tw-text-opacity, 1));
+}
+
+/*
+  Dot navigation (app/components/common/CarouselDots.tsx): phones only. Below `md`
+  the rows swap their arrows for it. Each dot is a 24px target around a small pill.
+*/
+.carousel-dots{
+ margin-top: 0.75rem;
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: center;
+}
+@media (min-width: 768px){
+ .carousel-dots{
+  display: none;
+ }
+}
+.carousel-dots__dot{
+ display: flex;
+ height: 1.5rem;
+ width: 1.5rem;
+ flex-shrink: 0;
+ align-items: center;
+ justify-content: center;
+ padding: 0px;
+}
+.carousel-dots__dot::before{
+ display: block;
+ height: 0.375rem;
+ width: 0.375rem;
+ border-radius: 9999px;
+ --tw-bg-opacity: 1;
+ background-color: rgb(209 213 219 / var(--tw-bg-opacity, 1));
+  content: "";
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+.carousel-dots__dot.is-active::before{
+ width: 18px;
+ background-color: var(--color-primary);
+}
+
+@media (max-width: 767px) {
+  .scroll-carousel__nav,
+  .scroll-carousel__foot {
+    display: none;
+  }
+}
+.s-block--blog{
+ overflow: hidden;
+}
+.s-block--blog .scroll-carousel__track {
+  padding-block: 0.5rem; /* room for the cards' shadow */
+}
+
+.s-blog {
+  /* The band: light gray unless the merchant picks a color (`background_color`,
+     `--blog-bg` from Blog.tsx). The pick is made for a light page, so dark mode
+     keeps its own gray band. */
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+@media (min-width: 1024px){
+ .s-blog{
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+ }
+}
+
+.s-blog {
+  background-color: var(--blog-bg, #f9fafb);
+}
+.s-blog__title{
+ font-size: 1.25rem;
+ line-height: 1.75rem;
+ font-weight: 700;
+ --tw-text-opacity: 1;
+ color: rgb(17 24 39 / var(--tw-text-opacity, 1));
+}
+@media (min-width: 1024px){
+ .s-blog__title{
+  font-size: 1.5rem;
+  line-height: 2rem;
+ }
+}
+.s-blog__desc{
+ margin-top: 0.25rem;
+ font-size: 0.875rem;
+ line-height: 1.25rem;
+ --tw-text-opacity: 1;
+ color: rgb(107 114 128 / var(--tw-text-opacity, 1));
+}
+
+.s-blog-card{
+ display: flex;
+ flex-shrink: 0;
+ flex-direction: column;
+ border-radius: 1rem;
+ --tw-bg-opacity: 1;
+ background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+ padding: 1rem;
+ --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+ --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
+ box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+@media (min-width: 1024px){
+ .s-blog-card{
+  padding: 1.5rem;
+ }
+}
+
+.s-blog-card {
+  flex: 1 0 85%;
+  scroll-snap-align: start;
+}
+@media (min-width: 640px) {
+  .s-blog-card {
+    flex-basis: calc((100% - 1rem) / 2);
+  }
+}
+@media (min-width: 1024px) {
+  .s-blog-card {
+    flex-basis: calc((100% - 3rem) / 3);
+  }
+}
+.s-blog-card.is-loading{
+ min-height: 22rem;
+}
+@keyframes pulse{
+ 50%{
+  opacity: .5;
+ }
+}
+.s-blog-card.is-loading{
+ animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.s-blog-card__image{
+ display: block;
+ overflow: hidden;
+ border-radius: 0.75rem;
+ --tw-bg-opacity: 1;
+ background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
+  aspect-ratio: 16/7.2;
+}
+.s-blog-card__image img{
+ transition-property: transform;
+ transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+ transition-duration: 500ms;
+}
+.s-blog-card__image:hover img{
+ --tw-scale-x: 1.05;
+ --tw-scale-y: 1.05;
+ transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.s-blog-card__meta{
+ margin-top: 1rem;
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ column-gap: 1.5rem;
+ row-gap: 0.25rem;
+ font-size: 0.875rem;
+ line-height: 1.25rem;
+ --tw-text-opacity: 1;
+ color: rgb(107 114 128 / var(--tw-text-opacity, 1));
+}
+@media (min-width: 1024px){
+ .s-blog-card__meta{
+  margin-top: 1.25rem;
+ }
+}
+.s-blog-card__meta span{
+ display: inline-flex;
+ align-items: center;
+ gap: 0.375rem;
+}
+.s-blog-card__meta svg{
+ height: 1rem;
+ width: 1rem;
+ flex-shrink: 0;
+}
+.s-blog-card__title{
+ margin-top: 0.5rem;
+ overflow: hidden;
+ display: -webkit-box;
+ -webkit-box-orient: vertical;
+ -webkit-line-clamp: 1;
+ font-size: 1rem;
+ line-height: 1.5rem;
+ font-weight: 700;
+ line-height: 1.375;
+ --tw-text-opacity: 1;
+ color: rgb(17 24 39 / var(--tw-text-opacity, 1));
+}
+@media (min-width: 1024px){
+ .s-blog-card__title{
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+ }
+}
+.s-blog-card__title a:hover{
+ color: var(--color-primary);
+ text-decoration-line: none;
+}
+.s-blog-card__excerpt{
+ margin-top: 0.5rem;
+ overflow: hidden;
+ display: -webkit-box;
+ -webkit-box-orient: vertical;
+ -webkit-line-clamp: 2;
+ font-size: 0.875rem;
+ line-height: 1.25rem;
+ line-height: 1.625;
+ --tw-text-opacity: 1;
+ color: rgb(107 114 128 / var(--tw-text-opacity, 1));
+}
+@media (min-width: 1024px){
+ .s-blog-card__excerpt{
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+ }
+}
+.scroll-carousel__track{scrollbar-width:none}
+.scroll-carousel__track::-webkit-scrollbar{display:none}
+.scroll-carousel [hidden],.scroll-carousel .carousel-dots:empty{display:none!important}

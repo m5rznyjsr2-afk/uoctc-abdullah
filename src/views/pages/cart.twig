@@ -1,0 +1,271 @@
+{#
+| Variable                                          | Type                | Description                                                    |
+|---------------------------------------------------|---------------------|----------------------------------------------------------------|
+| page                                              | object              |                                                                |
+| page.title                                        | string              |                                                                |
+| page.slug                                         | string              |                                                                |
+| cart                                              | Cart                |                                                                |
+| cart.id                                           | string              | Unique string for current cart                                 |
+| cart.is_require_shipping                          | bool                | Does one of cart items require shipping?                       |
+| cart.has_shipping                                 | bool                | Does shipping company selected?                                |
+| cart.real_shipping_cost                           | float               | Shipping cost can become free by an offer, coupon              |
+| cart.sub_total                                    | float               | The sum of items price without shipping or other costs         |
+| cart.discount                                     | float               | final discount                                                 |
+| cart.coupon                                       | ?string             |                                                                |
+| cart.total                                        | float               |                                                                |
+| cart.tax_amount                                   | float               | Calculate Tax amount                                                               |
+| cart.free_shipping_bar                            | ?object             |                                                                |
+| cart.free_shipping_bar.minimum_amount             | float               | how much cart total should be to apply free shipping ex: 1000  |
+| cart.free_shipping_bar.has_free_shipping          | bool                | true when `cart.free_shipping_bar.percent==100`                |
+| cart.free_shipping_bar.percent                    | float               | `0 - 100`                                                      |
+| cart.free_shipping_bar.remaining                  | float               | `830`                                                          |
+| cart.items                                        | CartItem[]          |                                                                |
+| cart.options                                      | CartOptions[]       | array of options                                               |
+| cart.items[].id                                   | int                 |                                                                |
+| cart.items[].is_hidden_quantity                   | bool                |                                                                |
+| cart.items[].url                                  | string              | Product url                                                    |
+| cart.items[].quantity                             | int                 |                                                                |
+| cart.items[].type                                 | string              | product type                                                   |
+| cart.items[].product_price                        | MoneyTaxable        |                                                                |
+| cart.items[].price                                | Money\|MoneyTaxable |                                                                |
+| cart.items[].total                                | Money               |                                                                |
+| cart.items[].product_id                           | int                 |                                                                |
+| cart.items[].notes                                | string              |                                                                |
+| cart.items[].can_add_note                         | bool                |                                                                |
+| cart.items[].can_upload_file                      | bool                |                                                                |
+| cart.items[].is_available                         | bool                |                                                                |
+| cart.items[].offer                                | ?object             |                                                                |
+| cart.items[].offer.discount                       | float               |                                                                |
+| cart.items[].offer.is_free                        | bool                |                                                                |
+| cart.items[].offer.names                          | ?string             | ex: `Buy 3 and the 4th on us, National Day`                    |
+| cart.items[].donation                             | ?object             |                                                                |
+| cart.items[].attachments                          | ?array              |                                                                |
+| cart.items[].attachments[].id                     | int                 | image id, to be attache with the formData                      |
+| cart.items[].attachments[].url                    | string              | image url                                                      |
+| cart.items[].attachments[].product_id             | int                 |                                                                |
+| cart.items[].attachments[].item_id                | int                 |                                                                |
+| cart.items[].attachments[].name                   | int                 | image file name                                                |
+#}
+
+{% extends "layouts.master" %}
+{% block content %}
+    <div class="container">
+        {# add breadcumbs container in pages to make a space in case breadcrumbs is off #}
+        <nav class="breadcrumbs w-full py-5">
+            <salla-breadcrumb></salla-breadcrumb>
+        </nav>
+        <h1 class="sr-only">{{ trans('blocks.header.cart') }}</h1>
+        <salla-conditional-offer data-testid="store-cart-conditional-offer"></salla-conditional-offer>
+        <div class="pt-5 flex flex-col items-start lg:flex-row pb-6 lg:pb-20">
+            <div class="main-content w-full lg:w-[calc(100%-384px)]">
+                {% hook 'cart:items.start' %}
+
+                {% if cart.items|length %}
+                    <div class="cart-titles hidden md:flex rtl:space-x-reverse md:space-x-12 items-center border-b border-gray-200 pb-4 text-sm font-bold text-gray-900 mb-5">
+                        <span class="flex-1">{{ trans('blocks.cart.products') }} (<span data-cart-rows>{{ cart.items|length }}</span>)</span>
+                        <span class="flex gap-6 md:gap-8">
+                            <span class="w-[120px] text-center">{{ trans('pages.products.quantity') }}</span>
+                            <span>{{ trans('blocks.cart.item_total') }}</span>
+                            <span class="w-5" aria-hidden="true"></span>
+                        </span>
+                    </div>
+                    <dialog id="cart-removal" class="p-6 rounded" aria-labelledby="cart-removal-title">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="font-bold" id="cart-removal-title">{{ trans('pages.cart.remove_item_title') }}</h2>
+                            <button type="button" data-close aria-label="{{ trans('blocks.header.close') }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" color="currentColor" aria-hidden="true" class=""> <path d="M6 6L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /> <path d="M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+                        </div>
+                        <p class="mb-5">{{ trans('pages.cart.remove_item_body') }}</p>
+                        <div class="flex flex-col gap-3">
+                            <button type="button" data-save class="btn btn--primary !flex-none !rounded-full gap-2 !py-3.5 !text-base !font-semibold">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" color="currentColor" aria-hidden="true" class="h-5 w-5"> <path d="M19.4626 3.99415C16.7809 2.34923 14.4404 3.01211 13.0344 4.06801C12.4578 4.50096 12.1696 4.71743 12 4.71743C11.8304 4.71743 11.5422 4.50096 10.9656 4.06801C9.55962 3.01211 7.21909 2.34923 4.53744 3.99415C1.01807 6.15294 0.221721 13.2749 8.33953 19.2834C9.88572 20.4278 10.6588 21 12 21C13.3412 21 14.1143 20.4278 15.6605 19.2834C23.7783 13.2749 22.9819 6.15294 19.4626 3.99415Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> {{ trans('pages.cart.move_to_wishlist') }}
+                            </button>
+                            <button type="button" data-remove class="btn !flex-none !rounded-full gap-2 !py-3.5 !text-base !font-semibold border border-red-200 bg-white text-red-800 hover:bg-red-50 !opacity-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" color="currentColor" aria-hidden="true" class="h-5 w-5 text-gray-400"> <path d="M19.5 5.5L18.8803 15.5251C18.7219 18.0864 18.6428 19.3671 18.0008 20.2879C17.6833 20.7431 17.2747 21.1273 16.8007 21.416C15.8421 22 14.559 22 11.9927 22C9.42312 22 8.1383 22 7.17905 21.4149C6.7048 21.1257 6.296 20.7408 5.97868 20.2848C5.33688 19.3626 5.25945 18.0801 5.10461 15.5152L4.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /> <path d="M3 5.5H21M16.0557 5.5L15.3731 4.09173C14.9196 3.15626 14.6928 2.68852 14.3017 2.39681C14.215 2.3321 14.1231 2.27454 14.027 2.2247C13.5939 2 13.0741 2 12.0345 2C10.9688 2 10.436 2 9.99568 2.23412C9.8981 2.28601 9.80498 2.3459 9.71729 2.41317C9.32164 2.7167 9.10063 3.20155 8.65861 4.17126L8.05292 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> {{ trans('pages.cart.remove_item') }}
+                            </button>
+                        </div>
+                    </dialog>
+                {% endif %}
+                {% for item in cart.items %}
+                    <form data-cart-form data-product="{{ item.product_id }}" id="item-{{ item.id }}">
+                        <section data-testid="store-cart-item-{{ item.id }}" class="cart-item relative border-b border-gray-200 pb-6 mb-6">
+                            <input type="hidden" name="id" value="{{ item.id }}">
+                                <!-- product -->
+                                <div class="md:flex rtl:space-x-reverse md:space-x-12 items-start justify-between mb-4 last:mb-0">
+                                    <div class="flex flex-1 rtl:space-x-reverse space-x-4">
+                                        <a {% if item.url %}href="{{ item.url }}"{% endif %} class="relative overflow-hidden shrink-0">
+                                            {% if item.product_image %}
+                                                <img src="{{ item.product_image }}" alt="{{ item.product_name }}"
+                                                     loading="{{ loop.first ? 'eager' : 'lazy' }}" width="96" height="80"
+                                                     class="flex-none w-24 h-20 object-center object-cover">
+                                            {% endif %}
+                                            <!-- free product ribbon -->
+                                            <div class="free-ribbon absolute top-[11px] right-[-38px] w-32 bg-red-600 text-white text-xs font-bold text-center py-1 rotate-45 shadow-md {{ ((item.price.getMoney().amount ?? item.price.amount ?? item.price) == 0 and item.has_discount) ? '' : 'hidden' }}">
+                                                {{ trans('pages.loyalty_program.free_product') }}
+                                            </div>
+                                            <!-- end free product ribbon -->
+                                            
+                                        </a>
+                                        <div class="space-y-1">
+                                            <div class="text-gray-900 leading-6 text-lg font-bold">
+                                                <a {% if item.url %}href="{{ item.url }}"{% endif %} class="text-base">{{ item.product_name }}</a>
+                                            </div>
+
+                                            <span class="text-sm text-gray-500 line-through item-regular-price {{ item.offer ? '' : 'hidden' }}" >{{ item.product_price|money }}</span>
+                                            <span class="inline-flex gap-1 leading-4 text-sm text-gray-500 line-through item-original-price {{ item.is_on_sale ? '' : 'hidden' }}">{{ item.original_price|money }}</span>
+                                            <span data-testid="store-cart-item-price" class="inline-flex gap-1 leading-4 item-price {{ item.has_discount ?  'text-red-800' : 'text-sm text-gray-500' }}">{{ item.price|money }}</span>
+                                            
+                                            <p class="text-sm text-gray-500 item-weight-row {{ item.weight_label ? '' : 'hidden' }}"> {{ trans('pages.products.weight') }}
+                                             <span class="item-weight">{{ item.weight_label }}</span>
+                                            </p>
+                                            <span class="old-offers flex items-center gap-1 mx-1.5  {{ item.detailed_offers ? 'hidden' : '' }}">
+                                                <i class="sicon-discount-calculator text-gray-500 offer-icon {{ item.offer?'':'hidden' }}"></i>
+                                                <span class="text-sm text-gray-500 offer-name {{ item.offer ?  '' : 'hidden' }}">{{ item.offer.names }}</span>
+                                            </span>
+                                            {# Cart Item Offers #}
+                                            <salla-cart-item-offers
+                                                quantity="{{ item.quantity }}"
+                                                item-id="{{ item.id }}"
+                                                product-price="{{ item.product_price }}"
+                                                offers="{{ item.detailed_offers|json_encode }}"></salla-cart-item-offers>
+                                            {# End Cart Item offers #}
+
+                                        </div>
+                                    </div>
+
+                                    <div class="cart-item__controls mt-5 md:mt-0 flex gap-6 md:gap-8 justify-between items-center md:items-start">
+                                        {% if item.type == 'donating' %}
+                                            <span></span>
+                                        {% elseif item.is_hidden_quantity %}
+                                            <input type="hidden" value="{{ item.quantity }}" name="quantity"/>
+                                            <span class="w-10 text-center">{{ item.quantity }}</span>
+                                        {% else %}
+                                            <div class="s-quantity-input">
+                                                <div class="s-quantity-input-container flex">
+                                                    <button type="button" class="s-quantity-input-increase-button s-quantity-input-button" aria-label="{{ trans('pages.products.quantity') }} +"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" color="currentColor" aria-hidden="true" class=""> <path d="M12 5V19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /> <path d="M5 12H19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+                                                    <input type="text" class="s-quantity-input-input" name="quantity" inputmode="numeric" aria-label="{{ trans('pages.products.quantity') }}" data-max="{{ item.max_quantity }}" value="{{ item.quantity }}">
+                                                    <button type="button" class="s-quantity-input-decrease-button s-quantity-input-button" aria-label="{{ trans('pages.products.quantity') }} -"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" color="currentColor" aria-hidden="true" class=""> <path d="M5 12H19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+                                                </div>
+                                            </div>
+                                        {% endif %}
+                                        {% set item_total = item.detailed_offers|length > 0 ? item.total_special_price|money : item.total|money %}
+                                        <p class="flex-none font-bold">
+                                            <span class="md:hidden">{{ trans('blocks.cart.item_total') }}: </span>
+                                            <span data-testid="store-cart-item-total" class="inline-block item-total">{{ item.is_available ? item_total : trans('pages.products.out_of_stock') }}</span>
+                                        </p>
+                                        <button data-testid="store-cart-delete-item" type="button" class="cart-item__delete shrink-0 text-gray-400 transition-colors hover:text-red-600" aria-label="{{ trans('pages.cart.remove_item') }}" aria-busy="false">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" color="currentColor" aria-hidden="true" class="h-5 w-5"> <path d="M19.5 5.5L18.8803 15.5251C18.7219 18.0864 18.6428 19.3671 18.0008 20.2879C17.6833 20.7431 17.2747 21.1273 16.8007 21.416C15.8421 22 14.559 22 11.9927 22C9.42312 22 8.1383 22 7.17905 21.4149C6.7048 21.1257 6.296 20.7408 5.97868 20.2848C5.33688 19.3626 5.25945 18.0801 5.10461 15.5152L4.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /> <path d="M3 5.5H21M16.0557 5.5L15.3731 4.09173C14.9196 3.15626 14.6928 2.68852 14.3017 2.39681C14.215 2.3321 14.1231 2.27454 14.027 2.2247C13.5939 2 13.0741 2 12.0345 2C10.9688 2 10.436 2 9.99568 2.23412C9.8981 2.28601 9.80498 2.3459 9.71729 2.41317C9.32164 2.7167 9.10063 3.20155 8.65861 4.17126L8.05292 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                            <span class="cart-item__delete-spinner" hidden></span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                            {% include 'pages.partials.product.options' with {product:item, cart_row:true} %}
+                            {% if item.can_add_note %}
+                                <div class="cart-item-note">
+                                    <label for="cart-note-{{ item.id }}" class="cart-item-note__label">
+                                        {{ trans('pages.cart.note_label') }} <span class="sr-only">({{ item.product_name }})</span>
+                                    </label>
+                                    <textarea id="cart-note-{{ item.id }}" name="notes" rows="2" class="form-input cart-item-note__field" aria-describedby="hint-{{ item.id }} status-{{ item.id }}">{{ item.notes }}</textarea>
+                                    <div class="cart-item-note__foot">
+                                        <p id="hint-{{ item.id }}" class="cart-item-note__hint">{{ trans('pages.cart.note_hint') }}</p>
+                                        <p id="status-{{ item.id }}" role="status" class="cart-item-note__status" data-state="idle"></p>
+                                        <button type="button" class="cart-item-note__retry" hidden>{{ trans('pages.cart.note_retry') }}</button>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </section>
+                    </form>
+                {% else %}
+                    <div data-testid="store-cart-empty" class="no-content-placeholder">
+                        <i class="sicon-shopping-bag icon"></i>
+                        <p>{{ trans('pages.cart.empty') }}</p>
+                        <a data-testid="store-cart-back-home" href="{{ kafaat.home }}"
+                           class="btn btn--outline-primary btn--rounded-full">{{ trans('pages.cart.continue_shopping') }}</a>
+                    </div>
+                {% endfor %}
+
+                {% if cart.options|length %}
+                  <div class="cart-options">
+                    {% for product_option in cart.options %}
+                      <form class="first:pt-5 relative" onchange="salla.form.onChange('cart.updateItem', event)" id="item-{{ product_option.id }}">
+                        <input type="hidden" name="id" value="{{ product_option.id }}">
+                        <input type="hidden" name="quantity" value="{{ product_option.quantity }}">
+                        {% include 'pages.partials.product.options' with { product: product_option } %}
+                      </form>                   
+                    {% endfor %}
+                  </div>
+                {% endif %}
+                    
+                <salla-offer data-testid="store-cart-offer"></salla-offer>
+                
+                {% hook 'cart:items.end' %}
+            </div>
+
+            {% hook 'cart:summary.start' %}
+
+            <!-- sidebar -->
+            {% if cart.items|length %}
+                <div class="sticky top-24 w-full lg:w-96 rtl:lg:mr-8 ltr:lg:ml-8">
+                    <div class="shadow-default bg-white p-5 xs:p-7 rounded-md mb-5 relative {{ cart.free_shipping_bar ? '' : 'hidden' }}" id="free-shipping">
+                        <div class="flex rtl:space-x-reverse space-x-3 items-center">
+                            <i class="bg-primary text-white rounded-icon sicon-shipping-fast {{ theme.is_rtl ? 'flip-x':'' }}"></i>
+                            {% set is_free=cart.free_shipping_bar.has_free_shipping %}
+                            <div class="flex-1">
+                                <h4 class="shipping-item font-bold text-sm mb-1.5">{{ trans('pages.cart.free_shipping') }}</h4>
+                                <p class="shipping-item text-sm font- text-gray-500">
+                                        <span id="free-shipping-msg">{{ (is_free
+                                            ?trans('pages.cart.has_free_shipping')
+                                            :trans('pages.cart.free_shipping_alert', {'amount': cart.free_shipping_bar.remaining|money}))
+                                            | raw }}</span>
+                                    <span class="emoji {{ is_free?'':'hidden' }}" id="free-shipping-applied">🎉</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-8 bg-border-color bg-gray-100 rounded-full {{ is_free ? ' hidden' : '' }}" id="free-shipping-bar">
+                            <div class="progress-bg transition-all duration-500 h-2.5 bg-primary relative rounded-full flex justify-end"
+                                 style="width:{{ cart.free_shipping_bar.percent }}%">
+                                <i class="inline-block sicon-shipping-fast absolute -top-5 rtl:left-0 ltr:right-0 {{ theme.is_rtl ? 'flip-x':'' }}"></i>
+                            </div>
+                        </div>
+                    </div>
+                    {% if loyalty %}
+                        <salla-loyalty-panel
+                            data-testid="store-cart-loyalty"
+                            prize-points='{{ loyalty.prize.points }}'
+                            prize-title='{{ loyalty.prize.title }}'>
+                        </salla-loyalty-panel>
+                    {% endif %}
+
+                    <div id="cart-gifting" class="shadow-default bg-white xs:p-2 rounded-md mb-5 relative  {{gift.enabled ? '' : 'hidden' }}">
+                        <salla-gifting data-testid="store-cart-gifting" id="salla-gifting" class="mt-5" widget-title="{{ trans("pages.cart.gift_widget_title") }}"  widget-subtitle="{{ gift.text }}" {% if gift.type %}{{gift.type}}-products{% endif %} vertical></salla-gifting>
+                    </div>
+
+                    {% if store.settings.cart.apply_coupon_enabled %}
+                        <div class="shadow-default bg-white px-5 xs:px-7 rounded-md mt-5 lg:mt-0 mb-5 relative">
+                            {% hook 'cart:coupon.start' %}
+                            <salla-cart-coupons data-testid="store-cart-coupons"></salla-cart-coupons>
+                            {% hook 'cart:coupon.end' %}
+                        </div>
+                    {% endif %}
+
+                    {% hook 'cart:summary-card.start' %}
+                    <salla-cart-summary-card data-testid="store-cart-summary"></salla-cart-summary-card>
+                    {% hook 'cart:summary-card.end' %}
+                    {% if store.settings.buy_now and cart.id %}
+                        <div class="cart-quick-buy">
+                            <salla-quick-buy apple-pay-only cart-id="{{ cart.id }}" amount="{{ cart.total.amount ?? cart.total }}" {{ cart.is_require_shipping ? 'is-require-shipping' : '' }}></salla-quick-buy>
+                        </div>
+                    {% endif %}
+                    {% hook 'cart:summary.end' %}
+
+                     <!-- Tiered Offer Component -->
+                    <salla-tiered-offer data-testid="store-cart-tiered-offer"></salla-tiered-offer>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script defer src="{{ 'checkout.js' | asset }}"></script>
+{% endblock %}

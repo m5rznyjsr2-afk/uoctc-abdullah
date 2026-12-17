@@ -1,0 +1,430 @@
+/*
+ * UOCTC × Salla — where the prototype's look meets Salla's own widgets.
+ * Loaded after base.css and prototype.css (see app.css).
+ *
+ * The account menu (<salla-user-menu>) and the cart (<salla-cart-summary>) sit in the
+ * header's tools row, inside `.uo-salla`, which base.css and prototype.css leave alone.
+ * The positioning below mirrors the starter's header.scss (`.site-header__actions …`),
+ * whose rules no longer apply because UoHeader replaces that header.
+ */
+
+/* ---------------------------------------------------------------- header widgets */
+
+.uo-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* The user menu's hydration wrapper div, as a row (an app's button beside it stays on the line). */
+.uo-header-actions > div:has(> salla-user-menu) {
+  display: flex;
+  align-items: center;
+}
+
+/* The starter's 40px circle (`.header-action`), in the prototype's green. */
+.uo-header-actions .header-action {
+  color: var(--green);
+}
+
+.uo-header-actions .header-action:hover {
+  background-color: #eef3f1;
+  color: var(--green);
+}
+
+/* Avatar trigger: no padding, so it lines up with the other icons. */
+.uo-header-actions .s-user-menu-trigger {
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+/* Guest: Twilight's login button, without its outline, its icon in green. */
+.uo-header-actions .s-user-menu-login-btn {
+  border: none;
+  background: transparent;
+  color: var(--green);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.uo-header-actions .s-user-menu-login-btn:hover {
+  background-color: #eef3f1;
+  color: var(--green);
+}
+
+.uo-header-actions .s-user-menu-login-btn svg {
+  fill: var(--green);
+}
+
+/* Cart icon in the prototype's line style (24px, 1.8 stroke). */
+.uo-header-actions .uo-bag-icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.uo-header-actions .s-cart-summary-wrapper {
+  color: var(--green);
+}
+
+/* Item count in the prototype's gold, dark figures for contrast. */
+.uo-header-actions .s-cart-summary-count {
+  background-color: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Desktop: the account panel opens under the avatar, on its inline-end edge. */
+@media (min-width: 761px) {
+  .uo-header-actions salla-user-menu {
+    position: relative;
+  }
+
+  .uo-header-actions .s-user-menu-dropdown {
+    position: absolute;
+    top: 100%;
+    left: auto;
+    right: auto;
+    inset-inline-end: 0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+}
+
+/* Phones: the account panel becomes a bottom sheet (the component ships no CSS of its own).
+   `.opened` is toggled by the component. No bottom bar here, so only the safe area is cleared. */
+@media (max-width: 760px) {
+  .uo-header-actions .header-action {
+    width: 34px;
+    height: 34px;
+  }
+
+  .uo-header-actions .header-action svg:not(.s-user-menu-dropdown-item *),
+  .uo-header-actions .uo-bag-icon {
+    width: 21px;
+    height: 21px;
+  }
+
+  .uo-header-actions .s-user-menu-toggler {
+    position: fixed;
+    inset: 0;
+    z-index: 210;
+    pointer-events: none;
+    visibility: visible;
+  }
+
+  .uo-header-actions .s-user-menu-toggler::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgb(0 0 0 / 0);
+    transition: background-color 0.3s ease;
+  }
+
+  .uo-header-actions .s-user-menu-toggler.opened {
+    pointer-events: auto;
+  }
+
+  .uo-header-actions .s-user-menu-toggler.opened::before {
+    background-color: rgb(6 39 35 / 0.6);
+  }
+
+  .uo-header-actions .s-user-menu-dropdown {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    max-height: 85vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 12px 12px 0 0;
+    background: #fff;
+    box-shadow: 0 -12px 40px rgb(6 39 35 / 0.25);
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .uo-header-actions .s-user-menu-dropdown::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 10px auto 0;
+    border-radius: 9999px;
+    background: #d1d5db;
+  }
+
+  .uo-header-actions .s-user-menu-toggler.opened .s-user-menu-dropdown {
+    transform: translateY(0);
+  }
+}
+
+/* ---------------------------------------------------------------- phones: top row */
+
+/* The menu's search button (UoHeader) shows on phones only. */
+.uo .nav .uo-nav-search {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  /* Account and cart joined the top row, so search moves into the menu. */
+  .uo .tools .desktop-search {
+    display: none;
+  }
+
+  /* The logo gives way before anything overlaps it on narrow phones. */
+  .uo .headrow .brand {
+    min-width: 0;
+  }
+
+  .uo .headrow .original-brand {
+    max-width: 100%;
+  }
+
+  .uo .nav .uo-nav-search {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 4px 0 8px;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--muted);
+    font: inherit;
+    font-size: 15px;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .uo .nav .uo-nav-search svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 1.8;
+  }
+}
+
+/* ---------------------------------------------------------------- site search */
+
+/* Last row of the search dialog: hand the words to the store's own search. */
+.uo .search-results a.uo-store-search {
+  border-bottom: 0;
+  margin-top: 6px;
+  color: var(--teal);
+}
+
+/* ---------------------------------------------------------------- no mobile bottom bar */
+
+/* The starter reserved room at the end of every page for its floating bottom bar
+   (mobile-bottom-bar.scss, product.scss). ThemeLayout no longer renders that bar, so the
+   room goes, and the product page's sticky add-to-cart bar returns to the screen's bottom
+   edge (with the gap the bar had), the page clearing only that bar. The room is padding on
+   `.app-inner`: body padding does not lengthen the page, as html and body are 100% high. */
+@media (max-width: 767px) {
+  .app-inner {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Its 12px gap, the bar (114px) and 14px of room. */
+  .is-sticky-product-bar.product-single .app-inner {
+    padding-bottom: calc(140px + var(--flow-safe-bottom));
+  }
+
+  /* Sold out, the bar is one 52px row. */
+  .is-sticky-product-bar.product-single:has(.sticky-product-bar--sold-out) .app-inner {
+    padding-bottom: calc(76px + var(--flow-safe-bottom));
+  }
+
+  body.product-single .sticky-product-bar {
+    bottom: calc(12px + var(--safe-bottom)) !important;
+  }
+}
+
+/* ---------------------------------------------------------------- home */
+
+/* The hero's words fade up each time the scene changes (HeroScene remounts them). */
+@keyframes uo-scene-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.uo .hero-copy.uo-scene-in {
+  animation: uo-scene-in 0.38s ease-out;
+}
+
+/* Partners strip (home block `uoctc-partners`): the band sits flush, like the prototype's. */
+.s-block--uoctc-partners {
+  margin-top: 0;
+}
+
+/* The home's own sections as home blocks (`uoctc-hero`, `uoctc-needs`, `uoctc-knowledge`, drawn
+   by HeroBlock and LinkRowsBlock): flush like the prototype's sections, wherever they are
+   placed. Two classes, to win over the wrapper's `.s-block:first-of-type` gap. */
+.s-block.s-block--uoctc-hero,
+.s-block.s-block--uoctc-needs,
+.s-block.s-block--uoctc-knowledge {
+  margin-top: 0;
+}
+
+/* Each block draws its own page body; the sections cover it whole, so its photo is never seen
+   and is not fetched. */
+:is(.s-block--uoctc-hero, .s-block--uoctc-needs, .s-block--uoctc-knowledge)
+  .uo
+  .pagebody[data-site-page] {
+  --page-photo: none;
+}
+
+/* The hero with one scene: it stands still at the top, as for reduced motion. */
+.uo .hero-track.uo-hero-one {
+  height: auto;
+}
+
+.uo .hero-track.uo-hero-one .hero {
+  position: relative;
+  top: 0;
+}
+
+/* A stronger shade, for a light photo the merchant chose: the words stay white on dark. */
+.uo .hero.uo-shade-strong::before {
+  background:
+    linear-gradient(270deg, #062e2df2 0%, #062e2dd9 38%, #062e2d99 68%, #062e2d66 100%),
+    linear-gradient(0deg, #0528238c, transparent 27%);
+}
+
+@media (max-width: 760px) {
+  .uo .hero.uo-shade-strong::before {
+    background: linear-gradient(0deg, #062b29fc 0%, #062b29e6 45%, #062b29a6 100%);
+  }
+}
+
+/* A photo the merchant chose for the link-row sections, under the centre's own light shade. */
+.uo .pagebody[data-site-page] > .section.needs-scene.uo-photo {
+  background:
+    linear-gradient(270deg, #edf3eef9 0%, #edf3eeef 50%, #edf3eec2 100%),
+    var(--uo-section-photo) center / cover !important;
+}
+
+.uo .pagebody[data-site-page] > .section.home-knowledge.uo-photo {
+  background-image:
+    linear-gradient(270deg, #e9f0ecf7, #e9f0ecc4),
+    var(--uo-section-photo) !important;
+}
+
+/* Or no photo: the light sage of that shade alone. */
+.uo .pagebody[data-site-page] > .section.needs-scene.uo-plain,
+.uo .pagebody[data-site-page] > .section.home-knowledge.uo-plain {
+  background: #edf3ee !important;
+}
+
+/* A Salla block that Salla's scripts or an app put beside the centre's footer («شاهدتها مؤخرا»
+   on the thank-you page, base.css): a gap before the footer, as between the store's blocks. */
+.uo > .s-block {
+  margin-bottom: 2.5rem;
+}
+
+/* Each set of logos ends with its own gap, so half the track is exactly one set and the
+   loop has no jump where it starts over. */
+.uo .partner-track {
+  gap: 0;
+}
+
+.uo .uo-partner-set {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.uo .uo-partner-set > * {
+  display: block;
+  flex: none;
+  margin-inline-end: 45px;
+}
+
+.uo .partner-track.uo-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uo .hero-copy.uo-scene-in {
+    animation: none;
+  }
+
+  /* The second set and the repeats are only there for the loop: each logo shows once, still,
+     centred, taking more rows on a narrow screen. */
+  .uo .uo-partner-set[aria-hidden='true'],
+  .uo .uo-partner-set > .uo-loop-copy {
+    display: none;
+  }
+
+  .uo .uo-partner-set {
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px 45px;
+  }
+
+  .uo .uo-partner-set > * {
+    margin-inline-end: 0;
+  }
+}
+
+/* ---- Inner pages ---- */
+
+/* The language and program-type boxes appear only once the store's products carry those tags;
+   until then the field and specialty boxes share the row. */
+.uo .program-tools.uo-program-tools--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Phones: a select shows its choice on one line, so a long field or specialty name was cut in a
+   half-row box. Field and specialty take the whole row; language and type share the next one. */
+@media (max-width: 760px) {
+  .uo .program-tools > .uo-program-tools__wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* «تم تحديد ملفك المهني»: the buttons under the message. */
+.uo .uo-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* After a specialty's own programs: the rest of its field. */
+.uo .catalog-subhead {
+  margin: 28px 0 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 20px;
+  color: var(--green);
+}
+
+/* A specialty with no program of its own lists its field straight away. */
+.uo .catalog-meta + .catalog-subhead {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}

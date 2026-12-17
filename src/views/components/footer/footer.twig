@@ -1,0 +1,84 @@
+{# Logo, legal line and payment labels from UoFooter. The store supplies
+   the contacts and registration details. Unset contacts stay absent. #}
+{% set saved = theme.settings.toArray() %}
+{% set address = saved.footer_address is defined ? saved.footer_address : trans('uoctc.footer.address') %}
+{% if address is iterable %}
+  {% set address = address[language.code]|default(address.ar|default(address|first)) %}
+{% endif %}
+{% set address = address|trim %}
+{% set commercial = store.settings.commercial_number|trim %}
+{% set freelance = store.settings.freelance_number|trim %}
+{% set vat = store.settings.tax.number|trim %}
+{% set platform = saved.learning_platform_url is defined ? saved.learning_platform_url : 'https://learn.uoctc.com' %}
+{% if platform is iterable %}
+  {% set platform = platform[language.code]|default(platform.ar|default(platform|first)) %}
+{% endif %}
+{% set platform = platform|trim %}
+<div class="uo">
+  <footer class="footer store-footer" data-testid="store-footer">
+    {% hook 'footer:start' %}
+    <div class="wrap">
+      <div class="footgrid footer-aligned footer-independent footer-no-related">
+        <div class="footer-brand">
+          <a href="{{ kafaat.home }}" aria-label="{{ trans('uoctc.footer.home') }}">
+            <img alt="{{ trans('uoctc.brand.logo') }}" src="{{ 'images/uoctc/logo-footer.webp'|asset }}" width="675" height="675" loading="lazy">
+          </a>
+        </div>
+        <div>
+          <h3 class="foot-label footer-align-heading">{{ trans('uoctc.footer.contact') }}</h3>
+          {# Format international numbers and validate contact URLs using
+             the source theme's storeContacts helpers in shell.ts. #}
+          <div class="footer-contact-links" data-testid="store-footer-contacts"
+               data-email="{{ store.contacts.email }}" data-mobile="{{ store.contacts.mobile }}"
+               data-phone="{{ store.contacts.phone }}" data-whatsapp="{{ store.contacts.whatsapp }}"
+               data-telegram="{{ store.contacts.telegram }}">
+            {% if platform starts with 'https://' or platform starts with 'http://' %}
+              <a href="{{ platform }}" rel="noopener" target="_blank">{{ trans('uoctc.footer.learn') }}</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {# shell.ts inserts a column only for valid footer_related_links rows. #}
+      <template id="uo-footer-related">
+        <div>
+          <h3 class="foot-label footer-align-heading">{{ trans('uoctc.footer.related') }}</h3>
+          <div class="footer-logo-row"></div>
+        </div>
+      </template>
+      <template id="uo-footer-mark">
+        <span class="footer-mark-asset"><img alt="" width="130" height="60" loading="lazy"></span>
+        <span class="footer-mark-label"></span>
+      </template>
+      <div class="footer-legal">
+        {% if address or commercial or freelance or vat %}
+          <p class="footer-legal-line">
+            {% if address %}<span>{{ address }}</span>{% endif %}
+            {% if commercial %}
+              <span>{{ trans('uoctc.footer.cr') }} <bdi dir="ltr">{{ commercial }}</bdi></span>
+            {% elseif freelance %}
+              <span>{{ trans('uoctc.footer.freelance') }} <bdi dir="ltr">{{ freelance }}</bdi></span>
+            {% endif %}
+            {% if vat %}
+              <span>{{ trans('uoctc.footer.vat') }} <bdi dir="ltr">{{ vat }}</bdi></span>
+            {% endif %}
+          </p>
+        {% endif %}
+        <ul class="footer-pay" aria-label="{{ trans('uoctc.footer.pay') }}">
+          <li class="footer-pay-label">{{ trans('uoctc.footer.pay') }}</li>
+          <li>{{ trans('uoctc.footer.mada') }}</li>
+          <li>{{ trans('uoctc.footer.cards') }}</li>
+          <li dir="ltr">Apple Pay</li>
+          <li dir="ltr">STC Pay</li>
+          <li dir="ltr">Samsung Pay</li>
+          <li>{{ trans('uoctc.footer.tabby') }}</li>
+          <li>{{ trans('uoctc.footer.tamara') }}</li>
+        </ul>
+      </div>
+      <div class="footnote">
+        <p>© {{ 'now'|date('Y') }} — {{ trans('uoctc.footer.rights') }}</p>
+        <a href="{{ kafaat.home }}">{{ trans('uoctc.footer.top') }}</a>
+      </div>
+    </div>
+    {% hook 'footer:end' %}
+  </footer>
+</div>

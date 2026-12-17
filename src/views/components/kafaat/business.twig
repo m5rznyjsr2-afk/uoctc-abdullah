@@ -1,0 +1,118 @@
+<div class="uo">
+  <div class="pagebody" data-site-page="business">
+    <section class="pagehero" data-page="business">
+      <div class="wrap">
+        <div class="crumb">
+          <a{% if kafaat.home %} href="{{ kafaat.home|e }}"{% endif %}>{{ trans('uoctc.crumb.home') }}</a> / {{ trans('uoctc.business.title') }}
+        </div>
+        <div class="goldline"></div>
+        <h1>{{ trans('uoctc.business.title') }}</h1>
+        <p class="lead">{{ trans('uoctc.business.lead') }}</p>
+      </div>
+    </section>
+
+    <section id="expertise" class="section biz-expertise subsection">
+      <div class="wrap reveal">
+        <h2>{{ trans('uoctc.business.expertiseTitle') }}</h2>
+        <p>{{ trans('uoctc.business.expertiseText') }}</p>
+      </div>
+    </section>
+
+    <section id="fields" class="section paper biz-screen subsection">
+      <div class="wrap reveal">
+        <h2>{{ trans('uoctc.business.fieldsTitle') }}</h2>
+        <ul class="biz-fields">
+          {% for i in 0..7 %}
+            <li class="biz-field">
+              <img src="{{ ('images/uoctc/business-field-' ~ loop.index ~ '.webp')|asset }}"
+                   alt="" width="800" height="800" loading="lazy" decoding="async">
+              <h3>{{ trans('uoctc.business.fields.' ~ i) }}</h3>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    {# Accept collections with plain or prefixed field names, including translated labels. #}
+    {% set strips = [] %}
+    {% for key in ['partners', 'accreditations', 'clients'] %}
+      {% set id = 'business_' ~ key %}
+      {% set items = [] %}
+      {% for row in theme.settings.get(id, []) %}
+        {% set image = row.image|default(row[id ~ '.image']|default('')) %}
+        {% set name = row.name|default(row[id ~ '.name']|default('')) %}
+        {% set src = (image is iterable ? image.url|default('') : image)|trim %}
+        {% set text = (name is iterable ? name[language.code]|default(name.ar|default(name|first)) : name)|trim %}
+        {% if src and text %}
+          {% set items = items|merge([{'image': src, 'name': text}]) %}
+        {% endif %}
+      {% endfor %}
+      {% if items %}
+        {% set strips = strips|merge([{'key': key, 'items': items}]) %}
+      {% endif %}
+    {% endfor %}
+    {% if strips %}
+      <section id="partners" class="section biz-screen biz-strips subsection">
+        <div class="wrap reveal">
+          {% for strip in strips %}
+            <div class="biz-strip">
+              <h2>{{ trans('uoctc.business.strips.' ~ strip.key) }}</h2>
+              <div class="partner-viewport">
+                <div class="partner-track">
+                  <div class="uo-partner-set">
+                    {% for item in strip.items %}
+                      <figure class="biz-strip-item">
+                        <img src="{{ item.image|e }}" alt="" width="140" height="65" loading="lazy">
+                        <figcaption>{{ item.name|e }}</figcaption>
+                      </figure>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+          <div class="biz-strips-control">
+            <button type="button" class="btn light" data-play="{{ trans('uoctc.partners.play')|e }}"
+                    data-pause="{{ trans('uoctc.partners.pause')|e }}">{{ trans('uoctc.partners.pause') }}</button>
+          </div>
+        </div>
+      </section>
+    {% endif %}
+
+    <section id="solutions" class="section biz-screen subsection">
+      <div class="wrap reveal">
+        <h2>{{ trans('uoctc.business.solutionsTitle') }}</h2>
+        <div class="biz-solutions">
+          {% for i in 0..2 %}
+            <article class="biz-solution">
+              <h3>{{ trans('uoctc.business.solutions.' ~ i ~ '.title') }}</h3>
+              <p>{{ trans('uoctc.business.solutions.' ~ i ~ '.text') }}</p>
+              {% if i == 1 %}
+                <p class="biz-approach">
+                  <strong>{{ trans('uoctc.business.solutions.1.approach.label') }}</strong>
+                  {{ trans('uoctc.business.solutions.1.approach.text') }}
+                </p>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+        <div class="biz-cta">
+          <p>{{ trans('uoctc.business.ctaText') }}</p>
+          <div class="biz-cta-actions">
+            <a class="btn" href="mailto:uoctc@hotmail.com?subject={{ trans('uoctc.business.mailSubject')|url_encode }}">
+              {{ trans('uoctc.business.ctaButton') }}
+            </a>
+            {% set phone = '+966 53 940 2027' %}
+            <a class="btn light biz-phone" href="tel:+966539402027" dir="ltr"
+               aria-label="{{ trans('uoctc.business.phoneLabel')|replace({'{{phone}}':phone})|e }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>
+              </svg>
+              <span>{{ phone }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
