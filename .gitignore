@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.wrangler/
+wrangler.jsonc
+.env
+.env.*
+.DS_Store
+stats.html
+coverage/
+tsconfig.tsbuildinfo
+.tanstack/
+app/routeTree.gen.ts
+# Local preview config (store and preview data); never committed
+twilight.preview.json
+# Career-network sheet fixtures: kept off master to keep the theme package small.
+# Restore them with `pnpm fixtures` (from the claude/test-fixtures branch).
+tests/fixtures/career-network/
+tests/fixtures/career-network-linked/

@@ -1,0 +1,246 @@
+/*
+ * UOCTC in English: the language switch, and the left-to-right page.
+ * Loaded after integration.css (see app.css). Every rule below the switch applies only to
+ * `dir="ltr"` pages, so the Arabic pages render exactly as before.
+ *
+ * Layout (flex, grid, text-align: start) turns around by itself. These rules turn around what
+ * the prototype wrote for right-to-left by hand: gradients dark behind the text, photos with
+ * their empty side for the text, borders and padding on the reading side.
+ */
+
+/* ---------------------------------------------------------------- language switch */
+
+.uo .uo-lang {
+  display: inline-flex;
+  flex: none;
+  align-items: stretch;
+  border: 1px solid var(--green);
+  border-radius: 5px;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.uo .uo-lang-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  min-height: 42px;
+  padding: 0 10px;
+  background: #fff;
+  color: var(--green);
+}
+
+.uo .uo-lang-option.is-current {
+  background: var(--green);
+  color: #fff;
+}
+
+.uo a.uo-lang-option:hover {
+  background: #e3ede6;
+}
+
+/* The switch in the menu, and the English learn label, for phones only. */
+.uo .uo-lang-menu,
+.uo .learn .uo-learn-short {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .uo .uo-lang-top,
+  .uo .learn .uo-learn-long {
+    display: none;
+  }
+
+  .uo .learn .uo-learn-short {
+    display: inline;
+  }
+
+  /* At the top of the menu, beside the search button: the whole width, easy to tap. */
+  .uo .nav .uo-lang-menu {
+    display: flex;
+    grid-column: 1 / -1;
+    margin: 0 0 8px;
+  }
+
+  .uo .nav .uo-lang-menu .uo-lang-option {
+    flex: 1;
+    min-height: 44px;
+    padding: 0;
+    border-bottom: 0;
+    font-size: 15px;
+  }
+}
+
+/* ---------------------------------------------------------------- left to right */
+
+/* Header logo sits at the start of its box. */
+[dir='ltr'] .uo .original-brand {
+  object-position: left center;
+}
+
+/*
+ * The English header logo has wide clear margins above and below the logo. Its box takes the
+ * logo's own height, so the logo shows whole and at the size of the Arabic one: the image keeps
+ * its proportions (cover), and only the clear margins fall outside the box.
+ */
+[dir='ltr'] .uo .original-brand.uo-brand-en {
+  aspect-ratio: 2000 / 250;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 47.6%;
+}
+
+/*
+ * «UOCTC» after the English logo, on one line with it: the logo's own green, bold, at the
+ * height of the logo's capitals (about 4.9% of the logo's width).
+ */
+[dir='ltr'] .uo .uo-brand-short {
+  flex: none;
+  margin-inline-start: 0.5em;
+  color: #023a37;
+  font-family: var(--uo-font);
+  font-weight: 700;
+  font-size: clamp(11px, 1.37vw, 17.3px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  [dir='ltr'] .uo .uo-brand-short {
+    font-size: clamp(9px, 1.95vw, 10.5px);
+  }
+
+  /* On a phone the logo gives way so «UOCTC» fits beside it, before the account icon. */
+  [dir='ltr'] .uo .headrow .brand {
+    container-type: inline-size;
+  }
+
+  [dir='ltr'] .uo .headrow .uo-brand-en {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+}
+
+/* On the narrowest phones the logo would get too small: it keeps the room on its own. */
+@container (max-width: 109px) {
+  [dir='ltr'] .uo .uo-brand-short {
+    display: none;
+  }
+}
+
+/*
+ * Photo sections. Their photos leave an empty side for the words and their shade is dark
+ * behind the words, so each is mirrored as a whole (photo, shade, drawings) and its words are
+ * turned back to read normally on the mirrored side. `scale` composes with the `transform`
+ * the sections already use (the hero zoom, the reveal fade).
+ */
+[dir='ltr'] .uo .hero,
+[dir='ltr'] .uo .pagehero,
+[dir='ltr'] .uo .pagebody .needs-scene,
+[dir='ltr'] .uo .pagebody .home-knowledge,
+[dir='ltr'] .uo .pagebody .about-story,
+[dir='ltr'] .uo .pagebody .about-continuous {
+  scale: -1 1;
+}
+
+[dir='ltr'] .uo .hero > .hero-inner,
+[dir='ltr'] .uo .pagehero > .wrap,
+[dir='ltr'] .uo .pagebody .needs-scene > .wrap,
+[dir='ltr'] .uo .pagebody .home-knowledge > .wrap,
+[dir='ltr'] .uo .pagebody .about-story > .wrap,
+[dir='ltr'] .uo .pagebody .about-continuous > .wrap,
+/* Logos in a heading drawing are never shown mirrored. */
+[dir='ltr'] .uo .pagehero .issuer-backdrop {
+  scale: -1 1;
+}
+
+/* Lines and indents on the reading side. */
+[dir='ltr'] .uo .linkrow:hover {
+  padding-right: 0;
+  padding-left: 10px;
+}
+
+[dir='ltr'] .uo .biz-summary {
+  border-right: 0;
+  border-left: 3px solid var(--gold);
+}
+
+[dir='ltr'] .uo .biz-summary ul {
+  padding-right: 0;
+  padding-left: 22px;
+}
+
+[dir='ltr'] .uo .vision-flow article {
+  border-right: 0;
+  border-left: 4px solid #bc9649;
+}
+
+[dir='ltr'] .uo .rules-grid div {
+  border-right: 0;
+  border-left: 3px solid #bc9649;
+}
+
+[dir='ltr'] .uo .domainlist button,
+[dir='ltr'] .uo .cred-code,
+[dir='ltr'] .uo .biz-choice,
+[dir='ltr'] .uo .issuer-name,
+[dir='ltr'] .uo .about-continuous .address-line,
+[dir='ltr'] .uo .footer .footer-aligned .footer-mark,
+[dir='ltr'] .uo .footer .footer-aligned .footer-mark-label {
+  text-align: left;
+}
+
+[dir='ltr'] .uo .footer .footer-aligned .footer-mark-asset img {
+  object-position: left center;
+}
+
+/* The partner logos run the other way, so the loop stays seamless. */
+@keyframes uoPartnerScrollLtr {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+[dir='ltr'] .uo .partner-track {
+  animation-name: uoPartnerScrollLtr;
+}
+
+/* Set right to left on purpose in the prototype: the certificates heading, the footer logos. */
+[dir='ltr'] .uo .pagehero[data-page='certifications'] > .wrap,
+[dir='ltr'] .uo .footer .footer-aligned .footer-logo-row,
+[dir='ltr'] .uo .footer .footer-aligned .footer-mark {
+  direction: ltr;
+}
+
+@media (min-width: 761px) {
+  /*
+   * The career photo shows a LinkedIn screen, which must not read backwards. On wide screens it
+   * is not mirrored, and the words sit on its dark side, as in Arabic.
+   */
+  [dir='ltr'] .uo .pagehero[data-page='professional'],
+  [dir='ltr'] .uo .pagehero[data-page='professional'] > .wrap {
+    scale: none;
+  }
+
+  [dir='ltr'] .uo .pagehero[data-page='professional'] > .wrap {
+    padding-left: 50%;
+  }
+}
+
+/*
+ * The supervision line beside the TVTC logo: Latin letters look larger than Arabic ones at the
+ * same size, so English is set at about four fifths of the Arabic size, on one line as in Arabic.
+ */
+[dir='ltr'] .uo .supervision-with-logo > span:last-child {
+  font-size: clamp(15px, 1.6vw, 22px);
+}
+
+@media (max-width: 760px) {
+  [dir='ltr'] .uo .supervision-with-logo > span:last-child {
+    font-size: 14px;
+  }
+}

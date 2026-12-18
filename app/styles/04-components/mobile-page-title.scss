@@ -1,0 +1,39 @@
+/* =========================================================================
+   Mobile page-title bar — names the current page at the top of the content,
+   since the site header is collapsed on mobile away from home. Hidden from
+   `md` up, and on the home / product pages (they run their own headers).
+   Markup: app/components/layout/MobilePageTitleBar.tsx. The centre's layout does not mount
+   it: the pages keep their own headings on phones (below).
+   ========================================================================= */
+
+.mobile-page-title {
+  @apply sticky z-30 flex h-12 items-center gap-1 border-b border-gray-100 bg-surface px-2 md:hidden;
+  /* Stays at the top while the page scrolls, below the status bar inside the
+     Salla app (0 in a browser). The product listing's toolbar pins under it
+     (`product-list.scss`). */
+  top: var(--app-safe-area-top, 0px);
+}
+
+.mobile-page-title__back {
+  @apply -ms-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-gray-700;
+
+  /* `ArrowRightIcon` is "back" in Arabic; in LTR back points left. */
+  svg {
+    @apply h-5 w-5 ltr:-scale-x-100;
+  }
+}
+
+.mobile-page-title__text {
+  @apply m-0 min-w-0 truncate text-base font-bold text-gray-900;
+}
+
+/* Home + product pages have their own headers / overlay bar. */
+body.product-single .mobile-page-title {
+  @apply hidden;
+}
+
+/* The pages' own headings stay in sight on phones: the listing's (`#page-main-title`,
+   `ProductListPage`: category / offers / search / tag / brand) and the account pages'
+   (`.main-content > h1`, CustomerLayout). This theme does not mount the title bar above, so
+   hiding them, as the starter did for the bar's sake, left phones with no page title at all
+   (Salla's design requirements: the category's full name). */

@@ -1,0 +1,93 @@
+/*
+ * UOCTC base layer, loaded before prototype.css.
+ *
+ * Font: Arial only, as the approved ChatGPT preview rendered it. The faces map the
+ * prototype's CSS weights exactly as Chrome and Safari on a Mac do: 100–500 regular,
+ * 501–900 bold (so weight 550 is bold everywhere, not only on a Mac). local() reads the
+ * visitor's installed Arial; nothing is embedded or downloaded. Phones without Arial
+ * (Android) fall back to their sans-serif.
+ */
+@font-face {
+  font-family: 'UOArial';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'UOArial';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 501 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'UOArial';
+  src: local('Arial Italic'), local('Arial-ItalicMT');
+  font-weight: 100 500;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'UOArial';
+  src: local('Arial Bold Italic'), local('Arial-BoldItalicMT');
+  font-weight: 501 900;
+  font-style: italic;
+}
+
+/* The whole store (Salla pages too) uses the same font; the dashboard font setting is ignored. */
+html,
+html[dir],
+[dir='rtl'],
+[dir='ltr'] {
+  --uo-font: 'UOArial', Arial, sans-serif;
+  --font-main: 'UOArial', Arial, sans-serif !important;
+  --font-ar: 'UOArial', Arial, sans-serif !important;
+}
+body {
+  font-family: var(--uo-font);
+}
+
+/*
+ * The whole store (Salla pages too) uses the centre's green as its main colour; the dashboard
+ * colour setting is ignored. The engine writes that setting on <html> (a blue, #1553E5, in
+ * December 2026), which would make the buttons and titles of a program's page, a category, the
+ * cart and the account blue beside the green pages. The two shades are the ones the engine
+ * derives from a main colour: 15% darker and 15% lighter.
+ */
+html,
+html[dir],
+[dir='rtl'],
+[dir='ltr'] {
+  --color-primary: #084442 !important;
+  --color-primary-dark: #073a38 !important;
+  --color-primary-light: #2d605e !important;
+  --color-title: #084442 !important;
+  --color-secondary: #084442 !important;
+  --color-primary-reverse: #ffffff !important;
+  --color-text-reverse: #ffffff !important;
+  --color-reverse-text: #ffffff !important;
+}
+
+/*
+ * .uo marks the parts drawn from the prototype (header, footer, custom pages, home sections).
+ * The wrapper draws no box of its own, so sticky headers and page layout behave as in the
+ * prototype. Inside it, everything the theme's Tailwind reset and form plugin changed goes back
+ * to browser defaults first, because the prototype was designed on browser defaults. Salla's
+ * own widgets (.uo-salla), SVG and images keep their usual styles; so do Salla's blocks that
+ * Salla's scripts or the store's apps put in a wrapper (`.uo > .s-block`: «شاهدتها مؤخرا», the
+ * products the visitor viewed, lands next to the footer, `.store-footer`, on the thank-you
+ * page), which prototype.css leaves alone too.
+ */
+.uo {
+  display: contents;
+}
+.uo :where(:not(svg, svg *, img, .uo-salla, .uo-salla *, .uo > .s-block, .uo > .s-block *)) {
+  all: revert;
+}
+.uo :where(img:not(.uo-salla *, .uo > .s-block *)) {
+  max-width: none;
+  height: auto;
+  border: 0;
+}
+.uo :where(svg:not(.uo-salla *, .uo > .s-block *)) {
+  display: inline;
+  vertical-align: baseline;
+}
